@@ -42,6 +42,7 @@
   .weg .ort::after { animation-delay: 1.2s; }
   @keyframes radar { from { transform: scale(1); opacity: 1; } to { transform: scale(3.6); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .weg .ort::before, .weg .ort::after { animation: none; opacity: 0; } }
+  .weg + h1 { margin-top: 34px !important; }
   .stand { margin-top: 30px; display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: 15px; font-weight: 500; }
 
   .taste { display: flex; align-items: center; justify-content: center; width: 100%; height: 56px; border-radius: 12px; border: none; background: var(--logo-blau); color: #fff; font-size: 19px; font-weight: 700; cursor: pointer; text-decoration: none; }
@@ -61,6 +62,7 @@
 
   .wahl { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
   .wahl.raster { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .wahl.raster.zwei { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .wahl.chips { flex-direction: row; flex-wrap: wrap; gap: 10px; }
   .wahl button { min-height: 48px; padding: 10px 16px; border-radius: 12px; background: #fff; border: 1.5px solid var(--linie); color: var(--tinte); font-size: 17px; font-weight: 500; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 14px; line-height: 1.35; }
   .wahl.raster button, .wahl.chips button { justify-content: center; text-align: center; }
@@ -69,21 +71,12 @@
   .punkt { flex: none; width: 22px; height: 22px; border-radius: 11px; border: 2px solid #b8c4d0; }
   [aria-pressed="true"] .punkt { border: 7px solid var(--logo-blau); }
 
-  /* Regler im Liquid-Glass-Look */
+  /* Regler: normales Bedienelement des Geräts */
   .regler { margin-top: 36px; transition: opacity .2s; }
   .regler.aus { opacity: .35; }
   .enden { display: flex; justify-content: space-between; font-size: 34px; line-height: 1; }
-  .bahn { position: relative; height: 64px; margin-top: 8px; --v: 50; }
-  .bahn .spur { position: absolute; top: 26px; left: 0; right: 0; height: 12px; border-radius: 6px; background: var(--linie); }
-  .bahn .fuell { position: absolute; top: 26px; left: 0; height: 12px; border-radius: 6px; background: var(--logo-blau); width: 0; }
-  .bahn.gesetzt .fuell { width: calc((100% - 68px) * var(--v) / 100 + 34px); }
-  .bahn .knopf { position: absolute; top: 8px; left: calc((100% - 68px) * var(--v) / 100); width: 68px; height: 48px; border-radius: 24px; pointer-events: none;
-    background: rgba(255,255,255,.6); -webkit-backdrop-filter: blur(2.5px) saturate(190%); backdrop-filter: blur(2.5px) saturate(190%);
-    border: 1px solid rgba(255,255,255,.85);
-    box-shadow: inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -3px 6px rgba(36,55,70,.10), inset 0 0 0 .5px rgba(36,55,70,.14), 0 8px 20px rgba(36,55,70,.18), 0 1px 3px rgba(36,55,70,.14); }
-  .bahn.gesetzt .knopf { background: rgba(255,255,255,.22); }
-  .bahn .knopf::before { content: ""; position: absolute; top: 3px; left: 10px; right: 10px; height: 16px; border-radius: 10px; background: linear-gradient(rgba(255,255,255,.9), rgba(255,255,255,0)); }
-  .bahn input { position: absolute; inset: 0; width: 100%; height: 64px; margin: 0; opacity: 0; cursor: pointer; touch-action: pan-y; }
+  .bahn { margin-top: 12px; }
+  .bahn input { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--logo-blau); cursor: pointer; }
   .skala { display: flex; justify-content: space-between; font-size: 15px; font-weight: 500; color: var(--tinte); }
   .weissnicht { margin-top: 26px; height: 44px; border-radius: 10px; background: #fff; border: 1.5px dashed var(--linie); color: var(--tinte); font-size: 16px; font-weight: 500; cursor: pointer; }
   .weissnicht[aria-pressed="true"] { border: 2px solid var(--logo-blau); font-weight: 700; }
@@ -92,6 +85,43 @@
   textarea { margin-top: 6px; width: 100%; height: 200px; padding: 14px 16px; border: 1.5px dashed var(--linie); border-radius: 12px; background: var(--flaeche); color: var(--tinte); font-size: 18px; line-height: 1.4; resize: none; }
   ol.quellen { padding-left: 20px; font-size: 14px; line-height: 1.45; } ol.quellen li { margin-top: 8px; }
   .absatz { margin-top: 10px; font-size: 15px; line-height: 1.45; }
+  /* kleine Telefone (z. B. iPhone SE): weniger Luft, damit „Weiter“ ohne Scrollen sichtbar bleibt.
+     Radar-Schimmer reicht ca. 32 px um den Punkt: Abstände bleiben größer (9 px halber Punkt + Abstand). */
+  @media (max-height: 700px) {
+    .seite { padding-top: max(16px, env(safe-area-inset-top)); padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+    .weg { margin-top: 26px; } .stand { margin-top: 24px; }
+    h1 { font-size: 23px; margin-top: 18px; }
+    .regler { margin-top: 20px; } .enden { font-size: 28px; } .weissnicht { margin-top: 16px; }
+    .wahl button { min-height: 44px; padding-top: 8px; padding-bottom: 8px; }
+    .wahl button[aria-pressed="true"] { padding-top: 7.5px; padding-bottom: 7.5px; }
+    .gruppe-titel, label.feld { margin-top: 14px; }
+    textarea { height: 130px; }
+    .wahl button { font-size: 16px; } .wahl { gap: 7px; }
+    .wahl button { min-height: 42px; } .gruppe-titel, label.feld { margin-top: 10px; } p.klein { margin-top: 8px; } .navi { padding-top: 12px; }
+    .navi { padding-top: 16px; }
+  }
+  /* iPad hochkant und größer: breiter, größere Schrift und Bedienelemente */
+  @media (min-width: 700px) {
+    body { font-size: 19px; }
+    .seite { max-width: 640px; padding-left: 40px; padding-right: 40px; padding-top: max(40px, env(safe-area-inset-top)); padding-bottom: max(40px, env(safe-area-inset-bottom)); }
+    .kopf svg { width: 38px; height: 38px; } .kopftitel { font-size: 23px; } .wortmarke { font-size: 11px; }
+    .weg { font-size: 15px; } .stand { font-size: 17px; }
+    h1 { font-size: 36px; margin-top: 40px; }
+    .klein, .absatz, .skala, .hinweis-mitte { font-size: 17px; }
+    .enden { font-size: 42px; } .regler { margin-top: 48px; }
+    .bahn input { height: 56px; }
+    .taste { height: 64px; font-size: 21px; } .taste.neben { font-size: 20px; }
+    .wahl button { min-height: 56px; font-size: 19px; }
+    .weissnicht, .vorlesen { height: 52px; font-size: 18px; }
+    textarea { height: 260px; font-size: 20px; }
+    input.code { height: 64px; font-size: 26px; }
+    .navi { max-width: 520px; width: 100%; margin-left: auto; margin-right: auto; }
+  }
+  /* iPad quer und Computer: Inhalt mittig, nicht zu breit */
+  @media (min-width: 1000px) {
+    .seite { max-width: 720px; }
+    h1 { font-size: 40px; }
+  }
   .test { margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--logo-orange); }
 </style>
 </head>
@@ -176,7 +206,14 @@ function beantwortet(st) {
 
 // ---------- Bausteine ----------
 const weg = (p) => `<div class="weg" aria-hidden="true"><span>Start</span><div class="spur"><div class="gefahren" style="width:${p}%"></div><div class="ort" style="left:${p}%"><i></i></div></div><span>Ziel</span></div>`;
-const vorlesenTaste = () => ("speechSynthesis" in window) ? `<button type="button" class="vorlesen" data-aktion="vorlesen">${LAUTSPRECHER}Vorlesen</button>` : "";
+// Vorlesen nur mit der Systemstimme des Geräts; gibt es für die Sprache keine Stimme, wird die Taste ausgeblendet
+let SPRACHE = "de";
+const stimme = () => ("speechSynthesis" in window) ? speechSynthesis.getVoices().find((v) => (v.lang || "").toLowerCase().replace("_", "-").startsWith(SPRACHE)) : null;
+let hatteStimme = !!stimme();
+if ("speechSynthesis" in window) speechSynthesis.addEventListener("voiceschanged", () => {
+  const jetzt = !!stimme(); if (jetzt !== hatteStimme) { hatteStimme = jetzt; if (Z.ansicht === "schritt" && !document.activeElement.matches("textarea")) zeichnen(); }
+});
+const vorlesenTaste = () => stimme() ? `<button type="button" class="vorlesen" data-aktion="vorlesen">${LAUTSPRECHER}Vorlesen</button>` : "";
 const links = () => `<div class="links"><button type="button" data-aktion="datenschutz">Datenschutz</button><button type="button" data-aktion="grundlagen">Grundlagen</button></div>`;
 
 function ansichtCode() {
@@ -211,18 +248,18 @@ function ansichtSchritt() {
   }
   if (st.typ === "angaben") {
     const F = window.FRAGEN.S.angaben;
-    h = `<h1>Zuerst zwei Angaben zu dir.</h1><p>Damit sehen wir, ob es Unterschiede gibt. Niemand erfährt, wer du bist.</p>`;
+    h = `<h1>Zuerst zwei Angaben zu dir.</h1><p class="klein">Damit sehen wir, ob es Unterschiede gibt. Niemand erfährt, wer du bist.</p>`;
     F.forEach((g) => {
-      h += `<div class="gruppe-titel">${esc(g.text)}</div><div class="wahl${g.id === "alter" ? " raster" : ""}">` +
+      h += `<div class="gruppe-titel">${esc(g.text)}</div><div class="wahl raster${g.id === "alter" ? "" : " zwei"}">` +
         g.optionen.map((o) => `<button type="button" aria-pressed="${A[g.id] === o}" data-wahl="${esc(g.id)}" data-wert="${esc(o)}">${esc(o)}</button>`).join("") + `</div>`;
     });
     // „Möchte ich nicht sagen“ beim Alter über die volle Breite
-    h = h.replace(/(<div class="wahl raster">)([\s\S]*?)(<button[^>]*>Möchte ich nicht sagen<\/button>)<\/div>/, '$1$2</div><div class="wahl">$3</div>');
+    h = h.replace(/(<div class="wahl raster[^"]*">)([\s\S]*?)(<button[^>]*>Möchte ich nicht sagen<\/button>)<\/div>/g, '$1$2</div><div class="wahl" style="margin-top:8px">$3</div>');
     return kopf + h + navi(beantwortet(st));
   }
   if (st.typ === "einsatz") {
     const F = window.FRAGEN.L.einsatz;
-    h = `<h1>Wie bist du im Lerncampus eingesetzt?</h1><p>Wähle, was am meisten zutrifft. Danach bekommst du nur die Fragen, die zu deinem Einsatz passen.</p><div class="wahl" style="margin-top:22px">` +
+    h = `<h1>Wie bist du im Lerncampus eingesetzt?</h1><p class="klein">Wähle, was am meisten zutrifft. Danach bekommst du nur die passenden Fragen.</p><div class="wahl" style="margin-top:18px">` +
       F.map((o) => `<button type="button" aria-pressed="${A.einsatz === o.id}" data-wahl="einsatz" data-wert="${o.id}"><span class="punkt"></span><span>${esc(o.text)}</span></button>`).join("") + `</div>`;
     return kopf + h + navi(beantwortet(st));
   }
@@ -231,8 +268,7 @@ function ansichtSchritt() {
     h = `<h1 id="frage">${esc(st.a.text)}</h1>
     <div class="regler${unsicher ? " aus" : ""}">
       <div class="enden" aria-hidden="true"><span>🙁</span><span>😀</span></div>
-      <div class="bahn${gesetzt ? " gesetzt" : ""}" style="--v:${gesetzt ? v : 50}">
-        <div class="spur"></div><div class="fuell"></div><div class="knopf"></div>
+      <div class="bahn">
         <input type="range" min="0" max="100" step="1" value="${gesetzt ? v : 50}" aria-labelledby="frage" aria-valuetext="${gesetzt ? v + " Prozent" : "noch nicht gewählt"}">
       </div>
       <div class="skala"><span>stimmt gar nicht</span><span>stimmt genau</span></div>
@@ -265,8 +301,7 @@ function ansichtDatenschutz() {
   <p class="absatz"><strong>Das wird gespeichert.</strong> ${d.a}, die Gruppe (Kind, Eltern oder Lehrkraft), ${d.j} und das Datum.</p>
   <p class="absatz"><strong>Hier liegen die Daten.</strong> Auf einem Server in Frankfurt am Main (Anbieter: Supabase). Die Webseite selbst kommt von GitHub.</p>
   <p class="absatz"><strong>Das sehen wir.</strong> Nur das Auswertungsteam sieht die Ergebnisse, und nur zusammengefasst. Gruppen mit weniger als fünf Antworten zeigen wir nicht einzeln.</p>
-  <p class="absatz"><strong>Löschen.</strong> Die Antworten werden nach der Auswertung gelöscht, spätestens am <span style="color:var(--rot);font-weight:700">[Datum]</span>.</p>
-  <p class="absatz"><strong>Fragen?</strong> Verantwortlich ist die Schulleitung der Schule an der Wascherde. Datenschutzbeauftragte Person: <span style="color:var(--rot);font-weight:700">[Name, Kontakt]</span>.</p>
+  <p class="absatz"><strong>Löschen.</strong> Die Antworten und Daten werden nach Durchführung und Auswertung der Umfrage gelöscht.</p>
   <div class="navi eins"><button class="taste neben" data-aktion="schliessen">Zurück</button></div>`;
 }
 function ansichtGrundlagen() {
@@ -284,7 +319,6 @@ function zeichnen() {
   if (r) r.addEventListener("input", (e) => {
     const st = schritte()[Z.schritt]; const v = Number(e.target.value);
     Z.antworten[st.a.id] = v; sichern();
-    const b = $(".bahn"); b.style.setProperty("--v", v); b.classList.add("gesetzt");
     e.target.setAttribute("aria-valuetext", v + " Prozent");
     $(".regler").classList.remove("aus"); const wn = $(".weissnicht"); wn.setAttribute("aria-pressed", "false");
     const h = $(".hinweis-mitte"); if (h) h.remove();
@@ -326,8 +360,8 @@ function vorlesen() {
   let text = ($("h1") || {}).textContent || "";
   if (st.typ === "regler") text += ". " + anrede().schieben + " Links heißt: stimmt gar nicht. Rechts heißt: stimmt genau.";
   if (st.typ === "auswahl" || st.typ === "einsatz" || st.typ === "angaben") text += ". " + [...document.querySelectorAll(".wahl button, .gruppe-titel")].map((b) => b.textContent.trim()).join(". ");
-  const u = new SpeechSynthesisUtterance(text); u.lang = "de-DE"; u.rate = 0.95;
-  const stimme = synth.getVoices().find((v) => v.lang && v.lang.startsWith("de")); if (stimme) u.voice = stimme;
+  const s = stimme(); if (!s) return;
+  const u = new SpeechSynthesisUtterance(text); u.voice = s; u.lang = s.lang; u.rate = 0.95;
   synth.speak(u);
 }
 

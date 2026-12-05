@@ -30,7 +30,7 @@ window.FRAGEN = {
    {
     "id": "S6",
     "thema": "Orientierung",
-    "text": "Ich weiß, woran ich gerade arbeiten soll."
+    "text": "Ich weiß immer, woran ich gerade arbeiten muss."
    },
    {
     "id": "S7",
