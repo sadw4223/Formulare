@@ -195,7 +195,9 @@
     .karte .enden { font-size: 26px; } .bahn input { height: 38px; } .skala, .hinweis-mitte { font-size: 14px; }
     .karte p.klein, .karte label.feld { font-size: 14px; }
   }
-  @media (max-height: 600px) { .karte .hinweis-mitte { display: none; } .karte p { font-size: 14.5px; margin-top: 8px; line-height: 1.4; } .wahl.chips button { min-height: 36px; } .karte h1 { font-size: 19px; } .weg { margin-top: 18px; } }
+  @media (max-height: 600px) { .karte .hinweis-mitte { display: none; } .wahl.chips { gap: 5px; } .wahl.chips button { padding: 4px 9px; font-size: 14px; min-height: 34px; } .karte h1 + .wahl { margin-top: 12px !important; } .karte p { font-size: 14.5px; margin-top: 8px; line-height: 1.4; } .wahl.chips button { min-height: 36px; } .karte h1 { font-size: 19px; } .weg { margin-top: 18px; }
+    .karte .stand { min-height: 28px; margin-top: 6px; font-size: 12px; } .karte .vorlesen { height: 28px; font-size: 12px; padding: 0 9px; } .karte .vorlesen svg { width: 16px; height: 16px; }
+    .karte { padding-bottom: 8px; } .wahl.chips button { min-height: 32px; } }
   @media (min-width: 700px) {
     .karte { padding: 8px 34px 30px; } .karte h1 { font-size: 32px; margin-top: 14px; } .karte .stand { font-size: 16px; }
     .kartenbuehne { --w: min(calc(100vw - 150px), 600px); --luecke: 18px; }
@@ -204,6 +206,18 @@
   }
   @media (min-width: 700px) and (max-height: 820px) { .karte h1 { font-size: 28px; } .wahl.chips button { min-height: 46px; } }
   @media (min-width: 1000px) { .karte h1 { font-size: 34px; } }
+  /* Sprachwahl (nur Eltern) */
+  .sprachwahl { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 0 6px 0 12px; height: 44px; border: 1.5px solid var(--linie); border-radius: 12px; background: #fff; align-self: flex-start; font-size: 18px; }
+  .sprachwahl select { border: 0; background: transparent; font: inherit; font-size: 16px; font-weight: 600; color: var(--tinte); height: 40px; padding-right: 4px; cursor: pointer; }
+  .sprachwahl + h1 { margin-top: 18px; }
+  /* Rechts-nach-links (Arabisch, Persisch) */
+  [dir="rtl"] body { font-family: "Inter", "Noto Sans Arabic", "Geeza Pro", "Segoe UI", Tahoma, sans-serif; }
+  [dir="rtl"] .weg .spur { transform: scaleX(-1); }
+  [dir="rtl"] .karte { text-align: right; }
+  [dir="rtl"] .wahl button { text-align: right; }
+  [dir="rtl"] input.code { direction: ltr; text-align: right; }
+  [dir="rtl"] .karte[data-pos^="-"]::after { background: linear-gradient(90deg, rgba(244,247,250,.0), rgba(244,247,250,.55)); }
+  [dir="rtl"] .karte:not([data-pos^="-"]):not([data-pos="0"])::after { background: linear-gradient(270deg, rgba(244,247,250,.0), rgba(244,247,250,.55)); }
 </style>
 </head>
 <body>
@@ -253,6 +267,29 @@ const SEITENTITEL = { S: "Befragung für Kinder", E: "Befragung für Eltern", L:
 const BEISPIEL = { S: "S5-ABC123", E: "E5-ABC123", L: "L-ABC123" };
 const Z = { ansicht: "code", code: "", gruppe: SEITE, jahrgang: null, schritt: 0, antworten: {}, meldung: "", sendet: false, vorher: null };
 const anrede = () => (Z.gruppe === "E" ? T.Sie : T.du);
+// Sprachen nur für Eltern. U() übersetzt einen deutschen Text; Antwortwerte bleiben immer deutsch.
+const SPR = (SEITE === "E" && window.SPRACHEN) || [{ code: "de", name: "Deutsch", rtl: false }];
+Z.sprache = (() => {
+  if (SPR.length < 2) return "de";
+  try { const g = sessionStorage.getItem("befragung-sprache"); if (g && SPR.some((x) => x.code === g)) return g; } catch (e) {}
+  const n = (navigator.language || "de").slice(0, 2).toLowerCase();
+  return SPR.some((x) => x.code === n) ? n : "de";
+})();
+function U(de, werte) {
+  let s = de;
+  if (Z.sprache !== "de" && window.UEBERSETZUNG && window.UEBERSETZUNG[Z.sprache] && window.UEBERSETZUNG[Z.sprache][de]) s = window.UEBERSETZUNG[Z.sprache][de];
+  if (werte) s = s.replace(/\{(\w+)\}/g, (_, k) => werte[k]);
+  return s;
+}
+const rtl = () => !!(SPR.find((x) => x.code === Z.sprache) || {}).rtl;
+function spracheAnwenden() {
+  document.documentElement.lang = Z.sprache; document.documentElement.dir = rtl() ? "rtl" : "ltr";
+  document.title = U(SEITENTITEL[SEITE]) + " – Lerncampus Wascherde";
+  SPRACHE = Z.sprache;
+  try { sessionStorage.setItem("befragung-sprache", Z.sprache); } catch (e) {}
+}
+const sprachwahl = () => SPR.length < 2 ? "" : `<label class="sprachwahl"><span aria-hidden="true">🌐</span><select data-sprachwahl aria-label="Sprache / Language">` +
+  SPR.map((x) => `<option value="${x.code}"${x.code === Z.sprache ? " selected" : ""}>${x.name}</option>`).join("") + `</select></label>`;
 const speicherSchluessel = () => "befragung-" + Z.code;
 function sichern() { try { sessionStorage.setItem(speicherSchluessel(), JSON.stringify({ schritt: Z.schritt, antworten: Z.antworten })); } catch (e) {} }
 
@@ -304,32 +341,32 @@ function beantwortet(st) {
 }
 
 // ---------- Bausteine ----------
-const weg = (p) => `<div class="weg" aria-hidden="true"><span>Start</span><div class="spur"><div class="gefahren" style="width:${p}%"></div><div class="ort" style="left:${p}%"><i></i></div></div><span>Ziel</span></div>`;
+const weg = (p) => `<div class="weg" aria-hidden="true"><span>${U("Start")}</span><div class="spur"><div class="gefahren" style="width:${p}%"></div><div class="ort" style="left:${p}%"><i></i></div></div><span>${U("Ziel")}</span></div>`;
 // Vorlesen nur mit der Systemstimme des Geräts; gibt es für die Sprache keine Stimme, wird die Taste ausgeblendet
-let SPRACHE = "de";
+var SPRACHE = "de";
 const stimme = () => ("speechSynthesis" in window) ? speechSynthesis.getVoices().find((v) => (v.lang || "").toLowerCase().replace("_", "-").startsWith(SPRACHE)) : null;
 let hatteStimme = !!stimme();
 if ("speechSynthesis" in window) speechSynthesis.addEventListener("voiceschanged", () => {
   const jetzt = !!stimme(); if (jetzt !== hatteStimme) { hatteStimme = jetzt; if (Z.ansicht === "schritt" && !document.activeElement.matches("textarea")) zeichnen(); }
 });
-const vorlesenTaste = () => stimme() ? `<button type="button" class="vorlesen" data-aktion="vorlesen">${LAUTSPRECHER}Vorlesen</button>` : "";
-const links = () => `<div class="links"><button type="button" data-aktion="datenschutz">Datenschutz</button><button type="button" data-aktion="grundlagen">Grundlagen</button></div>`;
+const vorlesenTaste = () => stimme() ? `<button type="button" class="vorlesen" data-aktion="vorlesen">${LAUTSPRECHER}${U("Vorlesen")}</button>` : "";
+const links = () => `<div class="links"><button type="button" data-aktion="datenschutz">${U("Datenschutz")}</button><button type="button" data-aktion="grundlagen">${U("Grundlagen")}</button></div>`;
 
 function ansichtCode() {
-  return `<h1>${SEITENTITEL[SEITE]}</h1>
-  <p>Bitte persönlichen Code eingeben.</p>
-  <label class="feld" for="code">Code</label>
+  return `${sprachwahl()}<h1>${U(SEITENTITEL[SEITE])}</h1>
+  <p>${U("Bitte persönlichen Code eingeben.")}</p>
+  <label class="feld" for="code">${U("Code")}</label>
   <input class="code" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" value="${esc(Z.code)}" placeholder="z. B. ${BEISPIEL[SEITE]}">
-  ${Z.meldung ? `<div class="meldung fehler" role="alert">${esc(Z.meldung)}</div>` : ""}
-  <div class="navi eins"><button class="taste" data-aktion="pruefen">Weiter</button></div>${links()}`;
+  ${Z.meldung ? `<div class="meldung fehler" role="alert">${esc(U(Z.meldung))}</div>` : ""}
+  <div class="navi eins"><button class="taste" data-aktion="pruefen">${U("Weiter")}</button></div>${links()}`;
 }
 function ansichtBegruessung() {
   const t = anrede();
-  return `<h1>${t.hallo}</h1><p>${t.anonym}</p>
-  <label class="feld" for="code">${Z.gruppe === "E" ? "Ihr Code" : "Dein Code"}</label>
+  return `${sprachwahl()}<h1>${U(t.hallo)}</h1><p>${U(t.anonym)}</p>
+  <label class="feld" for="code">${U(Z.gruppe === "E" ? "Ihr Code" : "Dein Code")}</label>
   <input class="code" id="code" value="${esc(zeigeCode(Z.code))}" readonly>
-  ${Z.test ? `<div class="test">Testcode – die Antworten werden später gelöscht.</div>` : ""}
-  <div class="navi eins"><button class="taste" data-aktion="los">Starten</button></div>${links()}`;
+  ${Z.test ? `<div class="test" lang="de" dir="ltr">Testcode – die Antworten werden später gelöscht.</div>` : ""}
+  <div class="navi eins"><button class="taste" data-aktion="los">${U("Starten")}</button></div>${links()}`;
 }
 // Rahmen der Frageseiten: Fortschritt oben, Karten-Karussell, Tasten unten
 function ansichtSchritt() {
@@ -344,17 +381,17 @@ function kopfzone() {
 function kartenkopf(i, live) {
   const liste = schritte(); if (liste[i].typ === "einleitung") return "";
   const { nr, gesamt } = zaehlung(liste, i);
-  return `<div class="stand"><span>Frage ${nr} von ${gesamt}</span>${live ? vorlesenTaste() : ""}</div>`;
+  return `<div class="stand"><span>${U("Frage {nr} von {gesamt}", { nr, gesamt })}</span>${live ? vorlesenTaste() : ""}</div>`;
 }
 function navizone() {
   const liste = schritte(); const st = liste[Z.schritt]; const letzte = Z.schritt === liste.length - 1;
-  const meldung = Z.meldung ? `<div class="meldung fehler" role="alert">${esc(Z.meldung)}</div>` : "";
-  if (st.typ === "einleitung") return `<div class="navi eins"><button class="taste" data-aktion="weiter">Los geht’s</button></div>`;
-  const zurueck = `<button class="taste neben" data-aktion="zurueck">Zurück</button>`;
+  const meldung = Z.meldung ? `<div class="meldung fehler" role="alert">${esc(U(Z.meldung))}</div>` : "";
+  if (st.typ === "einleitung") return `<div class="navi eins"><button class="taste" data-aktion="weiter">${U("Los geht’s")}</button></div>`;
+  const zurueck = `<button class="taste neben" data-aktion="zurueck">${U("Zurück")}</button>`;
   // Regler und Lieblingsfach: nur „Zurück“ – nach dem Antworten geht es automatisch weiter
   if (["regler", "auswahl", "angabe", "einsatz"].includes(st.typ)) return `<div class="navi eins">${zurueck}</div>${meldung}`;
   const frei = st.typ === "offen" || beantwortet(st);
-  return `<div class="navi">${zurueck}<button class="taste" data-aktion="${letzte ? "senden" : "weiter"}" ${frei && !Z.sendet ? "" : "disabled"}>${letzte ? (Z.sendet ? "Wird gesendet …" : "Absenden") : "Weiter"}</button></div>${meldung}`;
+  return `<div class="navi">${zurueck}<button class="taste" data-aktion="${letzte ? "senden" : "weiter"}" ${frei && !Z.sendet ? "" : "disabled"}>${U(letzte ? (Z.sendet ? "Wird gesendet …" : "Absenden") : "Weiter")}</button></div>${meldung}`;
 }
 // Inhalt einer Karte. live = aktuelle Karte (mit ids); Nachbarkarten sind nur Ansicht.
 function karteHtml(st, live, i) { return kartenkopf(i, live) + karteInhalt(st, live); }
@@ -362,7 +399,7 @@ function karteInhalt(st, live) {
   const t = anrede(); const A = Z.antworten; const id = (x) => live ? ` id="${x}"` : "";
   if (st.typ === "einleitung") {
     const E = window.FRAGEN[Z.gruppe].einleitung;
-    return `<h1>${esc(E.titel)}</h1><p>${esc(E.text)}</p><p>Es gibt keine richtigen oder falschen Antworten. Das Ausfüllen dauert etwa zehn Minuten.</p>`;
+    return `<h1>${esc(U(E.titel))}</h1><p>${esc(U(E.text))}</p><p>${U("Es gibt keine richtigen oder falschen Antworten. Das Ausfüllen dauert etwa zehn Minuten.")}</p>`;
   }
   if (st.typ === "angabe") {
     // Angaben zur Person: eine Karte je Angabe, Antippen führt weiter
@@ -378,22 +415,22 @@ function karteInhalt(st, live) {
   }
   if (st.typ === "regler") {
     const v = A[st.a.id]; const gesetzt = typeof v === "number";
-    return `<h1${id("frage")}>${esc(st.a.text)}</h1>
+    return `<h1${id("frage")}>${esc(U(st.a.text))}</h1>
     <div class="regler">
       <div class="enden" aria-hidden="true"><span>🙁</span><span>😀</span></div>
       <div class="bahn"><input type="range" min="0" max="100" step="1" value="${gesetzt ? v : 50}"${live ? ` aria-labelledby="frage"` : ""} aria-valuetext="${gesetzt ? v + " Prozent" : "noch nicht gewählt"}"></div>
-      <div class="skala"><span>stimmt gar nicht</span><span>stimmt genau</span></div>
-      <div class="hinweis-mitte">${gesetzt ? t.antippen : t.schieben}</div>
+      <div class="skala"><span>${U("stimmt gar nicht")}</span><span>${U("stimmt genau")}</span></div>
+      <div class="hinweis-mitte">${U(gesetzt ? t.antippen : t.schieben)}</div>
     </div>`;
   }
   if (st.typ === "auswahl") {
     const keine = Z.gruppe === "S" ? "Möchte ich nicht sagen" : "Keine Angabe";
-    return `<h1${id("frage")}>${esc(st.a.text)}</h1><div class="wahl chips" style="margin-top:18px">` +
-      st.a.optionen.concat([keine]).map((o) => `<button type="button" aria-pressed="${A[st.a.id] === o}" data-wahl="${esc(st.a.id)}" data-wert="${esc(o)}">${esc(o)}</button>`).join("") + `</div>`;
+    return `<h1${id("frage")}>${esc(U(st.a.text))}</h1><div class="wahl chips" style="margin-top:18px">` +
+      st.a.optionen.concat([keine]).map((o) => `<button type="button" aria-pressed="${A[st.a.id] === o}" data-wahl="${esc(st.a.id)}" data-wert="${esc(o)}">${esc(U(o))}</button>`).join("") + `</div>`;
   }
   if (st.typ === "offen") {
-    return `<h1${id("frage")}>${esc(st.a.text)}</h1><label class="feld"${live ? ` for="antwort"` : ""}>${t.antwort}</label>
-    <textarea${id("antwort")} maxlength="1500">${esc(A[st.a.id] || "")}</textarea><p class="klein">${t.nichts}</p>`;
+    return `<h1${id("frage")}>${esc(U(st.a.text))}</h1><label class="feld"${live ? ` for="antwort"` : ""}>${U(t.antwort)}</label>
+    <textarea${id("antwort")} maxlength="1500" dir="auto">${esc(A[st.a.id] || "")}</textarea><p class="klein">${U(t.nichts)}</p>`;
   }
   return "";
 }
@@ -403,14 +440,14 @@ function karussell() {
   const liste = schritte(); const i0 = Z.schritt;
   const da = new Map(); b.querySelectorAll(".karte:not([data-weg])").forEach((k) => da.set(+k.dataset.i, k));
   const neu = [];
-  da.forEach((k, i) => { if (Math.abs(i - i0) > 2 || i >= liste.length) { k.dataset.weg = "1"; k.dataset.pos = i > i0 ? 3 : -3; setTimeout(() => k.remove(), 600); } });
+  da.forEach((k, i) => { if (Math.abs(i - i0) > 2 || i >= liste.length) { k.dataset.weg = "1"; k.dataset.pos = (i > i0 ? 3 : -3) * (rtl() ? -1 : 1); setTimeout(() => k.remove(), 600); } });
   for (let i = Math.max(0, i0 - 2); i <= Math.min(liste.length - 1, i0 + 2); i++) {
     const pos = i - i0; let k = da.get(i);
     if (!k || k.dataset.weg) {
       k = document.createElement("div"); k.className = "karte"; k.dataset.i = i;
-      k.dataset.pos = pos > 0 ? 3 : pos < 0 ? -3 : (karussell.richtung > 0 ? 3 : karussell.richtung < 0 ? -3 : 0);
+      k.dataset.pos = (rtl() ? -1 : 1) * (pos > 0 ? 3 : pos < 0 ? -3 : (karussell.richtung > 0 ? 3 : karussell.richtung < 0 ? -3 : 0));
       b.appendChild(k); neu.push([k, pos]);
-    } else if (+k.dataset.pos !== pos) neu.push([k, pos]);
+    } else if (+k.dataset.pos !== pos * (rtl() ? -1 : 1)) neu.push([k, pos]);
     k.classList.toggle("offen", liste[i].typ === "offen");
     if (pos === 0) {
       if (!k.dataset.live) { k.innerHTML = karteHtml(liste[i], true, i); k.dataset.live = "1"; binden(k); }
@@ -420,35 +457,38 @@ function karussell() {
     }
   }
   b.offsetWidth; // Startlage übernehmen, dann gleiten
-  neu.forEach(([k, pos]) => { k.dataset.pos = pos; });
+  const sp = rtl() ? -1 : 1;   // Rechts-nach-links: die nächste Karte steht links
+  neu.forEach(([k, pos]) => { k.dataset.pos = pos * sp; });
   karussell.richtung = 0;
 }
 
 function ansichtDanke() {
   const t = anrede();
-  return weg(100) + `<h1 style="margin-top:40px">Danke fürs Mitmachen.</h1><p>${t.danke2}</p><p>${ERGEBNISSE[Z.gruppe]}</p><p class="klein" style="margin-top:28px">${t.schliessen}</p>
+  return weg(100) + `<h1 style="margin-top:40px">${U("Danke fürs Mitmachen.")}</h1><p>${U(t.danke2)}</p><p>${U(ERGEBNISSE[Z.gruppe])}</p><p class="klein" style="margin-top:28px">${U(t.schliessen)}</p>
   <div class="dg"><svg viewBox="30 4 296 300" role="img" aria-label="dg"><path d="M 144.5 128.0 C 124 104, 62 112, 56 156 C 50 198, 98 208, 124 190 C 138 180, 142.0 166.0, 142.9 150.0 C 145.2 110.3, 151.6 64.2, 163.0 30.0 C 149.0 72.0, 142.5 132.0, 142.0 176.0 C 141.6 198, 160 205, 174 192 C 184 182, 194.7 161.6, 207.4 138.9 C 213.7 127.6, 225.1 120.0, 238.0 120.0 C 257.9 120.0, 274.0 137.9, 274.0 160.0 C 274.0 182.1, 257.9 200.0, 238.0 200.0 C 218.1 200.0, 202.0 182.1, 202.0 160.0 C 202.0 137.9, 218.1 120.0, 238.0 120.0 C 257.9 120.0, 274.0 137.9, 274.0 160.0 C 274 200, 275 238, 262 263 C 248 290, 210 288, 210 268 C 210 248, 252 234, 304 224" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
 }
 function ansichtDatenschutz() {
   const du = Z.gruppe !== "E" && Z.gruppe !== null;
   const d = du ? { n: "deinem Namen", a: "Deine Antworten", c: "deinen Code", j: "dein Jahrgang" } : { n: "Ihrem Namen", a: "Ihre Antworten", c: "Ihren Code", j: "der Jahrgang" };
-  return `<h1>Datenschutz</h1>
-  <p class="absatz"><strong>Freiwillig.</strong> Mitmachen ist freiwillig. Wer nicht mitmacht, hat keine Nachteile.</p>
-  <p class="absatz"><strong>Anonym.</strong> Wir fragen nicht nach ${d.n}. ${d.a} werden ohne ${d.c} gespeichert. So kann niemand sie einer Person zuordnen.</p>
-  <p class="absatz"><strong>Das wird gespeichert.</strong> ${d.a}, die Gruppe (Kind, Eltern oder Lehrkraft), ${d.j} und das Datum.</p>
-  <p class="absatz"><strong>Hier liegen die Daten.</strong> Auf einem Server in Frankfurt am Main (Anbieter: Supabase). Die Webseite selbst kommt von GitHub.</p>
-  <p class="absatz"><strong>Das sehen wir.</strong> Nur das Auswertungsteam sieht die Ergebnisse, und nur zusammengefasst. Gruppen mit weniger als fünf Antworten zeigen wir nicht einzeln.</p>
-  <p class="absatz"><strong>Löschen.</strong> Die Antworten und Daten werden nach Durchführung und Auswertung der Umfrage gelöscht.</p>
-  <div class="navi eins"><button class="taste neben" data-aktion="schliessen">Zurück</button></div>`;
+  const P = (k, t) => `<p class="absatz"><strong>${U(k)}</strong> ${U(t)}</p>`;
+  return `<h1>${U("Datenschutz")}</h1>` +
+    P("Freiwillig.", "Mitmachen ist freiwillig. Wer nicht mitmacht, hat keine Nachteile.") +
+    P("Anonym.", `Wir fragen nicht nach ${d.n}. ${d.a} werden ohne ${d.c} gespeichert. So kann niemand sie einer Person zuordnen.`) +
+    P("Das wird gespeichert.", `${d.a}, die Gruppe (Kind, Eltern oder Lehrkraft), ${d.j} und das Datum.`) +
+    P("Hier liegen die Daten.", "Auf einem Server in Frankfurt am Main (Anbieter: Supabase). Die Webseite selbst kommt von GitHub.") +
+    P("Das sehen wir.", "Nur das Auswertungsteam sieht die Ergebnisse, und nur zusammengefasst. Gruppen mit weniger als fünf Antworten zeigen wir nicht einzeln.") +
+    P("Löschen.", "Die Antworten und Daten werden nach Durchführung und Auswertung der Umfrage gelöscht.") +
+    `<div class="navi eins"><button class="taste neben" data-aktion="schliessen">${U("Zurück")}</button></div>`;
 }
 function ansichtGrundlagen() {
-  return `<h1>Worauf dieser Fragebogen beruht</h1><p class="klein">Aufbau, Fragen und Ablauf folgen Empfehlungen zur schulinternen Evaluation aus diesen Quellen:</p>
-  <ol class="quellen">${QUELLEN.map((q) => `<li>${esc(q)}</li>`).join("")}</ol>
-  <div class="navi eins"><button class="taste neben" data-aktion="schliessen">Zurück</button></div>`;
+  return `<h1>${U("Worauf dieser Fragebogen beruht")}</h1><p class="klein">${U("Aufbau, Fragen und Ablauf folgen Empfehlungen zur schulinternen Evaluation aus diesen Quellen:")}</p>
+  <ol class="quellen" dir="ltr" lang="de">${QUELLEN.map((q) => `<li>${esc(q)}</li>`).join("")}</ol>
+  <div class="navi eins"><button class="taste neben" data-aktion="schliessen">${U("Zurück")}</button></div>`;
 }
 
 function zeichnen(richtung) {
-  $("#kopftitel").textContent = { S: "Befragung Kinder", E: "Befragung Eltern", L: "Befragung Kollegium" }[SEITE];
+  spracheAnwenden();
+  $("#kopftitel").textContent = U({ S: "Befragung Kinder", E: "Befragung Eltern", L: "Befragung Kollegium" }[SEITE]);
   const inhalt = $("#inhalt");
   if (Z.ansicht === "schritt" && inhalt.classList.contains("mit-karten")) {
     // Fortschrittsbalken gleitet weiter statt neu aufgebaut zu werden
@@ -480,12 +520,13 @@ function wischenBinden() {
   b.addEventListener("touchend", (e) => {
     if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
     if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-    if (dx < 0) vorBlaettern(); else zurueck();
+    if ((dx < 0) !== rtl()) vorBlaettern(); else zurueck();
   });
   b.addEventListener("click", (e) => {
     if (e.target.closest('.karte[data-pos="0"]')) return;
     const r = b.getBoundingClientRect(); const mitte = r.left + r.width / 2; const w = b.querySelector('.karte[data-pos="0"]').offsetWidth / 2;
-    if (e.clientX > mitte + w) vorBlaettern(); else if (e.clientX < mitte - w) zurueck();
+    const vor = rtl() ? e.clientX < mitte - w : e.clientX > mitte + w, rueck = rtl() ? e.clientX > mitte + w : e.clientX < mitte - w;
+    if (vor) vorBlaettern(); else if (rueck) zurueck();
   });
 }
 // Vorblättern nur, wenn die aktuelle Pflichtfrage beantwortet ist (nicht über die letzte Karte hinaus)
@@ -547,13 +588,13 @@ async function senden() {
   const antworten = Object.assign({ version: 1 }, Z.antworten);
   try {
     const info = {};
-    const r = await rpc("fragebogen_absenden", { p_code: Z.code, p_antworten: antworten, p_sprache: "de" }, info);
+    const r = await rpc("fragebogen_absenden", { p_code: Z.code, p_antworten: antworten, p_sprache: Z.sprache }, info);
     Z.sendet = false;
     // „benutzt“ nach einer Wiederholung heißt: der erste Versuch ist doch angekommen
     if (r.status === "ok" || (r.status === "benutzt" && info.versuche > 1)) { try { sessionStorage.removeItem(speicherSchluessel()); } catch (e) {} Z.ansicht = "danke"; }
     else if (r.status === "benutzt") Z.meldung = "Mit diesem Code wurde schon geantwortet. Jeder Code gilt nur einmal.";
-    else Z.meldung = "Das hat nicht geklappt. Bitte versuche es noch einmal.";
-  } catch (e) { Z.sendet = false; Z.meldung = "Keine Verbindung. Deine Antworten sind noch da – bitte versuche es gleich noch einmal."; }
+    else Z.meldung = SEITE === "E" ? "Das hat nicht geklappt. Bitte versuchen Sie es noch einmal." : "Das hat nicht geklappt. Bitte versuche es noch einmal.";
+  } catch (e) { Z.sendet = false; Z.meldung = SEITE === "E" ? "Keine Verbindung. Ihre Antworten sind noch da – bitte versuchen Sie es gleich noch einmal." : "Keine Verbindung. Deine Antworten sind noch da – bitte versuche es gleich noch einmal."; }
   zeichnen();
 }
 
@@ -566,7 +607,7 @@ function vorlesen() {
   const st = schritte()[Z.schritt]; const synth = window.speechSynthesis; synth.cancel();
   const karte = document.querySelector('#inhalt .karte[data-pos="0"]') || document;
   let text = (karte.querySelector("h1") || {}).textContent || "";
-  if (st.typ === "regler") text += ". " + anrede().schieben + " Links heißt: stimmt gar nicht. Rechts heißt: stimmt genau. Wenn du loslässt, geht es weiter.".replace("Wenn du loslässt", Z.gruppe === "E" ? "Wenn Sie loslassen" : "Wenn du loslässt");
+  if (st.typ === "regler") text += ". " + U(anrede().schieben) + " " + (Z.gruppe === "E" ? U("Links heißt: stimmt gar nicht. Rechts heißt: stimmt genau. Wenn Sie loslassen, geht es weiter.") : "Links heißt: stimmt gar nicht. Rechts heißt: stimmt genau. Wenn du loslässt, geht es weiter.");
   if (st.typ === "auswahl" || st.typ === "einsatz" || st.typ === "angabe") text += ". " + [...karte.querySelectorAll(".wahl button, .gruppe-titel")].map((b) => b.textContent.trim()).join(". ");
   const s = stimme(); if (!s) return;
   const u = new SpeechSynthesisUtterance(text); u.voice = s; u.lang = s.lang; u.rate = 0.95;
@@ -597,6 +638,12 @@ document.addEventListener("click", (e) => {
   else if (aktion === "vorlesen") vorlesen();
   else if (aktion === "datenschutz" || aktion === "grundlagen") { Z.vorher = Z.ansicht; Z.ansicht = aktion; zeichnen(); }
   else if (aktion === "schliessen") { Z.ansicht = Z.vorher || "code"; zeichnen(); }
+});
+document.addEventListener("change", (e) => {
+  if (!e.target.matches("[data-sprachwahl]")) return;
+  const code = $("#code") && Z.ansicht === "code" ? $("#code").value : null;
+  Z.sprache = e.target.value; if (code !== null) Z.code = code;
+  zeichnen(); const w = $("[data-sprachwahl]"); if (w) w.focus();
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.id === "code" && Z.ansicht === "code") pruefen(e.target.value); });
 

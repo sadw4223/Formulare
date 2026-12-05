@@ -103,7 +103,8 @@ const EINSATZ = { A: "Lernbegleitung", B: "Unterricht im Lerncampus", C: "nur Au
 const $ = (s) => document.querySelector(s);
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 let DATEN = null;
-const W = { test: false, jahrgang: "alle", einsatz: "alle" };
+// Testantworten liefert die Datenbank gar nicht erst aus – sie zählen nie mit.
+const W = { jahrgang: "alle", einsatz: "alle" };
 
 async function laden(schluessel) {
   const r = await fetch(`${API.url}/rest/v1/rpc/auswertung_daten`, { method: "POST", headers: { apikey: API.key, "Content-Type": "application/json" }, body: JSON.stringify({ p_schluessel: schluessel }) });
@@ -122,7 +123,7 @@ function anmeldeseite(meldung) {
     e.preventDefault(); const s = $("#s").value;
     try {
       const d = await laden(s);
-      if (d.status === "ok") { try { sessionStorage.setItem("auswertung", s); } catch (x) {} DATEN = d; W.test = !d.antworten.some((a) => !a.test); zeichnen(); }
+      if (d.status === "ok") { try { sessionStorage.setItem("auswertung", s); } catch (x) {} DATEN = d; zeichnen(); }
       else anmeldeseite(d.status === "kein_schluessel" ? "Es ist noch kein Auswertungsschlüssel gesetzt." : "Der Schlüssel stimmt nicht.");
     } catch (x) { anmeldeseite("Keine Verbindung. Bitte später noch einmal versuchen."); }
   });
@@ -130,7 +131,7 @@ function anmeldeseite(meldung) {
 
 // ---------- Rechnen ----------
 function antworten(g) {
-  return DATEN.antworten.filter((a) => a.gruppe === g && (W.test || !a.test) && (g === "L" || W.jahrgang === "alle" || String(a.jahrgang) === W.jahrgang)
+  return DATEN.antworten.filter((a) => a.gruppe === g && (g === "L" || W.jahrgang === "alle" || String(a.jahrgang) === W.jahrgang)
     && (g !== "L" || W.einsatz === "alle" || a.a.einsatz === W.einsatz));
 }
 function werte(liste, id) { return liste.map((a) => a.a[id]).filter((v) => typeof v === "number"); }
@@ -156,14 +157,12 @@ function verteilungsbild(g, xs) {
 function zeichnen() {
   $("#aktionen").hidden = false;
   const A = { S: antworten("S"), E: antworten("E"), L: antworten("L") };
-  const alleEcht = DATEN.antworten.filter((a) => !a.test).length;
   let h = `<h1>Befragung zum Lerncampus</h1><p class="klein">Stand: ${new Date().toLocaleString("de-DE", { dateStyle: "long", timeStyle: "short" })} · Werte = Mittelwert der Reglerposition (0 % „stimmt gar nicht“ bis 100 % „stimmt genau“). Gruppen mit weniger als fünf Antworten werden nicht gezeigt.</p>`;
-  if (!alleEcht) h += `<div class="test-hinweis">Noch keine echten Antworten. Angezeigt werden die Testantworten.</div>`;
+  if (!DATEN.antworten.length) h += `<div class="test-hinweis">Noch keine Antworten eingegangen. Testantworten zählen nicht mit.</div>`;
 
   h += `<div class="filter">
     <label>Jahrgang <select id="fJ"><option value="alle">alle</option><option value="5">5</option><option value="6">6</option></select></label>
-    <label>Lehrkräfte <select id="fE"><option value="alle">alle</option>${Object.entries(EINSATZ).map(([k, v]) => `<option value="${k}">${k} – ${v}</option>`).join("")}</select></label>
-    <label><input type="checkbox" id="fT" ${W.test ? "checked" : ""}> Testantworten einbeziehen</label></div>`;
+    <label>Lehrkräfte <select id="fE"><option value="alle">alle</option>${Object.entries(EINSATZ).map(([k, v]) => `<option value="${k}">${k} – ${v}</option>`).join("")}</select></label></div>`;
 
   // Rücklauf
   h += `<h2>Rücklauf</h2><div class="kacheln">` + ["S", "E", "L"].map((g) => {
@@ -221,7 +220,6 @@ function zeichnen() {
   $("#fJ").value = W.jahrgang; $("#fE").value = W.einsatz;
   $("#fJ").addEventListener("change", (e) => { W.jahrgang = e.target.value; zeichnen(); });
   $("#fE").addEventListener("change", (e) => { W.einsatz = e.target.value; zeichnen(); });
-  $("#fT").addEventListener("change", (e) => { W.test = e.target.checked; zeichnen(); });
 }
 function zaehlliste(paare, g, gesamt) {
   if (gesamt < MIN) return `<p class="zuwenig">weniger als fünf Antworten – nicht gezeigt</p>`;
@@ -231,13 +229,13 @@ function zaehlliste(paare, g, gesamt) {
 
 // ---------- Export (Excel öffnet CSV mit Semikolon) ----------
 function exportieren() {
-  const zeilen = DATEN.antworten.filter((a) => W.test || !a.test);
+  const zeilen = DATEN.antworten;
   const schluessel = new Set(); zeilen.forEach((r) => Object.keys(r.a).forEach((k) => k !== "version" && schluessel.add(k)));
   const ordnung = []; ["S", "E", "L"].forEach((g) => { ["geschlecht", "alter", "einsatz"].forEach((k) => schluessel.has(k) && !ordnung.includes(k) && ordnung.push(k));
     F[g].aussagen.forEach((a) => ordnung.push(a.id)); ordnung.push("fach"); F[g].offen.forEach((o) => ordnung.push(o.id)); });
-  const spalten = ["gruppe", "jahrgang", "sprache", "eingang", "test"].concat([...new Set(ordnung)].filter((k) => schluessel.has(k)));
+  const spalten = ["gruppe", "jahrgang", "sprache", "eingang"].concat([...new Set(ordnung)].filter((k) => schluessel.has(k)));
   const zelle = (v) => { if (v === undefined || v === null) return ""; const s = String(v); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-  const text = [spalten.join(";")].concat(zeilen.map((r) => spalten.map((k) => zelle(k in r ? (k === "gruppe" ? GR[r.gruppe] : k === "test" ? (r.test ? "ja" : "nein") : r[k]) : r.a[k])).join(";"))).join("\r\n");
+  const text = [spalten.join(";")].concat(zeilen.map((r) => spalten.map((k) => zelle(k in r ? (k === "gruppe" ? GR[r.gruppe] : r[k]) : r.a[k])).join(";"))).join("\r\n");
   const url = URL.createObjectURL(new Blob(["﻿" + text], { type: "text/csv;charset=utf-8" }));
   const a = document.createElement("a"); a.href = url; a.download = "Auswertung Befragung Lerncampus.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
@@ -247,7 +245,7 @@ $("#abmelden").addEventListener("click", () => { try { sessionStorage.removeItem
 
 (async () => {
   let s = null; try { s = sessionStorage.getItem("auswertung"); } catch (x) {}
-  if (s) { try { const d = await laden(s); if (d.status === "ok") { DATEN = d; W.test = !d.antworten.some((a) => !a.test); zeichnen(); return; } } catch (x) {} }
+  if (s) { try { const d = await laden(s); if (d.status === "ok") { DATEN = d; zeichnen(); return; } } catch (x) {} }
   anmeldeseite();
 })();
 </script>
