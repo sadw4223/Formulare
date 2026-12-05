@@ -20,13 +20,15 @@
   html, body { margin: 0; background: var(--grund); }
   body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--text); font-size: 17px; line-height: 1.45; -webkit-text-size-adjust: 100%; }
   button, input, textarea { font: inherit; }
-  .seite { max-width: 34rem; min-height: 100svh; margin: 0 auto; padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+  html, body { height: 100%; overflow: hidden; }
+  .seite { max-width: 34rem; height: 100vh; height: 100svh; margin: 0 auto; padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
   .kopf { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--linie); }
   .kopf svg { width: 30px; height: 30px; flex: none; }
   .kopftitel { font-size: 19px; line-height: 1.15; font-weight: 700; color: var(--tinte); }
   .wortmarke { font-size: 9.5px; font-weight: 800; letter-spacing: 1.2px; margin-top: 4px; }
   .wortmarke .o { color: var(--logo-orange); } .wortmarke .b { color: var(--logo-blau); }
-  main { flex: 1; display: flex; flex-direction: column; }
+  main { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-x: hidden; overflow-y: auto; }
+  main.mit-karten { overflow: visible; }
   h1 { font-size: 28px; line-height: 1.18; font-weight: 700; color: var(--tinte); margin: 28px 0 0; text-wrap: balance; }
   p { margin: 12px 0 0; text-wrap: pretty; }
   .klein { font-size: 15px; }
@@ -66,7 +68,8 @@
   .wahl.chips { flex-direction: row; flex-wrap: wrap; gap: 10px; }
   .wahl button { min-height: 48px; padding: 10px 16px; border-radius: 12px; background: #fff; border: 1.5px solid var(--linie); color: var(--tinte); font-size: 17px; font-weight: 500; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 14px; line-height: 1.35; }
   .wahl.raster button, .wahl.chips button { justify-content: center; text-align: center; }
-  .wahl button[aria-pressed="true"] { border: 2px solid var(--logo-blau); font-weight: 700; padding: 9.5px 15.5px; }
+  /* gewählt: gleiche Maße, nur Farbe – nichts verschiebt sich */
+  .wahl button[aria-pressed="true"] { border-color: var(--logo-blau); box-shadow: 0 0 0 1px var(--logo-blau); background: #eef4fe; }
   .gruppe-titel { margin-top: 22px; font-size: 15px; font-weight: 700; color: var(--tinte); }
   .punkt { flex: none; width: 22px; height: 22px; border-radius: 11px; border: 2px solid #b8c4d0; }
   [aria-pressed="true"] .punkt { border: 7px solid var(--logo-blau); }
@@ -84,15 +87,26 @@
   .absatz { margin-top: 10px; font-size: 15px; line-height: 1.45; }
   /* kleine Telefone (z. B. iPhone SE): weniger Luft, damit „Weiter“ ohne Scrollen sichtbar bleibt.
      Radar-Schimmer reicht ca. 32 px um den Punkt: Abstände bleiben größer (9 px halber Punkt + Abstand). */
+  /* realistische Handyhöhen (Safari mit Leisten): enger setzen, Radar kleiner */
+  @media (max-height: 820px) {
+    .weg { margin-top: 24px; } .stand { margin-top: 18px; }
+    .weg .ort::before, .weg .ort::after { animation-name: radarKlein; }
+    .wahl button { min-height: 44px; padding-top: 8px; padding-bottom: 8px; }
+    .gruppe-titel { margin-top: 14px; }
+    .navi { padding-top: 14px; }
+  }
+  @keyframes radarKlein { from { transform: scale(1); opacity: 1; } to { transform: scale(2.6); opacity: 0; } }
   @media (max-height: 700px) {
+    .kopf { padding-bottom: 8px; } .kopf svg { width: 26px; height: 26px; } .kopftitel { font-size: 17px; }
+    .weg { margin-top: 20px; } .stand { margin-top: 14px; min-height: 40px; } .vorlesen { height: 40px; }
+    .wahl.chips { gap: 7px; } .wahl.chips button { padding-left: 12px; padding-right: 12px; }
+    .taste { height: 50px; font-size: 18px; }
     .seite { padding-top: max(16px, env(safe-area-inset-top)); padding-bottom: max(16px, env(safe-area-inset-bottom)); }
     .weg { margin-top: 26px; } .stand { margin-top: 24px; }
     h1 { font-size: 23px; margin-top: 18px; }
     .regler { margin-top: 20px; } .enden { font-size: 28px; }
     .wahl button { min-height: 44px; padding-top: 8px; padding-bottom: 8px; }
-    .wahl button[aria-pressed="true"] { padding-top: 7.5px; padding-bottom: 7.5px; }
     .gruppe-titel, label.feld { margin-top: 14px; }
-    textarea { height: 130px; }
     .wahl button { font-size: 16px; } .wahl { gap: 7px; }
     .wahl button { min-height: 42px; } .gruppe-titel, label.feld { margin-top: 10px; } p.klein { margin-top: 8px; } .navi { padding-top: 12px; }
     .navi { padding-top: 16px; }
@@ -110,7 +124,7 @@
     .taste { height: 64px; font-size: 21px; } .taste.neben { font-size: 20px; }
     .wahl button { min-height: 56px; font-size: 19px; }
     .vorlesen { height: 52px; font-size: 18px; }
-    textarea { height: 260px; font-size: 20px; }
+    textarea { font-size: 20px; }
     input.code { height: 64px; font-size: 26px; }
     .navi { max-width: 520px; width: 100%; margin-left: auto; margin-right: auto; }
   }
@@ -119,28 +133,77 @@
     .seite { max-width: 720px; }
     h1 { font-size: 40px; }
   }
-  /* Kartenwechsel: neue Karte kommt von rechts, alte geht nach links (beim Zurückblättern umgekehrt) */
+  /* Karten-Karussell wie das Album-Karussell (Cover Flow) in iTunes:
+     aktuelle Karte in der Mitte, die Nachbarn stehen schräg daneben. */
   body { overflow-x: hidden; }
   .kopfzone { flex: none; }
-  .kartenbuehne { display: grid; position: relative; }
-  .karte { grid-area: 1 / 1; min-width: 0; background: var(--grund); }
-  .karte.rein-rechts { animation: reinRechts .42s cubic-bezier(.2,.8,.2,1) .12s both; }
-  .karte.rein-links { animation: reinLinks .42s cubic-bezier(.2,.8,.2,1) .12s both; }
-  .karte.raus-links { animation: rausLinks .26s cubic-bezier(.4,0,1,1) both; pointer-events: none; }
-  .karte.raus-rechts { animation: rausRechts .26s cubic-bezier(.4,0,1,1) both; pointer-events: none; }
-  @keyframes reinRechts { from { transform: translateX(42%) scale(.96) rotate(1.2deg); opacity: 0; } to { transform: none; opacity: 1; } }
-  @keyframes reinLinks { from { transform: translateX(-42%) scale(.96) rotate(-1.2deg); opacity: 0; } to { transform: none; opacity: 1; } }
-  @keyframes rausLinks { to { transform: translateX(-38%) scale(.92) rotate(-1.5deg); opacity: 0; } }
-  @keyframes rausRechts { to { transform: translateX(38%) scale(.92) rotate(1.5deg); opacity: 0; } }
+  .kartenbuehne { --w: min(calc(100vw - 64px), 600px); --luecke: 10px;
+    position: relative; flex: 1; min-height: 0; width: 100vw; margin: 14px 0 0 calc(50% - 50vw);
+    perspective: 1300px; perspective-origin: 50% 45%; overflow: hidden; touch-action: pan-y; margin-top: 22px; }
+  .karte { position: absolute; top: 4px; bottom: 22px; left: 50%; width: var(--w); margin-left: calc(var(--w) / -2);
+    display: flex; flex-direction: column; padding: 2px 22px 20px; background: #fff; border: 1px solid var(--linie); border-radius: 22px;
+    box-shadow: 0 1px 2px rgba(36,55,70,.06), 0 14px 34px rgba(36,55,70,.13); overflow: hidden auto; overscroll-behavior: contain;
+    transition: transform .55s cubic-bezier(.2,.8,.2,1), opacity .45s ease, box-shadow .45s; will-change: transform; backface-visibility: hidden; }
+  .karte::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, rgba(244,247,250,.0), rgba(244,247,250,.55)); opacity: 0; transition: opacity .45s; pointer-events: none; }
+  .karte[data-pos="0"] { z-index: 5; transform: none; }
+  .karte[data-pos="1"], .karte[data-pos="2"], .karte[data-pos="3"] { transform-origin: 0 50%; }
+  .karte[data-pos="-1"], .karte[data-pos="-2"], .karte[data-pos="-3"] { transform-origin: 100% 50%; }
+  .karte[data-pos="1"] { z-index: 4; transform: translateX(calc(var(--w) + var(--luecke))) rotateY(-62deg); }
+  .karte[data-pos="-1"] { z-index: 4; transform: translateX(calc(-1 * (var(--w) + var(--luecke)))) rotateY(62deg); }
+  .karte[data-pos="2"] { z-index: 3; transform: translateX(calc(var(--w) * 1.28 + var(--luecke))) rotateY(-62deg); }
+  .karte[data-pos="-2"] { z-index: 3; transform: translateX(calc(-1 * (var(--w) * 1.28 + var(--luecke)))) rotateY(62deg); }
+  .karte[data-pos="3"] { z-index: 2; opacity: 0; transform: translateX(calc(var(--w) * 1.5 + var(--luecke))) rotateY(-62deg); }
+  .karte[data-pos="-3"] { z-index: 2; opacity: 0; transform: translateX(calc(-1 * (var(--w) * 1.5 + var(--luecke)))) rotateY(62deg); }
+  .karte:not([data-pos="0"]) { box-shadow: 0 10px 26px rgba(36,55,70,.10); cursor: pointer; }
+  .karte:not([data-pos="0"])::after { opacity: 1; }
+  .karte[data-pos^="-"]::after { background: linear-gradient(270deg, rgba(244,247,250,.0), rgba(244,247,250,.55)); }
+  .karte h1 { margin-top: 6px; font-size: 25px; }
+  .karte .stand { margin: 10px -6px 0 0; min-height: 40px; font-size: 14px; color: var(--text-leise); }
+  .karte .vorlesen { height: 38px; font-size: 14px; padding: 0 12px; }
+  .wahl.chips { gap: 8px; }
+  .wahl.chips button { min-height: 44px; padding: 8px 14px; }
+  .wahl.chips button.zahl { min-width: 58px; }
+  .karte p.unten { margin-top: auto; padding-top: 12px; }
+  .wahl.einsatz button { font-size: 16px; padding: 9px 14px; gap: 12px; line-height: 1.3; }
+  .karte .regler { margin-top: auto; margin-bottom: auto; padding: 8px 0; }
+  .karte.offen textarea { flex: 1; min-height: 70px; height: auto; }
+  .karte.offen p.klein { margin-top: 8px; }
+  @media (prefers-reduced-motion: reduce) { .karte { transition: none; } }
   .navizone { margin-top: auto; }
   .navizone .navi { margin-top: 0; }
-  .wahl button { transition: transform .12s ease, border-color .15s; }
+  .wahl button { transition: transform .12s ease, border-color .15s, background-color .15s, box-shadow .15s; }
   .wahl button:active { transform: scale(.97); }
   .taste { transition: transform .12s ease, background-color .2s; } .taste:active:not(:disabled) { transform: scale(.98); }
   @media (prefers-reduced-motion: reduce) { .karte.rein-rechts, .karte.rein-links, .karte.raus-links, .karte.raus-rechts { animation-duration: .01s; } }
   .dg { margin-top: auto; padding-top: 48px; display: flex; justify-content: center; color: #b8c4d0; }
   .dg svg { width: 44px; height: 44px; }
   .test { margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--logo-orange); }
+  /* Größen der Karten – steht am Ende, damit es die Grundwerte oben übersteuert */
+  @media (max-height: 820px) {
+    .seite { padding-top: max(14px, env(safe-area-inset-top)); padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+    .kopf { padding-bottom: 10px; } .weg { margin-top: 22px; } .kartenbuehne { margin-top: 20px; }
+    .karte { bottom: 16px; padding: 0 18px 16px; } .karte .stand { min-height: 36px; margin-top: 8px; }
+    .karte h1 { font-size: 23px; }
+    .wahl.chips { gap: 7px; } .wahl.chips button { min-height: 42px; padding: 7px 11px; font-size: 16px; }
+    .wahl.einsatz { gap: 7px; } .wahl.einsatz button { font-size: 15.5px; padding: 8px 12px; min-height: 42px; }
+  }
+  @media (max-height: 700px) {
+    .kartenbuehne { margin-top: 18px; } .karte { padding: 0 16px 12px; } .karte h1 { font-size: 20px; line-height: 1.2; }
+    .karte .stand { min-height: 32px; font-size: 13px; } .karte .vorlesen { height: 32px; }
+    .wahl.chips { gap: 6px; } .wahl.chips button { min-height: 38px; padding: 5px 10px; font-size: 15px; }
+    .wahl.einsatz { gap: 6px; } .wahl.einsatz button { font-size: 14.5px; padding: 6px 11px; min-height: 38px; }
+    .karte .enden { font-size: 26px; } .bahn input { height: 38px; } .skala, .hinweis-mitte { font-size: 14px; }
+    .karte p.klein, .karte label.feld { font-size: 14px; }
+  }
+  @media (max-height: 600px) { .karte .hinweis-mitte { display: none; } .karte p { font-size: 14.5px; margin-top: 8px; line-height: 1.4; } .wahl.chips button { min-height: 36px; } .karte h1 { font-size: 19px; } .weg { margin-top: 18px; } }
+  @media (min-width: 700px) {
+    .karte { padding: 8px 34px 30px; } .karte h1 { font-size: 32px; margin-top: 14px; } .karte .stand { font-size: 16px; }
+    .kartenbuehne { --w: min(calc(100vw - 150px), 600px); --luecke: 18px; }
+    .wahl.chips button { min-height: 52px; padding: 10px 18px; font-size: 18px; }
+    .wahl.einsatz button { font-size: 18px; padding: 12px 18px; min-height: 56px; }
+  }
+  @media (min-width: 700px) and (max-height: 820px) { .karte h1 { font-size: 28px; } .wahl.chips button { min-height: 46px; } }
+  @media (min-width: 1000px) { .karte h1 { font-size: 34px; } }
 </style>
 </head>
 <body>
@@ -193,10 +256,24 @@ const anrede = () => (Z.gruppe === "E" ? T.Sie : T.du);
 const speicherSchluessel = () => "befragung-" + Z.code;
 function sichern() { try { sessionStorage.setItem(speicherSchluessel(), JSON.stringify({ schritt: Z.schritt, antworten: Z.antworten })); } catch (e) {} }
 
-async function rpc(name, body) {
-  const r = await fetch(`${API.url}/rest/v1/rpc/${name}`, { method: "POST", headers: { "apikey": API.key, "Content-Type": "application/json" }, body: JSON.stringify(body) });
-  if (!r.ok) throw new Error("HTTP " + r.status);
-  return r.json();
+// Jede Anfrage hat eine Zeitgrenze (10 s) und wird bis zu dreimal versucht.
+// Safari hält sonst manchmal an einer eingeschlafenen Verbindung fest und wartet endlos.
+async function rpc(name, body, info) {
+  for (let n = 1; ; n++) {
+    const ac = new AbortController(); const uhr = setTimeout(() => ac.abort(), 10000);
+    try {
+      const r = await fetch(`${API.url}/rest/v1/rpc/${name}`, { method: "POST", cache: "no-store", signal: ac.signal,
+        headers: { "apikey": API.key, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const daten = await r.json(); clearTimeout(uhr);
+      if (info) info.versuche = n;
+      return daten;
+    } catch (e) {
+      clearTimeout(uhr);
+      if (n >= 3) throw e;
+      await new Promise((ok) => setTimeout(ok, 500 * n));
+    }
+  }
 }
 const norm = (c) => (c || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
 const zeigeCode = (c) => { const n = norm(c); const p = n[0] === "L" ? 1 : 2; return n.slice(0, p) + "-" + n.slice(p); };
@@ -205,7 +282,7 @@ const zeigeCode = (c) => { const n = norm(c); const p = n[0] === "L" ? 1 : 2; re
 function schritte() {
   const F = window.FRAGEN[Z.gruppe]; const s = [];
   if (F.einleitung) s.push({ typ: "einleitung" });
-  if (Z.gruppe === "S") s.push({ typ: "angaben" });
+  if (Z.gruppe === "S") window.FRAGEN.S.angaben.forEach((g) => s.push({ typ: "angabe", g }));
   if (F.einsatz) s.push({ typ: "einsatz" });
   const einsatz = Z.antworten.einsatz || "A";
   F.aussagen.filter((a) => !a.fuer || a.fuer.includes(einsatz)).forEach((a) => s.push({ typ: "regler", a }));
@@ -220,8 +297,9 @@ function zaehlung(liste, i) {
 function beantwortet(st) {
   const A = Z.antworten;
   if (st.typ === "regler") return typeof A[st.a.id] === "number";
-  if (st.typ === "angaben") return A.geschlecht !== undefined && A.alter !== undefined;
+  if (st.typ === "angabe") return A[st.g.id] !== undefined;
   if (st.typ === "einsatz") return A.einsatz !== undefined;
+  if (st.typ === "auswahl") return A[st.a.id] !== undefined;
   return true;
 }
 
@@ -253,63 +331,99 @@ function ansichtBegruessung() {
   ${Z.test ? `<div class="test">Testcode – die Antworten werden später gelöscht.</div>` : ""}
   <div class="navi eins"><button class="taste" data-aktion="los">Starten</button></div>${links()}`;
 }
+// Rahmen der Frageseiten: Fortschritt oben, Karten-Karussell, Tasten unten
 function ansichtSchritt() {
-  const liste = schritte(); const st = liste[Z.schritt]; const t = anrede(); const A = Z.antworten;
-  const letzte = Z.schritt === liste.length - 1;
+  return `<div class="kopfzone">${kopfzone()}</div><div class="kartenbuehne" aria-live="polite"></div><div class="navizone">${navizone()}</div>`;
+}
+function kopfzone() {
+  const liste = schritte(); const st = liste[Z.schritt];
   const { nr, gesamt } = zaehlung(liste, Z.schritt);
   const p = st.typ === "einleitung" ? 0 : Math.round(((nr - 1) / gesamt) * 100);
-  const kopf = weg(p) + (st.typ === "einleitung" ? "" : `<div class="stand"><span>Frage ${nr} von ${gesamt}</span>${vorlesenTaste()}</div>`);
-  const zurueck = `<button class="taste neben" data-aktion="zurueck">Zurück</button>`;
+  return weg(p);
+}
+function kartenkopf(i, live) {
+  const liste = schritte(); if (liste[i].typ === "einleitung") return "";
+  const { nr, gesamt } = zaehlung(liste, i);
+  return `<div class="stand"><span>Frage ${nr} von ${gesamt}</span>${live ? vorlesenTaste() : ""}</div>`;
+}
+function navizone() {
+  const liste = schritte(); const st = liste[Z.schritt]; const letzte = Z.schritt === liste.length - 1;
   const meldung = Z.meldung ? `<div class="meldung fehler" role="alert">${esc(Z.meldung)}</div>` : "";
-  // Regler: nur „Zurück“ – nach dem Loslassen geht es automatisch weiter
-  const navi = (mitWeiter, frei) => `<div class="navi${mitWeiter ? "" : " eins"}">${zurueck}${mitWeiter ? `<button class="taste" data-aktion="${letzte ? "senden" : "weiter"}" ${frei ? "" : "disabled"}>${letzte ? (Z.sendet ? "Wird gesendet …" : "Absenden") : "Weiter"}</button>` : ""}</div>${meldung}`;
-  const zonen = (k, h, n) => `<div class="kopfzone">${k}</div><div class="kartenbuehne"><div class="karte">${h}</div></div><div class="navizone">${n}</div>`;
-  let h = "";
+  if (st.typ === "einleitung") return `<div class="navi eins"><button class="taste" data-aktion="weiter">Los geht’s</button></div>`;
+  const zurueck = `<button class="taste neben" data-aktion="zurueck">Zurück</button>`;
+  // Regler und Lieblingsfach: nur „Zurück“ – nach dem Antworten geht es automatisch weiter
+  if (["regler", "auswahl", "angabe", "einsatz"].includes(st.typ)) return `<div class="navi eins">${zurueck}</div>${meldung}`;
+  const frei = st.typ === "offen" || beantwortet(st);
+  return `<div class="navi">${zurueck}<button class="taste" data-aktion="${letzte ? "senden" : "weiter"}" ${frei && !Z.sendet ? "" : "disabled"}>${letzte ? (Z.sendet ? "Wird gesendet …" : "Absenden") : "Weiter"}</button></div>${meldung}`;
+}
+// Inhalt einer Karte. live = aktuelle Karte (mit ids); Nachbarkarten sind nur Ansicht.
+function karteHtml(st, live, i) { return kartenkopf(i, live) + karteInhalt(st, live); }
+function karteInhalt(st, live) {
+  const t = anrede(); const A = Z.antworten; const id = (x) => live ? ` id="${x}"` : "";
   if (st.typ === "einleitung") {
     const E = window.FRAGEN[Z.gruppe].einleitung;
-    h = `<h1 class="nach-weg">${esc(E.titel)}</h1><p>${esc(E.text)}</p><p>Es gibt keine richtigen oder falschen Antworten. Das Ausfüllen dauert etwa zehn Minuten.</p>`;
-    return zonen(weg(0), h, `<div class="navi eins"><button class="taste" data-aktion="weiter">Los geht’s</button></div>`);
+    return `<h1>${esc(E.titel)}</h1><p>${esc(E.text)}</p><p>Es gibt keine richtigen oder falschen Antworten. Das Ausfüllen dauert etwa zehn Minuten.</p>`;
   }
-  if (st.typ === "angaben") {
-    const F = window.FRAGEN.S.angaben;
-    h = `<h1>Zuerst zwei Angaben zu dir.</h1><p class="klein">Damit sehen wir, ob es Unterschiede gibt. Niemand erfährt, wer du bist.</p>`;
-    F.forEach((g) => {
-      h += `<div class="gruppe-titel">${esc(g.text)}</div><div class="wahl raster${g.id === "alter" ? "" : " zwei"}">` +
-        g.optionen.map((o) => `<button type="button" aria-pressed="${A[g.id] === o}" data-wahl="${esc(g.id)}" data-wert="${esc(o)}">${esc(o)}</button>`).join("") + `</div>`;
-    });
-    h = h.replace(/(<div class="wahl raster[^"]*">)([\s\S]*?)(<button[^>]*>Möchte ich nicht sagen<\/button>)<\/div>/g, '$1$2</div><div class="wahl" style="margin-top:8px">$3</div>');
-    return zonen(kopf, h, navi(true, beantwortet(st)));
+  if (st.typ === "angabe") {
+    // Angaben zur Person: eine Karte je Angabe, Antippen führt weiter
+    const g = st.g;
+    return `<h1${id("frage")}>${esc(g.text.replace(/\s*…$/, " …"))}</h1><div class="wahl chips" style="margin-top:18px">` +
+      g.optionen.map((o) => `<button type="button" class="${/^\d+$/.test(o) ? "zahl" : ""}" aria-pressed="${A[g.id] === o}" data-wahl="${esc(g.id)}" data-wert="${esc(o)}">${esc(o)}</button>`).join("") + `</div>` +
+      `<p class="klein unten">Niemand erfährt, wer du bist.</p>`;
   }
   if (st.typ === "einsatz") {
     const F = window.FRAGEN.L.einsatz;
-    h = `<h1>Wie bist du im Lerncampus eingesetzt?</h1><p class="klein">Wähle, was am meisten zutrifft. Danach bekommst du nur die passenden Fragen.</p><div class="wahl" style="margin-top:18px">` +
-      F.map((o) => `<button type="button" aria-pressed="${A.einsatz === o.id}" data-wahl="einsatz" data-wert="${o.id}"><span class="punkt"></span><span>${esc(o.text)}</span></button>`).join("") + `</div>`;
-    return zonen(kopf, h, navi(true, beantwortet(st)));
+    return `<h1>Wie bist du im Lerncampus eingesetzt?</h1><div class="wahl einsatz" style="margin-top:16px">` +
+      F.map((o) => `<button type="button" aria-pressed="${A.einsatz === o.id}" data-wahl="einsatz" data-wert="${o.id}">${esc(o.text)}</button>`).join("") + `</div>`;
   }
   if (st.typ === "regler") {
     const v = A[st.a.id]; const gesetzt = typeof v === "number";
-    h = `<h1 id="frage">${esc(st.a.text)}</h1>
+    return `<h1${id("frage")}>${esc(st.a.text)}</h1>
     <div class="regler">
       <div class="enden" aria-hidden="true"><span>🙁</span><span>😀</span></div>
-      <div class="bahn"><input type="range" min="0" max="100" step="1" value="${gesetzt ? v : 50}" aria-labelledby="frage" aria-valuetext="${gesetzt ? v + " Prozent" : "noch nicht gewählt"}"></div>
+      <div class="bahn"><input type="range" min="0" max="100" step="1" value="${gesetzt ? v : 50}"${live ? ` aria-labelledby="frage"` : ""} aria-valuetext="${gesetzt ? v + " Prozent" : "noch nicht gewählt"}"></div>
       <div class="skala"><span>stimmt gar nicht</span><span>stimmt genau</span></div>
       <div class="hinweis-mitte">${gesetzt ? t.antippen : t.schieben}</div>
     </div>`;
-    return zonen(kopf, h, navi(false));
   }
   if (st.typ === "auswahl") {
     const keine = Z.gruppe === "S" ? "Möchte ich nicht sagen" : "Keine Angabe";
-    const optionen = st.a.optionen.concat([keine]);
-    h = `<h1 id="frage">${esc(st.a.text)}</h1><p class="klein">${t.wahlFrei}</p><div class="wahl chips" style="margin-top:18px">` +
-      optionen.map((o) => `<button type="button" aria-pressed="${A[st.a.id] === o}" data-wahl="${esc(st.a.id)}" data-wert="${esc(o)}">${esc(o)}</button>`).join("") + `</div>`;
-    return zonen(kopf, h, navi(true, true));
+    return `<h1${id("frage")}>${esc(st.a.text)}</h1><div class="wahl chips" style="margin-top:18px">` +
+      st.a.optionen.concat([keine]).map((o) => `<button type="button" aria-pressed="${A[st.a.id] === o}" data-wahl="${esc(st.a.id)}" data-wert="${esc(o)}">${esc(o)}</button>`).join("") + `</div>`;
   }
   if (st.typ === "offen") {
-    h = `<h1 id="frage">${esc(st.a.text)}</h1><label class="feld" for="antwort">${t.antwort}</label>
-    <textarea id="antwort" maxlength="1500">${esc(A[st.a.id] || "")}</textarea><p class="klein">${t.nichts}</p>`;
-    return zonen(kopf, h, navi(true, true));
+    return `<h1${id("frage")}>${esc(st.a.text)}</h1><label class="feld"${live ? ` for="antwort"` : ""}>${t.antwort}</label>
+    <textarea${id("antwort")} maxlength="1500">${esc(A[st.a.id] || "")}</textarea><p class="klein">${t.nichts}</p>`;
   }
+  return "";
 }
+// Karten anordnen: aktuelle in die Mitte, je zwei Nachbarn links und rechts
+function karussell() {
+  const b = $("#inhalt .kartenbuehne"); if (!b) return;
+  const liste = schritte(); const i0 = Z.schritt;
+  const da = new Map(); b.querySelectorAll(".karte:not([data-weg])").forEach((k) => da.set(+k.dataset.i, k));
+  const neu = [];
+  da.forEach((k, i) => { if (Math.abs(i - i0) > 2 || i >= liste.length) { k.dataset.weg = "1"; k.dataset.pos = i > i0 ? 3 : -3; setTimeout(() => k.remove(), 600); } });
+  for (let i = Math.max(0, i0 - 2); i <= Math.min(liste.length - 1, i0 + 2); i++) {
+    const pos = i - i0; let k = da.get(i);
+    if (!k || k.dataset.weg) {
+      k = document.createElement("div"); k.className = "karte"; k.dataset.i = i;
+      k.dataset.pos = pos > 0 ? 3 : pos < 0 ? -3 : (karussell.richtung > 0 ? 3 : karussell.richtung < 0 ? -3 : 0);
+      b.appendChild(k); neu.push([k, pos]);
+    } else if (+k.dataset.pos !== pos) neu.push([k, pos]);
+    k.classList.toggle("offen", liste[i].typ === "offen");
+    if (pos === 0) {
+      if (!k.dataset.live) { k.innerHTML = karteHtml(liste[i], true, i); k.dataset.live = "1"; binden(k); }
+      k.inert = false; k.removeAttribute("aria-hidden");
+    } else {
+      k.innerHTML = karteHtml(liste[i], false, i); delete k.dataset.live; k.inert = true; k.setAttribute("aria-hidden", "true");
+    }
+  }
+  b.offsetWidth; // Startlage übernehmen, dann gleiten
+  neu.forEach(([k, pos]) => { k.dataset.pos = pos; });
+  karussell.richtung = 0;
+}
+
 function ansichtDanke() {
   const t = anrede();
   return weg(100) + `<h1 style="margin-top:40px">Danke fürs Mitmachen.</h1><p>${t.danke2}</p><p>${ERGEBNISSE[Z.gruppe]}</p><p class="klein" style="margin-top:28px">${t.schliessen}</p>
@@ -335,33 +449,50 @@ function ansichtGrundlagen() {
 
 function zeichnen(richtung) {
   $("#kopftitel").textContent = { S: "Befragung Kinder", E: "Befragung Eltern", L: "Befragung Kollegium" }[SEITE];
-  const V = { code: ansichtCode, begruessung: ansichtBegruessung, schritt: ansichtSchritt, danke: ansichtDanke, datenschutz: ansichtDatenschutz, grundlagen: ansichtGrundlagen };
-  const html = V[Z.ansicht]();
-  const buehne = $("#inhalt .kartenbuehne");
-  if (richtung && Z.ansicht === "schritt" && buehne && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const neu = document.createElement("div"); neu.innerHTML = html;
+  const inhalt = $("#inhalt");
+  if (Z.ansicht === "schritt" && inhalt.classList.contains("mit-karten")) {
     // Fortschrittsbalken gleitet weiter statt neu aufgebaut zu werden
-    const altWeg = $("#inhalt .weg"), neuWeg = neu.querySelector(".weg");
+    const neu = document.createElement("div"); neu.innerHTML = kopfzone();
+    const altWeg = inhalt.querySelector(".weg"), neuWeg = neu.querySelector(".weg");
     altWeg.querySelector(".gefahren").style.width = neuWeg.querySelector(".gefahren").style.width;
     altWeg.querySelector(".ort").style.left = neuWeg.querySelector(".ort").style.left;
-    const kz = $("#inhalt .kopfzone"); [...kz.children].forEach((c) => { if (!c.classList.contains("weg")) c.remove(); });
-    [...neu.querySelector(".kopfzone").children].forEach((c) => { if (!c.classList.contains("weg")) kz.appendChild(c); });
-    buehne.querySelectorAll(".karte.raus-links, .karte.raus-rechts").forEach((k) => k.remove());
-    const alt = buehne.querySelector(".karte"); const karte = neu.querySelector(".karte");
-    alt.classList.add(richtung > 0 ? "raus-links" : "raus-rechts");
-    karte.classList.add(richtung > 0 ? "rein-rechts" : "rein-links");
-    buehne.appendChild(karte);
-    alt.addEventListener("animationend", () => alt.remove(), { once: true });
-    $("#inhalt .navizone").innerHTML = neu.querySelector(".navizone").innerHTML;
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    zeichnen.zuletzt = Z.ansicht + ":" + Z.schritt;
-    binden(karte);
+    const kz = inhalt.querySelector(".kopfzone"); [...kz.children].forEach((c) => { if (!c.classList.contains("weg")) c.remove(); });
+    [...neu.children].forEach((c) => { if (!c.classList.contains("weg")) kz.appendChild(c); });
+    inhalt.querySelector(".navizone").innerHTML = navizone();
+    karussell.richtung = richtung || 0; karussell();
     return;
   }
-  $("#inhalt").innerHTML = html;
-  const schluessel = Z.ansicht + ":" + Z.schritt;
-  if (schluessel !== zeichnen.zuletzt) { window.scrollTo(0, 0); zeichnen.zuletzt = schluessel; }
-  binden($("#inhalt"));
+  const V = { code: ansichtCode, begruessung: ansichtBegruessung, schritt: ansichtSchritt, danke: ansichtDanke, datenschutz: ansichtDatenschutz, grundlagen: ansichtGrundlagen };
+  inhalt.innerHTML = V[Z.ansicht]();
+  inhalt.classList.toggle("mit-karten", Z.ansicht === "schritt");
+  inhalt.scrollTop = 0;
+  if (Z.ansicht === "schritt") { karussell.richtung = 0; karussell(); wischenBinden(); }
+  else binden(inhalt);
+}
+
+// Wischen (Touch) und Antippen der Nachbarkarten
+function wischenBinden() {
+  const b = $("#inhalt .kartenbuehne"); let x0 = null, y0 = 0;
+  b.addEventListener("touchstart", (e) => {
+    if (e.target.closest('input[type="range"], textarea')) { x0 = null; return; }
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+  }, { passive: true });
+  b.addEventListener("touchend", (e) => {
+    if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx < 0) vorBlaettern(); else zurueck();
+  });
+  b.addEventListener("click", (e) => {
+    if (e.target.closest('.karte[data-pos="0"]')) return;
+    const r = b.getBoundingClientRect(); const mitte = r.left + r.width / 2; const w = b.querySelector('.karte[data-pos="0"]').offsetWidth / 2;
+    if (e.clientX > mitte + w) vorBlaettern(); else if (e.clientX < mitte - w) zurueck();
+  });
+}
+// Vorblättern nur, wenn die aktuelle Pflichtfrage beantwortet ist (nicht über die letzte Karte hinaus)
+function vorBlaettern() {
+  const liste = schritte(); const st = liste[Z.schritt];
+  if (Z.schritt >= liste.length - 1 || !beantwortet(st) || weiterGeplant) return;
+  weiter();
 }
 
 let weiterGeplant = false;
@@ -415,9 +546,11 @@ async function senden() {
   if (Z.sendet) return; Z.sendet = true; Z.meldung = ""; zeichnen();
   const antworten = Object.assign({ version: 1 }, Z.antworten);
   try {
-    const r = await rpc("fragebogen_absenden", { p_code: Z.code, p_antworten: antworten, p_sprache: "de" });
+    const info = {};
+    const r = await rpc("fragebogen_absenden", { p_code: Z.code, p_antworten: antworten, p_sprache: "de" }, info);
     Z.sendet = false;
-    if (r.status === "ok") { try { sessionStorage.removeItem(speicherSchluessel()); } catch (e) {} Z.ansicht = "danke"; }
+    // „benutzt“ nach einer Wiederholung heißt: der erste Versuch ist doch angekommen
+    if (r.status === "ok" || (r.status === "benutzt" && info.versuche > 1)) { try { sessionStorage.removeItem(speicherSchluessel()); } catch (e) {} Z.ansicht = "danke"; }
     else if (r.status === "benutzt") Z.meldung = "Mit diesem Code wurde schon geantwortet. Jeder Code gilt nur einmal.";
     else Z.meldung = "Das hat nicht geklappt. Bitte versuche es noch einmal.";
   } catch (e) { Z.sendet = false; Z.meldung = "Keine Verbindung. Deine Antworten sind noch da – bitte versuche es gleich noch einmal."; }
@@ -426,15 +559,15 @@ async function senden() {
 
 function tasteAktualisieren() {
   const w = $('[data-aktion="weiter"], [data-aktion="senden"]'); if (!w) return;
-  const st = schritte()[Z.schritt]; if (st.typ === "auswahl" || st.typ === "offen") { w.disabled = false; return; } w.disabled = !beantwortet(st);
+  const st = schritte()[Z.schritt]; if (st.typ === "offen") { w.disabled = !!Z.sendet; return; } w.disabled = !beantwortet(st);
 }
 
 function vorlesen() {
   const st = schritte()[Z.schritt]; const synth = window.speechSynthesis; synth.cancel();
-  const karte = [...document.querySelectorAll("#inhalt .karte")].pop() || document;
+  const karte = document.querySelector('#inhalt .karte[data-pos="0"]') || document;
   let text = (karte.querySelector("h1") || {}).textContent || "";
   if (st.typ === "regler") text += ". " + anrede().schieben + " Links heißt: stimmt gar nicht. Rechts heißt: stimmt genau. Wenn du loslässt, geht es weiter.".replace("Wenn du loslässt", Z.gruppe === "E" ? "Wenn Sie loslassen" : "Wenn du loslässt");
-  if (st.typ === "auswahl" || st.typ === "einsatz" || st.typ === "angaben") text += ". " + [...karte.querySelectorAll(".wahl button, .gruppe-titel")].map((b) => b.textContent.trim()).join(". ");
+  if (st.typ === "auswahl" || st.typ === "einsatz" || st.typ === "angabe") text += ". " + [...karte.querySelectorAll(".wahl button, .gruppe-titel")].map((b) => b.textContent.trim()).join(". ");
   const s = stimme(); if (!s) return;
   const u = new SpeechSynthesisUtterance(text); u.voice = s; u.lang = s.lang; u.rate = 0.95;
   synth.speak(u);
@@ -445,13 +578,14 @@ document.addEventListener("click", (e) => {
   const aktion = b.dataset.aktion;
   if (b.dataset.wahl) {
     const id = b.dataset.wahl;
-    if (id === "fach" && Z.antworten.fach === b.dataset.wert) { delete Z.antworten.fach; sichern(); b.setAttribute("aria-pressed", "false"); return; }
+    const wurzel = b.closest(".karte") || document;
     Z.antworten[id] = b.dataset.wert; sichern();
-    document.querySelectorAll("[data-wahl]").forEach((x) => { if (x.dataset.wahl === id) x.setAttribute("aria-pressed", String(x === b)); });
+    wurzel.querySelectorAll("[data-wahl]").forEach((x) => { if (x.dataset.wahl === id) x.setAttribute("aria-pressed", String(x === b)); });
+    if (["auswahl", "angabe", "einsatz"].includes(schritte()[Z.schritt].typ) && !weiterGeplant) { weiterGeplant = true; setTimeout(weiter, 320); return; }
     if (id === "einsatz") { // nicht passende Antworten verwerfen, wenn sich der Einsatz ändert
       const F = window.FRAGEN.L.aussagen; F.forEach((a) => { if (a.fuer && !a.fuer.includes(b.dataset.wert)) delete Z.antworten[a.id]; });
       const liste = schritte(); const { nr, gesamt } = zaehlung(liste, Z.schritt);
-      const st = $(".stand span"); if (st) st.textContent = `Frage ${nr} von ${gesamt}`;
+      const st = $('.karte[data-pos="0"] .stand span'); if (st) st.textContent = `Frage ${nr} von ${gesamt}`;
     }
     tasteAktualisieren(); return;
   }
