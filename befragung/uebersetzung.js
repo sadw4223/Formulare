@@ -2,6 +2,9 @@
 window.SPRACHEN = [{"code": "de", "name": "Deutsch", "rtl": false}, {"code": "en", "name": "English", "rtl": false}, {"code": "tr", "name": "Türkçe", "rtl": false}, {"code": "ar", "name": "العربية", "rtl": true}, {"code": "ku", "name": "Kurdî", "rtl": false}, {"code": "ru", "name": "Русский", "rtl": false}, {"code": "uk", "name": "Українська", "rtl": false}, {"code": "pl", "name": "Polski", "rtl": false}, {"code": "ro", "name": "Română", "rtl": false}, {"code": "fa", "name": "فارسی / دری", "rtl": true}];
 window.UEBERSETZUNG = {
 "en": {
+"Wischen Sie nach links oder rechts, um zwischen den Fragen zu blättern.": "Swipe left or right to move between the questions.",
+"Mit den Pfeilen können Sie zwischen den Fragen blättern.": "Use the arrows to move between the questions.",
+"Einleitung": "Introduction",
 "Befragung für Eltern": "Survey for parents",
 "Befragung Eltern": "Parent survey",
 "Bitte persönlichen Code eingeben.": "Please enter your personal code.",
@@ -25,7 +28,6 @@ window.UEBERSETZUNG = {
 "stimmt gar nicht": "not true at all",
 "stimmt genau": "completely true",
 "Schieben Sie den Regler an die passende Stelle.": "Move the slider to the right position.",
-"Tippen Sie auf den Regler, um weiterzumachen.": "Tap the slider to continue.",
 "Ihre Antwort": "Your answer",
 "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, tippen Sie auf Weiter.": "You do not have to write anything. If nothing comes to mind, tap Next.",
 "Keine Angabe": "Prefer not to say",
@@ -92,6 +94,9 @@ window.UEBERSETZUNG = {
 "Was ich sonst noch loswerden will.": "Anything else you would like to tell us."
 },
 "tr": {
+"Wischen Sie nach links oder rechts, um zwischen den Fragen zu blättern.": "Sorular arasında geçiş yapmak için sola veya sağa kaydırın.",
+"Mit den Pfeilen können Sie zwischen den Fragen blättern.": "Sorular arasında geçiş yapmak için okları kullanın.",
+"Einleitung": "Giriş",
 "Befragung für Eltern": "Veliler için anket",
 "Befragung Eltern": "Veli anketi",
 "Bitte persönlichen Code eingeben.": "Lütfen kişisel kodunuzu girin.",
@@ -115,7 +120,6 @@ window.UEBERSETZUNG = {
 "stimmt gar nicht": "hiç doğru değil",
 "stimmt genau": "tamamen doğru",
 "Schieben Sie den Regler an die passende Stelle.": "Kaydırıcıyı uygun yere getirin.",
-"Tippen Sie auf den Regler, um weiterzumachen.": "Devam etmek için kaydırıcıya dokunun.",
 "Ihre Antwort": "Cevabınız",
 "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, tippen Sie auf Weiter.": "Bir şey yazmak zorunda değilsiniz. Aklınıza bir şey gelmezse İleri’ye dokunun.",
 "Keine Angabe": "Belirtmek istemiyorum",
@@ -182,6 +186,9 @@ window.UEBERSETZUNG = {
 "Was ich sonst noch loswerden will.": "Söylemek istediğim başka bir şey."
 },
 "ar": {
+"Wischen Sie nach links oder rechts, um zwischen den Fragen zu blättern.": "اسحب إلى اليسار أو اليمين للتنقل بين الأسئلة.",
+"Mit den Pfeilen können Sie zwischen den Fragen blättern.": "استخدم الأسهم للتنقل بين الأسئلة.",
+"Einleitung": "مقدمة",
 "Befragung für Eltern": "استبيان لأولياء الأمور",
 "Befragung Eltern": "استبيان أولياء الأمور",
 "Bitte persönlichen Code eingeben.": "يرجى إدخال رمزك الشخصي.",
@@ -205,7 +212,6 @@ window.UEBERSETZUNG = {
 "stimmt gar nicht": "غير صحيح إطلاقًا",
 "stimmt genau": "صحيح تمامًا",
 "Schieben Sie den Regler an die passende Stelle.": "حرّك المؤشر إلى المكان المناسب.",
-"Tippen Sie auf den Regler, um weiterzumachen.": "اضغط على المؤشر للمتابعة.",
 "Ihre Antwort": "إجابتك",
 "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, tippen Sie auf Weiter.": "لست مضطرًا لكتابة أي شيء. إذا لم يخطر ببالك شيء، اضغط على التالي.",
 "Keine Angabe": "لا أرغب في الإجابة",
@@ -272,6 +278,9 @@ window.UEBERSETZUNG = {
 "Was ich sonst noch loswerden will.": "شيء آخر أود قوله."
 },
 "ku": {
+"Wischen Sie nach links oder rechts, um zwischen den Fragen zu blättern.": "Ji bo di navbera pirsan de derbas bibin, ber bi çepê an rastê ve bikişînin.",
+"Mit den Pfeilen können Sie zwischen den Fragen blättern.": "Ji bo di navbera pirsan de derbas bibin, tîran bi kar bînin.",
+"Einleitung": "Destpêk",
 "Befragung für Eltern": "Anket ji bo dêûbavan",
 "Befragung Eltern": "Anketa dêûbavan",
 "Bitte persönlichen Code eingeben.": "Ji kerema xwe koda xwe ya kesane binivîsin.",
@@ -295,7 +304,6 @@ window.UEBERSETZUNG = {
 "stimmt gar nicht": "qet ne rast e",
 "stimmt genau": "bi temamî rast e",
 "Schieben Sie den Regler an die passende Stelle.": "Şemitokê bibin cihê guncav.",
-"Tippen Sie auf den Regler, um weiterzumachen.": "Ji bo berdewamiyê li şemitokê bitikînin.",
 "Ihre Antwort": "Bersiva we",
 "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, tippen Sie auf Weiter.": "Ne mecbûr e ku hûn tiştekî binivîsin. Heke tiştek nayê bîra we, li Pêş bitikînin.",
 "Keine Angabe": "Naxwazim bibêjim",
@@ -362,6 +370,9 @@ window.UEBERSETZUNG = {
 "Was ich sonst noch loswerden will.": "Tiştekî din ku ez dixwazim bibêjim."
 },
 "ru": {
+"Wischen Sie nach links oder rechts, um zwischen den Fragen zu blättern.": "Проведите пальцем влево или вправо, чтобы переходить между вопросами.",
+"Mit den Pfeilen können Sie zwischen den Fragen blättern.": "Используйте стрелки, чтобы переходить между вопросами.",
+"Einleitung": "Введение",
 "Befragung für Eltern": "Опрос для родителей",
 "Befragung Eltern": "Опрос родителей",
 "Bitte persönlichen Code eingeben.": "Пожалуйста, введите ваш личный код.",
@@ -385,7 +396,6 @@ window.UEBERSETZUNG = {
 "stimmt gar nicht": "совсем не согласен",
 "stimmt genau": "полностью согласен",
 "Schieben Sie den Regler an die passende Stelle.": "Передвиньте ползунок на подходящее место.",
-"Tippen Sie auf den Regler, um weiterzumachen.": "Нажмите на ползунок, чтобы продолжить.",
 "Ihre Antwort": "Ваш ответ",
 "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, tippen Sie auf Weiter.": "Писать что-либо не обязательно. Если ничего не приходит в голову, нажмите «Далее».",
 "Keine Angabe": "Не хочу отвечать",
@@ -452,6 +462,9 @@ window.UEBERSETZUNG = {
 "Was ich sonst noch loswerden will.": "Что ещё я хотел(а) бы сказать."
 },
 "uk": {
+"Wischen Sie nach links oder rechts, um zwischen den Fragen zu blättern.": "Проведіть пальцем ліворуч або праворуч, щоб переходити між запитаннями.",
+"Mit den Pfeilen können Sie zwischen den Fragen blättern.": "Використовуйте стрілки, щоб переходити між запитаннями.",
+"Einleitung": "Вступ",
 "Befragung für Eltern": "Опитування для батьків",
 "Befragung Eltern": "Опитування батьків",
 "Bitte persönlichen Code eingeben.": "Будь ласка, введіть ваш особистий код.",
@@ -475,7 +488,6 @@ window.UEBERSETZUNG = {
 "stimmt gar nicht": "зовсім не так",
 "stimmt genau": "цілком так",
 "Schieben Sie den Regler an die passende Stelle.": "Пересуньте повзунок у відповідне місце.",
-"Tippen Sie auf den Regler, um weiterzumachen.": "Торкніться повзунка, щоб продовжити.",
 "Ihre Antwort": "Ваша відповідь",
 "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, tippen Sie auf Weiter.": "Писати щось не обов’язково. Якщо нічого не спадає на думку, натисніть «Далі».",
 "Keine Angabe": "Не хочу відповідати",
@@ -542,6 +554,9 @@ window.UEBERSETZUNG = {
 "Was ich sonst noch loswerden will.": "Що ще я хотів(ла) б сказати."
 },
 "pl": {
+"Wischen Sie nach links oder rechts, um zwischen den Fragen zu blättern.": "Proszę przesunąć palcem w lewo lub w prawo, aby przechodzić między pytaniami.",
+"Mit den Pfeilen können Sie zwischen den Fragen blättern.": "Proszę użyć strzałek, aby przechodzić między pytaniami.",
+"Einleitung": "Wprowadzenie",
 "Befragung für Eltern": "Ankieta dla rodziców",
 "Befragung Eltern": "Ankieta rodziców",
 "Bitte persönlichen Code eingeben.": "Proszę wpisać swój osobisty kod.",
@@ -565,7 +580,6 @@ window.UEBERSETZUNG = {
 "stimmt gar nicht": "zupełnie się nie zgadza",
 "stimmt genau": "całkowicie się zgadza",
 "Schieben Sie den Regler an die passende Stelle.": "Proszę przesunąć suwak w odpowiednie miejsce.",
-"Tippen Sie auf den Regler, um weiterzumachen.": "Proszę dotknąć suwaka, aby kontynuować.",
 "Ihre Antwort": "Państwa odpowiedź",
 "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, tippen Sie auf Weiter.": "Nie trzeba niczego pisać. Jeśli nic nie przychodzi do głowy, proszę dotknąć „Dalej”.",
 "Keine Angabe": "Wolę nie odpowiadać",
@@ -632,6 +646,9 @@ window.UEBERSETZUNG = {
 "Was ich sonst noch loswerden will.": "Coś jeszcze, co chciał(a)bym powiedzieć."
 },
 "ro": {
+"Wischen Sie nach links oder rechts, um zwischen den Fragen zu blättern.": "Glisați la stânga sau la dreapta pentru a trece de la o întrebare la alta.",
+"Mit den Pfeilen können Sie zwischen den Fragen blättern.": "Folosiți săgețile pentru a trece de la o întrebare la alta.",
+"Einleitung": "Introducere",
 "Befragung für Eltern": "Chestionar pentru părinți",
 "Befragung Eltern": "Chestionar părinți",
 "Bitte persönlichen Code eingeben.": "Vă rugăm să introduceți codul personal.",
@@ -655,7 +672,6 @@ window.UEBERSETZUNG = {
 "stimmt gar nicht": "deloc adevărat",
 "stimmt genau": "complet adevărat",
 "Schieben Sie den Regler an die passende Stelle.": "Mutați cursorul în poziția potrivită.",
-"Tippen Sie auf den Regler, um weiterzumachen.": "Atingeți cursorul pentru a continua.",
 "Ihre Antwort": "Răspunsul dumneavoastră",
 "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, tippen Sie auf Weiter.": "Nu trebuie să scrieți nimic. Dacă nu vă vine nimic în minte, atingeți „Mai departe”.",
 "Keine Angabe": "Prefer să nu răspund",
@@ -722,6 +738,9 @@ window.UEBERSETZUNG = {
 "Was ich sonst noch loswerden will.": "Altceva ce aș vrea să spun."
 },
 "fa": {
+"Wischen Sie nach links oder rechts, um zwischen den Fragen zu blättern.": "برای رفتن بین سؤال‌ها، به چپ یا راست بکشید.",
+"Mit den Pfeilen können Sie zwischen den Fragen blättern.": "برای رفتن بین سؤال‌ها از فلش‌ها استفاده کنید.",
+"Einleitung": "مقدمه",
 "Befragung für Eltern": "پرسش‌نامه برای والدین",
 "Befragung Eltern": "پرسش‌نامهٔ والدین",
 "Bitte persönlichen Code eingeben.": "لطفاً کد شخصی خود را وارد کنید.",
@@ -745,7 +764,6 @@ window.UEBERSETZUNG = {
 "stimmt gar nicht": "اصلاً درست نیست",
 "stimmt genau": "کاملاً درست است",
 "Schieben Sie den Regler an die passende Stelle.": "نشانگر را به جای مناسب بکشید.",
-"Tippen Sie auf den Regler, um weiterzumachen.": "برای ادامه روی نشانگر بزنید.",
 "Ihre Antwort": "پاسخ شما",
 "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, tippen Sie auf Weiter.": "لازم نیست چیزی بنویسید. اگر چیزی به ذهنتان نمی‌رسد، روی «بعدی» بزنید.",
 "Keine Angabe": "ترجیح می‌دهم نگویم",
