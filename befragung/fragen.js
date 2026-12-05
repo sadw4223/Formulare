@@ -345,7 +345,7 @@ window.FRAGEN = {
    {
     "id": "L7",
     "thema": "Lernbegleitung",
-    "text": "Ich habe genug Zeit für meine Lernbegleitungskinder.",
+    "text": "Ich habe genug Zeit für die Kinder aus meiner Lerngruppe.",
     "fuer": [
      "A"
     ]

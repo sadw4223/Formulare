@@ -2,6 +2,7 @@
 window.SPRACHEN = [{"code": "de", "name": "Deutsch", "rtl": false}, {"code": "en", "name": "English", "rtl": false}, {"code": "tr", "name": "Türkçe", "rtl": false}, {"code": "ar", "name": "العربية", "rtl": true}, {"code": "ku", "name": "Kurdî", "rtl": false}, {"code": "ru", "name": "Русский", "rtl": false}, {"code": "uk", "name": "Українська", "rtl": false}, {"code": "pl", "name": "Polski", "rtl": false}, {"code": "ro", "name": "Română", "rtl": false}, {"code": "fa", "name": "فارسی / دری", "rtl": true}];
 window.UEBERSETZUNG = {
 "en": {
+"Danke fürs Mitmachen!": "Thank you for taking part!",
 "Wischen Sie nach links oder rechts, um zwischen den Fragen zu blättern.": "Swipe left or right to move between the questions.",
 "Mit den Pfeilen können Sie zwischen den Fragen blättern.": "Use the arrows to move between the questions.",
 "Einleitung": "Introduction",
@@ -94,6 +95,7 @@ window.UEBERSETZUNG = {
 "Was ich sonst noch loswerden will.": "Anything else you would like to tell us."
 },
 "tr": {
+"Danke fürs Mitmachen!": "Katıldığınız için teşekkürler!",
 "Wischen Sie nach links oder rechts, um zwischen den Fragen zu blättern.": "Sorular arasında geçiş yapmak için sola veya sağa kaydırın.",
 "Mit den Pfeilen können Sie zwischen den Fragen blättern.": "Sorular arasında geçiş yapmak için okları kullanın.",
 "Einleitung": "Giriş",
@@ -186,6 +188,7 @@ window.UEBERSETZUNG = {
 "Was ich sonst noch loswerden will.": "Söylemek istediğim başka bir şey."
 },
 "ar": {
+"Danke fürs Mitmachen!": "شكرًا لمشاركتكم!",
 "Wischen Sie nach links oder rechts, um zwischen den Fragen zu blättern.": "اسحب إلى اليسار أو اليمين للتنقل بين الأسئلة.",
 "Mit den Pfeilen können Sie zwischen den Fragen blättern.": "استخدم الأسهم للتنقل بين الأسئلة.",
 "Einleitung": "مقدمة",
@@ -278,6 +281,7 @@ window.UEBERSETZUNG = {
 "Was ich sonst noch loswerden will.": "شيء آخر أود قوله."
 },
 "ku": {
+"Danke fürs Mitmachen!": "Spas ji bo beşdariya we!",
 "Wischen Sie nach links oder rechts, um zwischen den Fragen zu blättern.": "Ji bo di navbera pirsan de derbas bibin, ber bi çepê an rastê ve bikişînin.",
 "Mit den Pfeilen können Sie zwischen den Fragen blättern.": "Ji bo di navbera pirsan de derbas bibin, tîran bi kar bînin.",
 "Einleitung": "Destpêk",
@@ -370,6 +374,7 @@ window.UEBERSETZUNG = {
 "Was ich sonst noch loswerden will.": "Tiştekî din ku ez dixwazim bibêjim."
 },
 "ru": {
+"Danke fürs Mitmachen!": "Спасибо за участие!",
 "Wischen Sie nach links oder rechts, um zwischen den Fragen zu blättern.": "Проведите пальцем влево или вправо, чтобы переходить между вопросами.",
 "Mit den Pfeilen können Sie zwischen den Fragen blättern.": "Используйте стрелки, чтобы переходить между вопросами.",
 "Einleitung": "Введение",
@@ -462,6 +467,7 @@ window.UEBERSETZUNG = {
 "Was ich sonst noch loswerden will.": "Что ещё я хотел(а) бы сказать."
 },
 "uk": {
+"Danke fürs Mitmachen!": "Дякуємо за участь!",
 "Wischen Sie nach links oder rechts, um zwischen den Fragen zu blättern.": "Проведіть пальцем ліворуч або праворуч, щоб переходити між запитаннями.",
 "Mit den Pfeilen können Sie zwischen den Fragen blättern.": "Використовуйте стрілки, щоб переходити між запитаннями.",
 "Einleitung": "Вступ",
@@ -554,6 +560,7 @@ window.UEBERSETZUNG = {
 "Was ich sonst noch loswerden will.": "Що ще я хотів(ла) б сказати."
 },
 "pl": {
+"Danke fürs Mitmachen!": "Dziękujemy za udział!",
 "Wischen Sie nach links oder rechts, um zwischen den Fragen zu blättern.": "Proszę przesunąć palcem w lewo lub w prawo, aby przechodzić między pytaniami.",
 "Mit den Pfeilen können Sie zwischen den Fragen blättern.": "Proszę użyć strzałek, aby przechodzić między pytaniami.",
 "Einleitung": "Wprowadzenie",
@@ -646,6 +653,7 @@ window.UEBERSETZUNG = {
 "Was ich sonst noch loswerden will.": "Coś jeszcze, co chciał(a)bym powiedzieć."
 },
 "ro": {
+"Danke fürs Mitmachen!": "Vă mulțumim pentru participare!",
 "Wischen Sie nach links oder rechts, um zwischen den Fragen zu blättern.": "Glisați la stânga sau la dreapta pentru a trece de la o întrebare la alta.",
 "Mit den Pfeilen können Sie zwischen den Fragen blättern.": "Folosiți săgețile pentru a trece de la o întrebare la alta.",
 "Einleitung": "Introducere",
@@ -738,6 +746,7 @@ window.UEBERSETZUNG = {
 "Was ich sonst noch loswerden will.": "Altceva ce aș vrea să spun."
 },
 "fa": {
+"Danke fürs Mitmachen!": "از مشارکت شما سپاسگزاریم!",
 "Wischen Sie nach links oder rechts, um zwischen den Fragen zu blättern.": "برای رفتن بین سؤال‌ها، به چپ یا راست بکشید.",
 "Mit den Pfeilen können Sie zwischen den Fragen blättern.": "برای رفتن بین سؤال‌ها از فلش‌ها استفاده کنید.",
 "Einleitung": "مقدمه",

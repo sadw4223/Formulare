@@ -243,6 +243,7 @@
     87%, 100% { transform: translateX(0); }
   }
   @media (prefers-reduced-motion: reduce) { .karte.anstupsen { animation: none; } }
+  .karte p.dank { margin-top: auto; padding-top: 16px; font-size: 1.15em; font-weight: 700; color: var(--tinte); }
   /* Sprachwahl (nur Eltern) */
   .sprachwahl { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 0 6px 0 12px; height: 44px; border: 1.5px solid var(--linie); border-radius: 12px; background: #fff; align-self: flex-start; font-size: 18px; }
   .sprachwahl select { border: 0; background: transparent; font: inherit; font-size: 16px; font-weight: 600; color: var(--tinte); height: 40px; padding-right: 4px; cursor: pointer; }
@@ -425,7 +426,7 @@ function kartenkopf(i, live) {
 function navizone() {
   const liste = schritte(); const st = liste[Z.schritt]; const letzte = Z.schritt === liste.length - 1;
   const meldung = Z.meldung ? `<div class="meldung fehler" role="alert">${esc(U(Z.meldung))}</div>` : "";
-  if (st.typ === "einleitung") return `<div class="navi eins"><button class="taste" data-aktion="weiter">${U("Los geht’s")}</button></div>`;
+  if (st.typ === "einleitung") return "";
   // Zurück geht per Wischen (bzw. am Computer per Pfeiltaste); nach dem Antworten geht es automatisch weiter
   if (["regler", "auswahl", "angabe", "einsatz"].includes(st.typ)) return meldung;
   const frei = st.typ === "offen" || beantwortet(st);
@@ -442,7 +443,7 @@ function karteInhalt(st, live) {
   const t = anrede(); const A = Z.antworten; const id = (x) => live ? ` id="${x}"` : "";
   if (st.typ === "einleitung") {
     const E = window.FRAGEN[Z.gruppe].einleitung;
-    return `<h1>${esc(U(E.titel))}</h1><p>${esc(U(E.text))}</p><p>${U("Es gibt keine richtigen oder falschen Antworten. Das Ausfüllen dauert etwa zehn Minuten.")}</p><p>${U(bedienHinweis())}</p>`;
+    return `<h1>${esc(U(E.titel))}</h1><p>${esc(U(E.text))}</p><p>${U("Es gibt keine richtigen oder falschen Antworten. Das Ausfüllen dauert etwa zehn Minuten.")}</p><p>${U(bedienHinweis())}</p><p class="dank">${U("Danke fürs Mitmachen!")}</p>`;
   }
   if (st.typ === "angabe") {
     // Angaben zur Person: eine Karte je Angabe, Antippen führt weiter
@@ -568,7 +569,7 @@ function einpassen(wurzel) {
     const h1 = k.querySelector("h1"); const ps = [...k.querySelectorAll(":scope > p")];
     if (!h1) return;
     h1.style.fontSize = ""; ps.forEach((x) => { x.style.fontSize = ""; });
-    const zuGross = () => k.scrollHeight > k.clientHeight;
+    const zuGross = () => k.scrollHeight > k.clientHeight || h1.scrollWidth > h1.clientWidth;
     if (!zuGross()) return;
     if (ps.length > 1) {   // Einleitung: zuerst den Text etwas kleiner, die Überschrift bleibt groß
       const pb = parseFloat(getComputedStyle(ps[0]).fontSize);
