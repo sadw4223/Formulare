@@ -157,8 +157,8 @@ window.FRAGEN = {
    },
    {
     "id": "E3",
-    "thema": "Fortschritt",
-    "text": "Ich habe das Gefühl, dass mein Kind gute Fortschritte macht."
+    "thema": "Zurechtkommen",
+    "text": "Ich habe das Gefühl, dass mein Kind gut mit dem System des Lerncampus zurechtkommt."
    },
    {
     "id": "E4",
@@ -239,7 +239,7 @@ window.FRAGEN = {
    {
     "id": "E19",
     "thema": "Wiederwahl",
-    "text": "Wenn ich freie Wahl hätte, würde ich mein Kind wieder hier anmelden."
+    "text": "Wenn ich noch einmal entscheiden müsste, würde ich mein Kind wieder hier anmelden."
    }
   ],
   "offen": [

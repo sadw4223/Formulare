@@ -149,13 +149,21 @@
   .karte[data-pos="0"] { z-index: 5; transform: none; }
   .karte[data-pos="1"], .karte[data-pos="2"], .karte[data-pos="3"] { transform-origin: 0 50%; }
   .karte[data-pos="-1"], .karte[data-pos="-2"], .karte[data-pos="-3"] { transform-origin: 100% 50%; }
-  /* Nachbarkarten drehen sich nach hinten weg: die äußere Kante liegt tiefer, alles bleibt im Bild */
-  .karte[data-pos="1"] { z-index: 4; transform: translateX(calc(var(--w) + var(--luecke))) rotateY(62deg); }
-  .karte[data-pos="-1"] { z-index: 4; transform: translateX(calc(-1 * (var(--w) + var(--luecke)))) rotateY(-62deg); }
-  .karte[data-pos="2"] { z-index: 3; transform: translateX(calc(var(--w) * 1.28 + var(--luecke))) rotateY(62deg); }
-  .karte[data-pos="-2"] { z-index: 3; transform: translateX(calc(-1 * (var(--w) * 1.28 + var(--luecke)))) rotateY(-62deg); }
-  .karte[data-pos="3"] { z-index: 2; opacity: 0; transform: translateX(calc(var(--w) * 1.5 + var(--luecke))) rotateY(62deg); }
-  .karte[data-pos="-3"] { z-index: 2; opacity: 0; transform: translateX(calc(-1 * (var(--w) * 1.5 + var(--luecke)))) rotateY(-62deg); }
+  /* Nachbarkarten zeigen mit der äußeren Kante nach vorn (Cover Flow). Sie stehen etwas zurückversetzt,
+     so dass die äußere Kante genau so hoch ist wie die Mittelkarte – nichts ragt über die Bühne hinaus. */
+  .karte[data-pos="1"]  { z-index: 4; transform: translateX(calc(var(--w) * 1.14 + var(--luecke) * 1.3)) translateZ(calc(var(--w) * -0.574)) rotateY(-35deg); }
+  .karte[data-pos="-1"] { z-index: 4; transform: translateX(calc(-1 * (var(--w) * 1.14 + var(--luecke) * 1.3))) translateZ(calc(var(--w) * -0.574)) rotateY(35deg); }
+  .karte[data-pos="2"]  { z-index: 3; transform: translateX(calc(var(--w) * 1.62 + var(--luecke) * 1.3)) translateZ(calc(var(--w) * -0.574)) rotateY(-35deg); }
+  .karte[data-pos="-2"] { z-index: 3; transform: translateX(calc(-1 * (var(--w) * 1.62 + var(--luecke) * 1.3))) translateZ(calc(var(--w) * -0.574)) rotateY(35deg); }
+  .karte[data-pos="3"]  { z-index: 2; opacity: 0; transform: translateX(calc(var(--w) * 2 + var(--luecke) * 1.3)) translateZ(calc(var(--w) * -0.574)) rotateY(-35deg); }
+  .karte[data-pos="-3"] { z-index: 2; opacity: 0; transform: translateX(calc(-1 * (var(--w) * 2 + var(--luecke) * 1.3))) translateZ(calc(var(--w) * -0.574)) rotateY(35deg); }
+  /* Handy: die Mittelkarte füllt fast die Breite – Nachbarn rücken näher heran, damit ein Streifen sichtbar bleibt */
+  @media (max-width: 699px) {
+    .karte[data-pos="1"]  { transform: translateX(calc(var(--w) * 1.07 + var(--luecke))) translateZ(calc(var(--w) * -0.574)) rotateY(-35deg); }
+    .karte[data-pos="-1"] { transform: translateX(calc(-1 * (var(--w) * 1.07 + var(--luecke)))) translateZ(calc(var(--w) * -0.574)) rotateY(35deg); }
+    .karte[data-pos="2"]  { transform: translateX(calc(var(--w) * 1.35 + var(--luecke))) translateZ(calc(var(--w) * -0.574)) rotateY(-35deg); }
+    .karte[data-pos="-2"] { transform: translateX(calc(-1 * (var(--w) * 1.35 + var(--luecke)))) translateZ(calc(var(--w) * -0.574)) rotateY(35deg); }
+  }
   .karte:not([data-pos="0"]) { box-shadow: 0 4px 16px rgba(36,55,70,.08); cursor: pointer; }
   .karte:not([data-pos="0"])::after { opacity: 1; }
   .karte[data-pos^="-"]::after { background: linear-gradient(270deg, rgba(244,247,250,.0), rgba(244,247,250,.55)); }
