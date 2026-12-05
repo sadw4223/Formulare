@@ -136,10 +136,10 @@
   /* Karten-Karussell wie das Album-Karussell (Cover Flow) in iTunes:
      aktuelle Karte in der Mitte, die Nachbarn stehen schräg daneben. */
   body { overflow-x: hidden; }
-  .kopfzone { flex: none; }
+  .kopfzone { flex: none; position: relative; z-index: 10; }
   .kartenbuehne { --w: min(calc(100vw - 64px), 600px); --luecke: 10px;
     position: relative; flex: 1; min-height: 0; width: 100vw; margin: 14px 0 0 calc(50% - 50vw);
-    perspective: 1300px; perspective-origin: 50% 45%; overflow: hidden; touch-action: pan-y; margin-top: 22px; }
+    perspective: 1300px; perspective-origin: 50% 45%; overflow: visible; touch-action: pan-y; margin-top: 22px; }
   .karte { position: absolute; top: 4px; bottom: 22px; left: 50%; width: var(--w); margin-left: calc(var(--w) / -2);
     display: flex; flex-direction: column; padding: 2px 22px 20px; background: #fff; border: 1px solid var(--linie); border-radius: 22px;
     box-shadow: 0 1px 2px rgba(36,55,70,.06), 0 14px 34px rgba(36,55,70,.13); overflow: hidden auto; overscroll-behavior: contain;
@@ -157,7 +157,7 @@
   .karte:not([data-pos="0"]) { box-shadow: 0 10px 26px rgba(36,55,70,.10); cursor: pointer; }
   .karte:not([data-pos="0"])::after { opacity: 1; }
   .karte[data-pos^="-"]::after { background: linear-gradient(270deg, rgba(244,247,250,.0), rgba(244,247,250,.55)); }
-  .karte h1 { margin-top: 10px; font-size: 31px; line-height: 1.16; }
+  .karte h1 { margin-top: 10px; font-size: 36px; line-height: 1.14; letter-spacing: -.01em; }
   .karte .stand { margin: 10px -6px 0 0; min-height: 40px; font-size: 14px; color: var(--text-leise); }
   .karte .vorlesen { height: 38px; font-size: 14px; padding: 0 12px; }
   .wahl.chips { gap: 8px; }
@@ -169,7 +169,7 @@
   .karte.offen textarea { flex: 1; min-height: 70px; height: auto; }
   .karte.offen p.klein { margin-top: 8px; }
   @media (prefers-reduced-motion: reduce) { .karte { transition: none; } }
-  .navizone { margin-top: auto; }
+  .navizone { margin-top: auto; position: relative; z-index: 10; }
   .navizone .navi { margin-top: 0; }
   .wahl button { transition: transform .12s ease, border-color .15s, background-color .15s, box-shadow .15s; }
   .wahl button:active { transform: scale(.97); }
@@ -183,29 +183,29 @@
     .seite { padding-top: max(14px, env(safe-area-inset-top)); padding-bottom: max(14px, env(safe-area-inset-bottom)); }
     .kopf { padding-bottom: 10px; } .weg { margin-top: 22px; } .kartenbuehne { margin-top: 20px; }
     .karte { bottom: 16px; padding: 0 18px 16px; } .karte .stand { min-height: 36px; margin-top: 8px; }
-    .karte h1 { font-size: 28px; }
+    .karte h1 { font-size: 33px; }
     .wahl.chips { gap: 7px; } .wahl.chips button { min-height: 42px; padding: 7px 11px; font-size: 16px; }
     .wahl.einsatz { gap: 7px; } .wahl.einsatz button { font-size: 15.5px; padding: 8px 12px; min-height: 42px; }
   }
   @media (max-height: 700px) {
-    .kartenbuehne { margin-top: 18px; } .karte { padding: 0 16px 12px; } .karte h1 { font-size: 24px; line-height: 1.18; }
+    .kartenbuehne { margin-top: 18px; } .karte { padding: 0 16px 12px; } .karte h1 { font-size: 28px; line-height: 1.16; }
     .karte .stand { min-height: 32px; font-size: 13px; } .karte .vorlesen { height: 32px; }
     .wahl.chips { gap: 6px; } .wahl.chips button { min-height: 38px; padding: 5px 10px; font-size: 15px; }
     .wahl.einsatz { gap: 6px; } .wahl.einsatz button { font-size: 14.5px; padding: 6px 11px; min-height: 38px; }
     .karte .enden { font-size: 26px; } .bahn input { height: 38px; } .skala, .hinweis-mitte { font-size: 14px; }
     .karte p.klein, .karte label.feld { font-size: 14px; }
   }
-  @media (max-height: 600px) { .karte .hinweis-mitte { display: none; } .wahl.chips { gap: 5px; } .wahl.chips button { padding: 4px 9px; font-size: 14px; min-height: 34px; } .karte h1 + .wahl { margin-top: 12px !important; } .karte p { font-size: 14.5px; margin-top: 8px; line-height: 1.4; } .wahl.chips button { min-height: 36px; } .karte h1 { font-size: 21px; } .weg { margin-top: 18px; }
+  @media (max-height: 600px) { .karte .hinweis-mitte { display: none; } .wahl.chips { gap: 5px; } .wahl.chips button { padding: 4px 9px; font-size: 14px; min-height: 34px; } .karte h1 + .wahl { margin-top: 12px !important; } .karte p { font-size: 14.5px; margin-top: 8px; line-height: 1.4; } .wahl.chips button { min-height: 36px; } .karte h1 { font-size: 23px; } .weg { margin-top: 18px; }
     .karte .stand { min-height: 28px; margin-top: 6px; font-size: 12px; } .karte .vorlesen { height: 28px; font-size: 12px; padding: 0 9px; } .karte .vorlesen svg { width: 16px; height: 16px; }
     .karte { padding-bottom: 8px; } .wahl.chips button { min-height: 32px; } }
   @media (min-width: 700px) {
-    .karte { padding: 8px 34px 30px; } .karte h1 { font-size: 40px; margin-top: 18px; } .karte .stand { font-size: 16px; }
+    .karte { padding: 8px 34px 30px; } .karte h1 { font-size: 50px; margin-top: 18px; } .karte .stand { font-size: 16px; }
     .kartenbuehne { --w: min(calc(100vw - 150px), 600px); --luecke: 18px; }
     .wahl.chips button { min-height: 52px; padding: 10px 18px; font-size: 18px; }
     .wahl.einsatz button { font-size: 18px; padding: 12px 18px; min-height: 56px; }
   }
-  @media (min-width: 700px) and (max-height: 820px) { .karte h1 { font-size: 34px; } .wahl.chips button { min-height: 46px; } }
-  @media (min-width: 1000px) { .karte h1 { font-size: 44px; } }
+  @media (min-width: 700px) and (max-height: 820px) { .karte h1 { font-size: 42px; } .wahl.chips button { min-height: 46px; } }
+  @media (min-width: 1000px) and (min-height: 821px) { .karte h1 { font-size: 54px; } }
   /* Pfeiltasten unten in der Karte – nur mit Maus oder Trackpad */
   .pfeile { display: none; }
   @media (hover: hover) and (pointer: fine) {
@@ -218,7 +218,7 @@
     .pfeil:disabled { opacity: .35; cursor: default; }
     [dir="rtl"] .pfeil svg { transform: scaleX(-1); }
   }
-  .hinweis-mitte { min-height: 1.4em; }
+  .hinweis-mitte { min-height: 1.4em; white-space: nowrap; overflow: hidden; }
   /* Wisch-Hinweis (nur Touch, einmal pro Sitzung) */
   .wisch-hand { position: absolute; left: 50%; top: 60%; z-index: 9; width: 60px; margin-left: -30px; font-size: 54px; line-height: 1; text-align: center;
     opacity: 0; pointer-events: none; filter: drop-shadow(0 5px 10px rgba(36,55,70,.28)); }
@@ -387,7 +387,7 @@ let hatteStimme = !!stimme();
 if ("speechSynthesis" in window) speechSynthesis.addEventListener("voiceschanged", () => {
   const jetzt = !!stimme(); if (jetzt !== hatteStimme) { hatteStimme = jetzt; if (Z.ansicht === "schritt" && !document.activeElement.matches("textarea")) zeichnen(); }
 });
-const vorlesenTaste = () => stimme() ? `<button type="button" class="vorlesen" data-aktion="vorlesen">${LAUTSPRECHER}${U("Vorlesen")}</button>` : "";
+const vorlesenTaste = () => Z.gruppe !== "L" && stimme() ? `<button type="button" class="vorlesen" data-aktion="vorlesen">${LAUTSPRECHER}${U("Vorlesen")}</button>` : "";
 const links = () => `<div class="links"><button type="button" data-aktion="datenschutz">${U("Datenschutz")}</button><button type="button" data-aktion="grundlagen">${U("Grundlagen")}</button></div>`;
 
 function ansichtCode() {
@@ -503,6 +503,7 @@ function karussell() {
   const sp = rtl() ? -1 : 1;   // Rechts-nach-links: die nächste Karte steht links
   neu.forEach(([k, pos]) => { k.dataset.pos = pos * sp; });
   karussell.richtung = 0;
+  einpassen(b);
 }
 
 function ansichtDanke() {
@@ -553,16 +554,44 @@ function zeichnen(richtung) {
   else binden(inhalt);
 }
 
+// Regler-Hinweis passt immer in eine Zeile: Schrift so weit wie nötig verkleinern
+function einzeilig(wurzel) {
+  (wurzel || document).querySelectorAll(".hinweis-mitte").forEach((el) => {
+    el.style.fontSize = ""; if (!el.textContent) return;
+    let fs = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > el.clientWidth + 1 && fs > 9) { fs -= 0.5; el.style.fontSize = fs + "px"; }
+  });
+}
+// Frage so groß wie möglich: nur verkleinern, wenn die Karte sonst scrollen müsste
+function einpassen(wurzel) {
+  (wurzel || document).querySelectorAll(".karte").forEach((k) => {
+    const h1 = k.querySelector("h1"); const ps = [...k.querySelectorAll(":scope > p")];
+    if (!h1) return;
+    h1.style.fontSize = ""; ps.forEach((x) => { x.style.fontSize = ""; });
+    const zuGross = () => k.scrollHeight > k.clientHeight;
+    if (!zuGross()) return;
+    if (ps.length > 1) {   // Einleitung: zuerst den Text etwas kleiner, die Überschrift bleibt groß
+      const pb = parseFloat(getComputedStyle(ps[0]).fontSize);
+      for (let f = 0.95; f >= 0.8 && zuGross(); f -= 0.05) ps.forEach((x) => { x.style.fontSize = (pb * f).toFixed(1) + "px"; });
+    }
+    const basis = parseFloat(getComputedStyle(h1).fontSize);
+    for (let f = 0.96; f >= 0.6 && zuGross(); f -= 0.04) h1.style.fontSize = (basis * f).toFixed(1) + "px";
+  });
+  einzeilig(wurzel);
+}
+addEventListener("resize", () => einpassen());
+if (document.fonts) document.fonts.ready.then(() => einpassen());
+
 // Bedienhinweis für die Einleitung (Eltern, Kollegium)
 function bedienHinweis() {
   const sie = Z.gruppe === "E";
   if (TOUCH) return sie ? "Wischen Sie nach links oder rechts, um zwischen den Fragen zu blättern." : "Wische nach links oder rechts, um zwischen den Fragen zu blättern.";
   return sie ? "Mit den Pfeilen können Sie zwischen den Fragen blättern." : "Mit den Pfeilen kannst du zwischen den Fragen blättern.";
 }
-// Wisch-Hinweis: nur Kinder (keine Einleitung), auf Touch-Geräten einmal pro Sitzung auf der ersten Karte
+// Wisch-Hinweis: auf Touch-Geräten einmal pro Sitzung auf der ersten Karte
 const TOUCH = matchMedia("(hover: none) and (pointer: coarse)").matches;
 function wischHinweis() {
-  if (!TOUCH || Z.gruppe !== "S") return;
+  if (!TOUCH) return;
   try { if (sessionStorage.getItem("wischHinweis")) return; sessionStorage.setItem("wischHinweis", "1"); } catch (e) {}
   const b = $("#inhalt .kartenbuehne"); const k = b && b.querySelector('.karte[data-pos="0"]'); if (!k) return;
   const hand = document.createElement("div"); hand.className = "wisch-hand"; hand.setAttribute("aria-hidden", "true"); hand.textContent = "👆";
