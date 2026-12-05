@@ -235,7 +235,7 @@ const links = () => `<div class="links"><button type="button" data-aktion="daten
 
 function ansichtCode() {
   return `<h1>Willkommen zur Befragung</h1>
-  <p>Gib den Code von deinem Zettel ein. / Geben Sie den Code von Ihrem Brief ein.</p>
+  <p>Bitte persönlichen Code eingeben.</p>
   <label class="feld" for="code">Code</label>
   <input class="code" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" value="${esc(Z.code)}" placeholder="z. B. S5-ABC123">
   ${Z.meldung ? `<div class="meldung fehler" role="alert">${esc(Z.meldung)}</div>` : ""}
