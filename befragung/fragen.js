@@ -308,7 +308,8 @@ window.FRAGEN = {
     "text": "Die Kinder nutzen die Lernzeit gut.",
     "fuer": [
      "A",
-     "B"
+     "B",
+     "C"
     ]
    },
    {
@@ -317,7 +318,8 @@ window.FRAGEN = {
     "text": "Die Kinder können in ihrem Tempo lernen.",
     "fuer": [
      "A",
-     "B"
+     "B",
+     "C"
     ]
    },
    {
@@ -326,7 +328,8 @@ window.FRAGEN = {
     "text": "Die Kinder wissen, woran sie gerade arbeiten sollen.",
     "fuer": [
      "A",
-     "B"
+     "B",
+     "C"
     ]
    },
    {
@@ -335,7 +338,8 @@ window.FRAGEN = {
     "text": "Ich habe genug Zeit, einzelnen Kindern zu helfen.",
     "fuer": [
      "A",
-     "B"
+     "B",
+     "C"
     ]
    },
    {
@@ -439,6 +443,28 @@ window.FRAGEN = {
    },
    {
     "id": "L18",
+    "thema": "Beteiligung",
+    "text": "Bei der Weiterentwicklung des Lerncampus fühle ich mich gehört und mitgenommen.",
+    "fuer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "id": "L19",
+    "thema": "Ideen",
+    "text": "Ich kann meine Ideen zum Lerncampus sinnvoll einbringen.",
+    "fuer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "id": "L20",
     "thema": "Gesamt",
     "text": "Ich halte das Konzept des Lerncampus für gut.",
     "fuer": [
