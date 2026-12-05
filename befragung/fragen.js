@@ -49,41 +49,36 @@ window.FRAGEN = {
    },
    {
     "id": "S10",
-    "thema": "Coaching",
-    "text": "Ich finde das Coaching sinnvoll."
-   },
-   {
-    "id": "S11",
     "thema": "Lernpakete",
     "text": "Die Lernpakete verstehe ich gut."
    },
    {
-    "id": "S12",
+    "id": "S11",
     "thema": "Lernpakete",
     "text": "Ich kann die Lernpakete selbstständig bearbeiten."
    },
    {
-    "id": "S13",
+    "id": "S12",
     "thema": "DiLer",
     "text": "Mit der Lernplattform DiLer komme ich gut zurecht."
    },
    {
-    "id": "S14",
+    "id": "S13",
     "thema": "Klassenarbeiten",
     "text": "Ich fühle mich gut auf Klassenarbeiten vorbereitet."
    },
    {
-    "id": "S15",
+    "id": "S14",
     "thema": "Noten",
     "text": "Ich verstehe, wie meine Noten zustande kommen."
    },
    {
-    "id": "S16",
+    "id": "S15",
     "thema": "Lernerfolg",
     "text": "Ich lerne im Lerncampus viel."
    },
    {
-    "id": "S17",
+    "id": "S16",
     "thema": "Gesamt",
     "text": "Ich finde den Lerncampus gut."
    }
@@ -335,7 +330,7 @@ window.FRAGEN = {
    {
     "id": "L6",
     "thema": "Hilfe",
-    "text": "Ich habe genug Zeit, einzelnen Kindern zu helfen.",
+    "text": "Im Lernbüro habe ich genug Zeit, einzelnen Kindern zu helfen.",
     "fuer": [
      "A",
      "B",
@@ -345,7 +340,7 @@ window.FRAGEN = {
    {
     "id": "L7",
     "thema": "Lernbegleitung",
-    "text": "Ich habe genug Zeit für die Kinder aus meiner Lerngruppe.",
+    "text": "Für die Begleitung meiner Lerngruppe (Gespräche, Coaching) habe ich genug Zeit.",
     "fuer": [
      "A"
     ]
@@ -408,6 +403,17 @@ window.FRAGEN = {
    },
    {
     "id": "L14",
+    "thema": "Organisation",
+    "text": "Ich finde die äußere Organisation und Struktur des Schulalltags gelungen.",
+    "fuer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   {
+    "id": "L15",
     "thema": "Aufwand",
     "text": "Der Aufwand für Planung und Material ist gut zu schaffen.",
     "fuer": [
@@ -416,7 +422,7 @@ window.FRAGEN = {
     ]
    },
    {
-    "id": "L15",
+    "id": "L16",
     "thema": "Vorbereitung",
     "text": "Ich fühle mich gut auf die Arbeit im Lerncampus vorbereitet.",
     "fuer": [
@@ -426,7 +432,7 @@ window.FRAGEN = {
     ]
    },
    {
-    "id": "L16",
+    "id": "L17",
     "thema": "Einblick",
     "text": "Ich weiß, wie im Lerncampus gearbeitet wird.",
     "fuer": [
@@ -434,7 +440,7 @@ window.FRAGEN = {
     ]
    },
    {
-    "id": "L17",
+    "id": "L18",
     "thema": "Interesse",
     "text": "Ich kann mir gut vorstellen, im Lerncampus zu arbeiten.",
     "fuer": [
@@ -442,7 +448,7 @@ window.FRAGEN = {
     ]
    },
    {
-    "id": "L18",
+    "id": "L19",
     "thema": "Beteiligung",
     "text": "Bei der Weiterentwicklung des Lerncampus fühle ich mich gehört und mitgenommen.",
     "fuer": [
@@ -453,7 +459,7 @@ window.FRAGEN = {
     ]
    },
    {
-    "id": "L19",
+    "id": "L20",
     "thema": "Ideen",
     "text": "Ich kann meine Ideen zum Lerncampus sinnvoll einbringen.",
     "fuer": [
@@ -464,7 +470,7 @@ window.FRAGEN = {
     ]
    },
    {
-    "id": "L20",
+    "id": "L21",
     "thema": "Gesamt",
     "text": "Ich halte das Konzept des Lerncampus für gut.",
     "fuer": [

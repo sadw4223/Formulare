@@ -41,7 +41,6 @@ window.UEBERSETZUNG = {
 "Anonym.": "Anonymous.",
 "Wir fragen nicht nach Ihrem Namen. Ihre Antworten werden ohne Ihren Code gespeichert. So kann niemand sie einer Person zuordnen.": "We do not ask for your name. Your answers are saved without your code. So nobody can link them to a person.",
 "Das wird gespeichert.": "What is saved.",
-"Ihre Antworten, die Gruppe (Kind, Eltern oder Lehrkraft), der Jahrgang und das Datum.": "Your answers, the group (child, parents or teacher), the school year and the date.",
 "Hier liegen die Daten.": "Where the data is stored.",
 "Auf einem Server in Frankfurt am Main (Anbieter: Supabase). Die Webseite selbst kommt von GitHub.": "On a server in Frankfurt am Main, Germany (provider: Supabase). The website itself comes from GitHub.",
 "Das sehen wir.": "What we see.",
@@ -96,7 +95,10 @@ window.UEBERSETZUNG = {
 "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, wischen Sie einfach weiter.": "You do not have to write anything. If nothing comes to mind, just swipe on.",
 "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, klicken Sie einfach auf den Pfeil.": "You do not have to write anything. If nothing comes to mind, just click the arrow.",
 "Sie müssen nichts schreiben.": "You do not have to write anything.",
-"Sie können Ihre Antwort auch diktieren: Tippen Sie auf der Tastatur auf das Mikrofon.": "You can also dictate your answer: tap the microphone on the keyboard."
+"Sie können Ihre Antwort auch diktieren: Tippen Sie auf der Tastatur auf das Mikrofon.": "You can also dictate your answer: tap the microphone on the keyboard.",
+"Ihre Antworten, die Gruppe (Kind, Eltern oder Lehrkraft), der Jahrgang, das Datum und die Ausfüllzeit.": "Your answers, the group (child, parents or teacher), the school year, the date and how long it took to fill in.",
+"Dieser Fragebogen ist nur für Eltern und Erziehungsberechtigte. Ihr Kind füllt in der Schule einen eigenen Fragebogen aus.": "This questionnaire is only for parents and guardians. Your child fills in their own questionnaire at school.",
+"Als Elternteil starten": "Start as a parent"
 },
 "tr": {
 "Danke fürs Mitmachen!": "Katıldığınız için teşekkürler!",
@@ -138,7 +140,6 @@ window.UEBERSETZUNG = {
 "Anonym.": "Anonim.",
 "Wir fragen nicht nach Ihrem Namen. Ihre Antworten werden ohne Ihren Code gespeichert. So kann niemand sie einer Person zuordnen.": "Adınızı sormuyoruz. Cevaplarınız kodunuz olmadan kaydedilir. Böylece kimse onları bir kişiyle eşleştiremez.",
 "Das wird gespeichert.": "Kaydedilenler.",
-"Ihre Antworten, die Gruppe (Kind, Eltern oder Lehrkraft), der Jahrgang und das Datum.": "Cevaplarınız, grup (çocuk, veli veya öğretmen), sınıf düzeyi ve tarih.",
 "Hier liegen die Daten.": "Verilerin bulunduğu yer.",
 "Auf einem Server in Frankfurt am Main (Anbieter: Supabase). Die Webseite selbst kommt von GitHub.": "Frankfurt am Main’daki bir sunucuda (sağlayıcı: Supabase). Web sitesinin kendisi GitHub’dan gelir.",
 "Das sehen wir.": "Bizim gördüklerimiz.",
@@ -193,7 +194,10 @@ window.UEBERSETZUNG = {
 "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, wischen Sie einfach weiter.": "Bir şey yazmak zorunda değilsiniz. Aklınıza bir şey gelmezse kaydırarak devam edin.",
 "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, klicken Sie einfach auf den Pfeil.": "Bir şey yazmak zorunda değilsiniz. Aklınıza bir şey gelmezse oka tıklayın.",
 "Sie müssen nichts schreiben.": "Bir şey yazmak zorunda değilsiniz.",
-"Sie können Ihre Antwort auch diktieren: Tippen Sie auf der Tastatur auf das Mikrofon.": "Cevabınızı sesli olarak da yazdırabilirsiniz: Klavyedeki mikrofona dokunun."
+"Sie können Ihre Antwort auch diktieren: Tippen Sie auf der Tastatur auf das Mikrofon.": "Cevabınızı sesli olarak da yazdırabilirsiniz: Klavyedeki mikrofona dokunun.",
+"Ihre Antworten, die Gruppe (Kind, Eltern oder Lehrkraft), der Jahrgang, das Datum und die Ausfüllzeit.": "Cevaplarınız, grup (çocuk, veli veya öğretmen), sınıf düzeyi, tarih ve doldurma süresi.",
+"Dieser Fragebogen ist nur für Eltern und Erziehungsberechtigte. Ihr Kind füllt in der Schule einen eigenen Fragebogen aus.": "Bu anket yalnızca veliler ve vasiler içindir. Çocuğunuz okulda kendi anketini doldurur.",
+"Als Elternteil starten": "Veli olarak başla"
 },
 "ar": {
 "Danke fürs Mitmachen!": "شكرًا لمشاركتكم!",
@@ -235,7 +239,6 @@ window.UEBERSETZUNG = {
 "Anonym.": "مجهول الهوية.",
 "Wir fragen nicht nach Ihrem Namen. Ihre Antworten werden ohne Ihren Code gespeichert. So kann niemand sie einer Person zuordnen.": "لا نسأل عن اسمك. تُحفظ إجاباتك بدون رمزك. وبذلك لا يمكن لأحد ربطها بشخص معين.",
 "Das wird gespeichert.": "ما يتم حفظه.",
-"Ihre Antworten, die Gruppe (Kind, Eltern oder Lehrkraft), der Jahrgang und das Datum.": "إجاباتك، والمجموعة (طفل أو ولي أمر أو معلم)، والصف الدراسي، والتاريخ.",
 "Hier liegen die Daten.": "مكان البيانات.",
 "Auf einem Server in Frankfurt am Main (Anbieter: Supabase). Die Webseite selbst kommt von GitHub.": "على خادم في فرانكفورت أم ماين (المزوّد: Supabase). الموقع نفسه مستضاف على GitHub.",
 "Das sehen wir.": "ما نراه.",
@@ -290,7 +293,10 @@ window.UEBERSETZUNG = {
 "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, wischen Sie einfach weiter.": "لست مضطرًا لكتابة أي شيء. إذا لم يخطر ببالك شيء، اسحب ببساطة للمتابعة.",
 "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, klicken Sie einfach auf den Pfeil.": "لست مضطرًا لكتابة أي شيء. إذا لم يخطر ببالك شيء، انقر ببساطة على السهم.",
 "Sie müssen nichts schreiben.": "لست مضطرًا لكتابة أي شيء.",
-"Sie können Ihre Antwort auch diktieren: Tippen Sie auf der Tastatur auf das Mikrofon.": "يمكنك أيضًا إملاء إجابتك: اضغط على الميكروفون في لوحة المفاتيح."
+"Sie können Ihre Antwort auch diktieren: Tippen Sie auf der Tastatur auf das Mikrofon.": "يمكنك أيضًا إملاء إجابتك: اضغط على الميكروفون في لوحة المفاتيح.",
+"Ihre Antworten, die Gruppe (Kind, Eltern oder Lehrkraft), der Jahrgang, das Datum und die Ausfüllzeit.": "إجاباتك، والمجموعة (طفل أو ولي أمر أو معلم)، والصف الدراسي، والتاريخ، ومدة التعبئة.",
+"Dieser Fragebogen ist nur für Eltern und Erziehungsberechtigte. Ihr Kind füllt in der Schule einen eigenen Fragebogen aus.": "هذا الاستبيان مخصص لأولياء الأمور والأوصياء فقط. يملأ طفلك استبيانه الخاص في المدرسة.",
+"Als Elternteil starten": "ابدأ بصفتك ولي أمر"
 },
 "ku": {
 "Danke fürs Mitmachen!": "Spas ji bo beşdariya we!",
@@ -332,7 +338,6 @@ window.UEBERSETZUNG = {
 "Anonym.": "Bênav.",
 "Wir fragen nicht nach Ihrem Namen. Ihre Antworten werden ohne Ihren Code gespeichert. So kann niemand sie einer Person zuordnen.": "Em navê we napirsin. Bersivên we bê koda we têne tomarkirin. Bi vî awayî kes nikare wan bi kesekî ve girê bide.",
 "Das wird gespeichert.": "Çi tê tomarkirin.",
-"Ihre Antworten, die Gruppe (Kind, Eltern oder Lehrkraft), der Jahrgang und das Datum.": "Bersivên we, kom (zarok, dêûbav an mamoste), pola û dîrok.",
 "Hier liegen die Daten.": "Dane li ku ne.",
 "Auf einem Server in Frankfurt am Main (Anbieter: Supabase). Die Webseite selbst kommt von GitHub.": "Li ser serverekê li Frankfurt am Main (pêşkêşker: Supabase). Malper bixwe ji GitHub tê.",
 "Das sehen wir.": "Em çi dibînin.",
@@ -387,7 +392,10 @@ window.UEBERSETZUNG = {
 "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, wischen Sie einfach weiter.": "Ne mecbûr e ku hûn tiştekî binivîsin. Heke tiştek nayê bîra we, tenê bikişînin û berdewam bikin.",
 "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, klicken Sie einfach auf den Pfeil.": "Ne mecbûr e ku hûn tiştekî binivîsin. Heke tiştek nayê bîra we, tenê li tîrê bitikînin.",
 "Sie müssen nichts schreiben.": "Ne mecbûr e ku hûn tiştekî binivîsin.",
-"Sie können Ihre Antwort auch diktieren: Tippen Sie auf der Tastatur auf das Mikrofon.": "Hûn dikarin bersiva xwe bi deng jî bidin nivîsandin: Li ser klavyeyê li mîkrofonê bitikînin."
+"Sie können Ihre Antwort auch diktieren: Tippen Sie auf der Tastatur auf das Mikrofon.": "Hûn dikarin bersiva xwe bi deng jî bidin nivîsandin: Li ser klavyeyê li mîkrofonê bitikînin.",
+"Ihre Antworten, die Gruppe (Kind, Eltern oder Lehrkraft), der Jahrgang, das Datum und die Ausfüllzeit.": "Bersivên we, kom (zarok, dêûbav an mamoste), pola, dîrok û dema dagirtinê.",
+"Dieser Fragebogen ist nur für Eltern und Erziehungsberechtigte. Ihr Kind füllt in der Schule einen eigenen Fragebogen aus.": "Ev anket tenê ji bo dêûbav û serperiştan e. Zarokê we li dibistanê anketa xwe ya taybet dagire.",
+"Als Elternteil starten": "Wekî dêûbav dest pê bike"
 },
 "ru": {
 "Danke fürs Mitmachen!": "Спасибо за участие!",
@@ -429,7 +437,6 @@ window.UEBERSETZUNG = {
 "Anonym.": "Анонимно.",
 "Wir fragen nicht nach Ihrem Namen. Ihre Antworten werden ohne Ihren Code gespeichert. So kann niemand sie einer Person zuordnen.": "Мы не спрашиваем ваше имя. Ваши ответы сохраняются без вашего кода. Поэтому никто не может связать их с конкретным человеком.",
 "Das wird gespeichert.": "Что сохраняется.",
-"Ihre Antworten, die Gruppe (Kind, Eltern oder Lehrkraft), der Jahrgang und das Datum.": "Ваши ответы, группа (ребёнок, родители или учитель), класс и дата.",
 "Hier liegen die Daten.": "Где хранятся данные.",
 "Auf einem Server in Frankfurt am Main (Anbieter: Supabase). Die Webseite selbst kommt von GitHub.": "На сервере во Франкфурте-на-Майне (провайдер: Supabase). Сам сайт размещён на GitHub.",
 "Das sehen wir.": "Что мы видим.",
@@ -484,7 +491,10 @@ window.UEBERSETZUNG = {
 "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, wischen Sie einfach weiter.": "Писать что-либо не обязательно. Если ничего не приходит в голову, просто проведите пальцем дальше.",
 "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, klicken Sie einfach auf den Pfeil.": "Писать что-либо не обязательно. Если ничего не приходит в голову, просто нажмите на стрелку.",
 "Sie müssen nichts schreiben.": "Писать что-либо не обязательно.",
-"Sie können Ihre Antwort auch diktieren: Tippen Sie auf der Tastatur auf das Mikrofon.": "Вы также можете надиктовать ответ: нажмите на микрофон на клавиатуре."
+"Sie können Ihre Antwort auch diktieren: Tippen Sie auf der Tastatur auf das Mikrofon.": "Вы также можете надиктовать ответ: нажмите на микрофон на клавиатуре.",
+"Ihre Antworten, die Gruppe (Kind, Eltern oder Lehrkraft), der Jahrgang, das Datum und die Ausfüllzeit.": "Ваши ответы, группа (ребёнок, родители или учитель), класс, дата и время заполнения.",
+"Dieser Fragebogen ist nur für Eltern und Erziehungsberechtigte. Ihr Kind füllt in der Schule einen eigenen Fragebogen aus.": "Этот опрос предназначен только для родителей и опекунов. Ваш ребёнок заполняет свой собственный опрос в школе.",
+"Als Elternteil starten": "Начать как родитель"
 },
 "uk": {
 "Danke fürs Mitmachen!": "Дякуємо за участь!",
@@ -526,7 +536,6 @@ window.UEBERSETZUNG = {
 "Anonym.": "Анонімно.",
 "Wir fragen nicht nach Ihrem Namen. Ihre Antworten werden ohne Ihren Code gespeichert. So kann niemand sie einer Person zuordnen.": "Ми не питаємо вашого імені. Ваші відповіді зберігаються без вашого коду. Тому ніхто не може пов’язати їх з конкретною людиною.",
 "Das wird gespeichert.": "Що зберігається.",
-"Ihre Antworten, die Gruppe (Kind, Eltern oder Lehrkraft), der Jahrgang und das Datum.": "Ваші відповіді, група (дитина, батьки або вчитель), клас і дата.",
 "Hier liegen die Daten.": "Де зберігаються дані.",
 "Auf einem Server in Frankfurt am Main (Anbieter: Supabase). Die Webseite selbst kommt von GitHub.": "На сервері у Франкфурті-на-Майні (провайдер: Supabase). Сам сайт розміщено на GitHub.",
 "Das sehen wir.": "Що ми бачимо.",
@@ -581,7 +590,10 @@ window.UEBERSETZUNG = {
 "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, wischen Sie einfach weiter.": "Писати щось не обов’язково. Якщо нічого не спадає на думку, просто проведіть пальцем далі.",
 "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, klicken Sie einfach auf den Pfeil.": "Писати щось не обов’язково. Якщо нічого не спадає на думку, просто натисніть на стрілку.",
 "Sie müssen nichts schreiben.": "Писати щось не обов’язково.",
-"Sie können Ihre Antwort auch diktieren: Tippen Sie auf der Tastatur auf das Mikrofon.": "Ви також можете надиктувати відповідь: торкніться мікрофона на клавіатурі."
+"Sie können Ihre Antwort auch diktieren: Tippen Sie auf der Tastatur auf das Mikrofon.": "Ви також можете надиктувати відповідь: торкніться мікрофона на клавіатурі.",
+"Ihre Antworten, die Gruppe (Kind, Eltern oder Lehrkraft), der Jahrgang, das Datum und die Ausfüllzeit.": "Ваші відповіді, група (дитина, батьки або вчитель), клас, дата й тривалість заповнення.",
+"Dieser Fragebogen ist nur für Eltern und Erziehungsberechtigte. Ihr Kind füllt in der Schule einen eigenen Fragebogen aus.": "Це опитування лише для батьків та опікунів. Ваша дитина заповнює власне опитування в школі.",
+"Als Elternteil starten": "Почати як батьки"
 },
 "pl": {
 "Danke fürs Mitmachen!": "Dziękujemy za udział!",
@@ -623,7 +635,6 @@ window.UEBERSETZUNG = {
 "Anonym.": "Anonimowo.",
 "Wir fragen nicht nach Ihrem Namen. Ihre Antworten werden ohne Ihren Code gespeichert. So kann niemand sie einer Person zuordnen.": "Nie pytamy o nazwisko. Odpowiedzi są zapisywane bez kodu. Dzięki temu nikt nie może przypisać ich do konkretnej osoby.",
 "Das wird gespeichert.": "Co jest zapisywane.",
-"Ihre Antworten, die Gruppe (Kind, Eltern oder Lehrkraft), der Jahrgang und das Datum.": "Odpowiedzi, grupa (dziecko, rodzice lub nauczyciel), rocznik klasy i data.",
 "Hier liegen die Daten.": "Gdzie są dane.",
 "Auf einem Server in Frankfurt am Main (Anbieter: Supabase). Die Webseite selbst kommt von GitHub.": "Na serwerze we Frankfurcie nad Menem (dostawca: Supabase). Sama strona internetowa pochodzi z GitHub.",
 "Das sehen wir.": "Co widzimy.",
@@ -678,7 +689,10 @@ window.UEBERSETZUNG = {
 "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, wischen Sie einfach weiter.": "Nie trzeba niczego pisać. Jeśli nic nie przychodzi do głowy, wystarczy przesunąć dalej.",
 "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, klicken Sie einfach auf den Pfeil.": "Nie trzeba niczego pisać. Jeśli nic nie przychodzi do głowy, wystarczy kliknąć strzałkę.",
 "Sie müssen nichts schreiben.": "Nie trzeba niczego pisać.",
-"Sie können Ihre Antwort auch diktieren: Tippen Sie auf der Tastatur auf das Mikrofon.": "Odpowiedź można też podyktować: proszę dotknąć mikrofonu na klawiaturze."
+"Sie können Ihre Antwort auch diktieren: Tippen Sie auf der Tastatur auf das Mikrofon.": "Odpowiedź można też podyktować: proszę dotknąć mikrofonu na klawiaturze.",
+"Ihre Antworten, die Gruppe (Kind, Eltern oder Lehrkraft), der Jahrgang, das Datum und die Ausfüllzeit.": "Odpowiedzi, grupa (dziecko, rodzice lub nauczyciel), rocznik klasy, data i czas wypełniania.",
+"Dieser Fragebogen ist nur für Eltern und Erziehungsberechtigte. Ihr Kind füllt in der Schule einen eigenen Fragebogen aus.": "Ta ankieta jest przeznaczona wyłącznie dla rodziców i opiekunów prawnych. Państwa dziecko wypełnia własną ankietę w szkole.",
+"Als Elternteil starten": "Rozpocznij jako rodzic"
 },
 "ro": {
 "Danke fürs Mitmachen!": "Vă mulțumim pentru participare!",
@@ -720,7 +734,6 @@ window.UEBERSETZUNG = {
 "Anonym.": "Anonim.",
 "Wir fragen nicht nach Ihrem Namen. Ihre Antworten werden ohne Ihren Code gespeichert. So kann niemand sie einer Person zuordnen.": "Nu vă cerem numele. Răspunsurile sunt salvate fără cod. Astfel, nimeni nu le poate asocia cu o persoană.",
 "Das wird gespeichert.": "Ce se salvează.",
-"Ihre Antworten, die Gruppe (Kind, Eltern oder Lehrkraft), der Jahrgang und das Datum.": "Răspunsurile dumneavoastră, grupul (copil, părinți sau profesor), anul de studiu și data.",
 "Hier liegen die Daten.": "Unde sunt datele.",
 "Auf einem Server in Frankfurt am Main (Anbieter: Supabase). Die Webseite selbst kommt von GitHub.": "Pe un server în Frankfurt pe Main (furnizor: Supabase). Site-ul propriu-zis vine de la GitHub.",
 "Das sehen wir.": "Ce vedem noi.",
@@ -775,7 +788,10 @@ window.UEBERSETZUNG = {
 "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, wischen Sie einfach weiter.": "Nu trebuie să scrieți nimic. Dacă nu vă vine nimic în minte, glisați mai departe.",
 "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, klicken Sie einfach auf den Pfeil.": "Nu trebuie să scrieți nimic. Dacă nu vă vine nimic în minte, dați clic pe săgeată.",
 "Sie müssen nichts schreiben.": "Nu trebuie să scrieți nimic.",
-"Sie können Ihre Antwort auch diktieren: Tippen Sie auf der Tastatur auf das Mikrofon.": "Puteți și dicta răspunsul: atingeți microfonul de pe tastatură."
+"Sie können Ihre Antwort auch diktieren: Tippen Sie auf der Tastatur auf das Mikrofon.": "Puteți și dicta răspunsul: atingeți microfonul de pe tastatură.",
+"Ihre Antworten, die Gruppe (Kind, Eltern oder Lehrkraft), der Jahrgang, das Datum und die Ausfüllzeit.": "Răspunsurile dumneavoastră, grupul (copil, părinți sau profesor), anul de studiu, data și durata completării.",
+"Dieser Fragebogen ist nur für Eltern und Erziehungsberechtigte. Ihr Kind füllt in der Schule einen eigenen Fragebogen aus.": "Acest chestionar este doar pentru părinți și tutori. Copilul dumneavoastră completează propriul chestionar la școală.",
+"Als Elternteil starten": "Începeți ca părinte"
 },
 "fa": {
 "Danke fürs Mitmachen!": "از مشارکت شما سپاسگزاریم!",
@@ -817,7 +833,6 @@ window.UEBERSETZUNG = {
 "Anonym.": "بی‌نام.",
 "Wir fragen nicht nach Ihrem Namen. Ihre Antworten werden ohne Ihren Code gespeichert. So kann niemand sie einer Person zuordnen.": "ما نام شما را نمی‌پرسیم. پاسخ‌های شما بدون کدتان ذخیره می‌شود. بنابراین هیچ‌کس نمی‌تواند آن‌ها را به شخصی نسبت دهد.",
 "Das wird gespeichert.": "آنچه ذخیره می‌شود.",
-"Ihre Antworten, die Gruppe (Kind, Eltern oder Lehrkraft), der Jahrgang und das Datum.": "پاسخ‌های شما، گروه (کودک، والدین یا معلم)، پایهٔ تحصیلی و تاریخ.",
 "Hier liegen die Daten.": "محل نگهداری داده‌ها.",
 "Auf einem Server in Frankfurt am Main (Anbieter: Supabase). Die Webseite selbst kommt von GitHub.": "روی یک سرور در فرانکفورت (ارائه‌دهنده: Supabase). خود وب‌سایت از GitHub می‌آید.",
 "Das sehen wir.": "آنچه ما می‌بینیم.",
@@ -872,6 +887,9 @@ window.UEBERSETZUNG = {
 "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, wischen Sie einfach weiter.": "لازم نیست چیزی بنویسید. اگر چیزی به ذهنتان نمی‌رسد، فقط به سؤال بعدی بکشید.",
 "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, klicken Sie einfach auf den Pfeil.": "لازم نیست چیزی بنویسید. اگر چیزی به ذهنتان نمی‌رسد، فقط روی فلش کلیک کنید.",
 "Sie müssen nichts schreiben.": "لازم نیست چیزی بنویسید.",
-"Sie können Ihre Antwort auch diktieren: Tippen Sie auf der Tastatur auf das Mikrofon.": "می‌توانید پاسخ خود را دیکته هم کنید: روی میکروفون صفحه‌کلید بزنید."
+"Sie können Ihre Antwort auch diktieren: Tippen Sie auf der Tastatur auf das Mikrofon.": "می‌توانید پاسخ خود را دیکته هم کنید: روی میکروفون صفحه‌کلید بزنید.",
+"Ihre Antworten, die Gruppe (Kind, Eltern oder Lehrkraft), der Jahrgang, das Datum und die Ausfüllzeit.": "پاسخ‌های شما، گروه (کودک، والدین یا معلم)، پایهٔ تحصیلی، تاریخ و مدت زمان پر کردن.",
+"Dieser Fragebogen ist nur für Eltern und Erziehungsberechtigte. Ihr Kind füllt in der Schule einen eigenen Fragebogen aus.": "این پرسش‌نامه فقط برای والدین و سرپرستان است. فرزند شما پرسش‌نامهٔ خودش را در مدرسه پر می‌کند.",
+"Als Elternteil starten": "شروع به‌عنوان والد"
 }
 };

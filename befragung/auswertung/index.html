@@ -77,6 +77,10 @@
   .test-hinweis { margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: #fdeee2; color: var(--tinte); font-size: 14px; }
   @media (max-width: 700px) { .thema { grid-template-columns: 1fr; } .balken { grid-template-columns: 80px 1fr 96px; } .seite { padding: 18px 16px 40px; } }
   @media print { .filter, .kopf .rechts { display: none; } .seite { max-width: none; } }
+  table.plaus { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+  table.plaus th, table.plaus td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--linie); }
+  table.plaus th { font-weight: 600; color: var(--text-leise, #5a6672); font-size: 13px; }
+  .freitexte li .sp.warn { background: #fdecea; color: #c62828; padding: 1px 5px; border-radius: 4px; }
 </style>
 </head>
 <body>
@@ -104,7 +108,21 @@ const $ = (s) => document.querySelector(s);
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 let DATEN = null;
 // Testantworten liefert die Datenbank gar nicht erst aus – sie zählen nie mit.
-const W = { jahrgang: "alle", einsatz: "alle" };
+const W = { jahrgang: "alle", einsatz: "alle", ohneAuffaellige: false };
+// Plausibilität der Elternbögen: Hat vielleicht ein Kind mit dem Elterncode geantwortet oder nur durchgeklickt?
+// (Kinder und Kollegium füllen in Schule bzw. Konferenz aus – dort wird nichts markiert.)
+const MINDAUER = 120;   // Sekunden für den ganzen Elternfragebogen
+function auffaellig(r) {
+  if (r.gruppe !== "E") return [];
+  const g = []; const d = r.a.dauer_s;
+  if (typeof d === "number" && d < MINDAUER) g.push("sehr schnell");
+  const xs = F[r.gruppe].aussagen.map((a) => r.a[a.id]).filter((v) => typeof v === "number");
+  if (xs.length >= 8) {
+    if (xs.every((v) => v <= 5 || v >= 95)) g.push("nur Extremwerte");
+    else if (Math.max(...xs) - Math.min(...xs) <= 4) g.push("überall gleich");
+  }
+  return g;
+}
 
 async function laden(schluessel) {
   const r = await fetch(`${API.url}/rest/v1/rpc/auswertung_daten`, { method: "POST", headers: { apikey: API.key, "Content-Type": "application/json" }, body: JSON.stringify({ p_schluessel: schluessel }) });
@@ -132,7 +150,8 @@ function anmeldeseite(meldung) {
 // ---------- Rechnen ----------
 function antworten(g) {
   return DATEN.antworten.filter((a) => a.gruppe === g && (g === "L" || W.jahrgang === "alle" || String(a.jahrgang) === W.jahrgang)
-    && (g !== "L" || W.einsatz === "alle" || a.a.einsatz === W.einsatz));
+    && (g !== "L" || W.einsatz === "alle" || a.a.einsatz === W.einsatz)
+    && (!W.ohneAuffaellige || !auffaellig(a).length));
 }
 function werte(liste, id) { return liste.map((a) => a.a[id]).filter((v) => typeof v === "number"); }
 const mittel = (xs) => xs.length ? Math.round(xs.reduce((s, x) => s + x, 0) / xs.length) : null;
@@ -162,7 +181,8 @@ function zeichnen() {
 
   h += `<div class="filter">
     <label>Jahrgang <select id="fJ"><option value="alle">alle</option><option value="5">5</option><option value="6">6</option></select></label>
-    <label>Lehrkräfte <select id="fE"><option value="alle">alle</option>${Object.entries(EINSATZ).map(([k, v]) => `<option value="${k}">${k} – ${v}</option>`).join("")}</select></label></div>`;
+    <label>Lehrkräfte <select id="fE"><option value="alle">alle</option>${Object.entries(EINSATZ).map(([k, v]) => `<option value="${k}">${k} – ${v}</option>`).join("")}</select></label>
+    <label><input type="checkbox" id="fA" ${W.ohneAuffaellige ? "checked" : ""}> Auffällige Elternbögen ausklammern (${DATEN.antworten.filter((a) => auffaellig(a).length).length})</label></div>`;
 
   // Rücklauf
   h += `<h2>Rücklauf</h2><div class="kacheln">` + ["S", "E", "L"].map((g) => {
@@ -172,6 +192,16 @@ function zeichnen() {
     return `<div class="kachel"><div class="name">${punkt(g)}${GR[g]}</div><div class="zahl">${n}</div><div class="klein">Antworten · ${ges} Codes erzeugt</div>
       <div class="quote"><i style="width:${Math.min(100, q)}%;background:var(--${g})"></i></div></div>`;
   }).join("") + `</div><p class="hinweis">Wie viele Codes tatsächlich verteilt wurden, weiß nur die Schule – erzeugt wurden mit Reserve.</p>`;
+  // Plausibilität der Elternbögen (immer über alle Elternbögen, unabhängig vom Schalter)
+  {
+    const alle = DATEN.antworten.filter((a) => a.gruppe === "E"); const z = { "sehr schnell": 0, "nur Extremwerte": 0, "überall gleich": 0 }; let ges = 0;
+    alle.forEach((a) => { const f = auffaellig(a); f.forEach((x) => z[x]++); if (f.length) ges++; });
+    const ds = alle.map((a) => a.a.dauer_s).filter((v) => typeof v === "number").sort((x, y) => x - y);
+    const med = ds.length ? ds[Math.floor(ds.length / 2)] : null;
+    h += `<h2>Plausibilität der Elternbögen</h2><p class="hinweis">Auffällig ist ein Elternbogen, wenn er in weniger als ${MINDAUER / 60} Minuten ausgefüllt wurde, nur 0 % oder 100 % enthält oder überall denselben Wert hat. Das kann auf Durchklicken hindeuten – oder darauf, dass ein Kind mit dem Elterncode geantwortet hat. Mit dem Schalter oben klammerst du diese Bögen aus der ganzen Auswertung aus; ihre Freitexte sind mit „auffällig“ markiert.</p>
+      <table class="plaus"><thead><tr><th>Elternbögen</th><th>Ausfüllzeit (Median)</th><th>sehr schnell</th><th>nur Extremwerte</th><th>überall gleich</th><th>auffällig gesamt</th></tr></thead><tbody>
+      <tr><td>${alle.length}</td><td>${med === null ? "–" : Math.floor(med / 60) + ":" + String(med % 60).padStart(2, "0") + " min"}</td><td>${z["sehr schnell"]}</td><td>${z["nur Extremwerte"]}</td><td>${z["überall gleich"]}</td><td><b>${ges}</b>${W.ohneAuffaellige ? " – ausgeklammert" : ""}</td></tr></tbody></table>`;
+  }
 
   // Vergleich nach Thema
   const themen = []; ["S", "E", "L"].forEach((g) => F[g].aussagen.forEach((a) => { if (!themen.includes(a.thema)) themen.push(a.thema); }));
@@ -211,15 +241,16 @@ function zeichnen() {
     });
     h += `<h3>Offene Antworten</h3>`;
     F[g].offen.forEach((o) => {
-      const texte = A[g].map((r) => ({ t: (r.a[o.id] || "").trim(), s: r.sprache })).filter((x) => x.t);
+      const texte = A[g].map((r) => ({ t: (r.a[o.id] || "").trim(), s: r.sprache, f: auffaellig(r) })).filter((x) => x.t);
       h += `<p style="margin:14px 0 0;font-weight:600;color:var(--tinte)">${esc(o.text)} <span class="hinweis">(${texte.length})</span></p>` +
-        (texte.length ? `<ul class="freitexte">${texte.map((x) => `<li>${x.s !== "de" ? `<span class="sp">${esc(x.s)}</span>` : ""}${esc(x.t)}</li>`).join("")}</ul>` : `<p class="hinweis">Keine Antworten.</p>`);
+        (texte.length ? `<ul class="freitexte">${texte.map((x) => `<li>${x.s !== "de" ? `<span class="sp">${esc(x.s)}</span>` : ""}${x.f.length ? `<span class="sp warn" title="${esc(x.f.join(", "))}">auffällig</span>` : ""}${esc(x.t)}</li>`).join("")}</ul>` : `<p class="hinweis">Keine Antworten.</p>`);
     });
   });
   $("#inhalt").innerHTML = h;
   $("#fJ").value = W.jahrgang; $("#fE").value = W.einsatz;
   $("#fJ").addEventListener("change", (e) => { W.jahrgang = e.target.value; zeichnen(); });
   $("#fE").addEventListener("change", (e) => { W.einsatz = e.target.value; zeichnen(); });
+  $("#fA").addEventListener("change", (e) => { W.ohneAuffaellige = e.target.checked; zeichnen(); });
 }
 function zaehlliste(paare, g, gesamt) {
   if (gesamt < MIN) return `<p class="zuwenig">weniger als fünf Antworten – nicht gezeigt</p>`;
@@ -233,9 +264,9 @@ function exportieren() {
   const schluessel = new Set(); zeilen.forEach((r) => Object.keys(r.a).forEach((k) => k !== "version" && schluessel.add(k)));
   const ordnung = []; ["S", "E", "L"].forEach((g) => { ["geschlecht", "alter", "einsatz"].forEach((k) => schluessel.has(k) && !ordnung.includes(k) && ordnung.push(k));
     F[g].aussagen.forEach((a) => ordnung.push(a.id)); ordnung.push("fach"); F[g].offen.forEach((o) => ordnung.push(o.id)); });
-  const spalten = ["gruppe", "jahrgang", "sprache", "eingang"].concat([...new Set(ordnung)].filter((k) => schluessel.has(k)));
+  const spalten = ["gruppe", "jahrgang", "sprache", "eingang", "dauer_s", "auffaellig"].concat([...new Set(ordnung)].filter((k) => schluessel.has(k) && k !== "dauer_s"));
   const zelle = (v) => { if (v === undefined || v === null) return ""; const s = String(v); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-  const text = [spalten.join(";")].concat(zeilen.map((r) => spalten.map((k) => zelle(k in r ? (k === "gruppe" ? GR[r.gruppe] : r[k]) : r.a[k])).join(";"))).join("\r\n");
+  const text = [spalten.join(";")].concat(zeilen.map((r) => spalten.map((k) => zelle(k === "auffaellig" ? auffaellig(r).join(", ") : k in r ? (k === "gruppe" ? GR[r.gruppe] : r[k]) : r.a[k])).join(";"))).join("\r\n");
   const url = URL.createObjectURL(new Blob(["﻿" + text], { type: "text/csv;charset=utf-8" }));
   const a = document.createElement("a"); a.href = url; a.download = "Auswertung Befragung Lerncampus.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(url), 2000);
 }

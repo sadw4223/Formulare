@@ -271,6 +271,8 @@
   .karte h1:focus { outline: none; }
   .karte h1:focus-visible { outline: 3px solid var(--logo-blau); outline-offset: 4px; border-radius: 6px; }
   button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--logo-blau); outline-offset: 2px; }
+  .nurfuer { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: var(--flaeche); color: var(--tinte); font-size: 15px; font-weight: 500; line-height: 1.4; }
+  @media (max-height: 700px) { .nurfuer { margin-top: 10px; padding: 8px 12px; font-size: 14px; line-height: 1.35; } }
 </style>
 </head>
 <body>
@@ -346,7 +348,7 @@ function spracheAnwenden() {
 const sprachwahl = () => SPR.length < 2 ? "" : `<label class="sprachwahl"><span aria-hidden="true">🌐</span><select data-sprachwahl aria-label="Sprache / Language">` +
   SPR.map((x) => `<option value="${x.code}"${x.code === Z.sprache ? " selected" : ""}>${x.name}</option>`).join("") + `</select></label>`;
 const speicherSchluessel = () => "befragung-" + Z.code;
-function sichern() { try { sessionStorage.setItem(speicherSchluessel(), JSON.stringify({ schritt: Z.schritt, antworten: Z.antworten })); } catch (e) {} }
+function sichern() { try { sessionStorage.setItem(speicherSchluessel(), JSON.stringify({ schritt: Z.schritt, antworten: Z.antworten, start: Z.start })); } catch (e) {} }
 
 // Jede Anfrage hat eine Zeitgrenze (10 s) und wird bis zu dreimal versucht.
 // Safari hält sonst manchmal an einer eingeschlafenen Verbindung fest und wartet endlos.
@@ -421,7 +423,9 @@ function ansichtBegruessung() {
   <label class="feld" for="code">${U(Z.gruppe === "E" ? "Ihr Code" : "Dein Code")}</label>
   <input class="code" id="code" value="${esc(zeigeCode(Z.code))}" readonly>
   ${Z.test ? `<div class="test" lang="de" dir="ltr">Testcode – die Antworten werden später gelöscht.</div>` : ""}
-  <div class="navi eins"><button class="taste" data-aktion="los">${U("Starten")}</button></div>${links()}`;
+  ${Z.gruppe === "E" ? `<p class="nurfuer">${U("Dieser Fragebogen ist nur für Eltern und Erziehungsberechtigte. Ihr Kind füllt in der Schule einen eigenen Fragebogen aus.")}</p>` : ""}
+  ${Z.gruppe === "S" ? `<p class="nurfuer">Bitte nutze nur deinen eigenen Code. Der Brief an deine Eltern ist nur für sie.</p>` : ""}
+  <div class="navi eins"><button class="taste" data-aktion="los">${U(Z.gruppe === "E" ? "Als Elternteil starten" : "Starten")}</button></div>${links()}`;
 }
 // Rahmen der Frageseiten: Fortschritt oben, Karten-Karussell, Tasten unten
 function ansichtSchritt() {
@@ -541,7 +545,7 @@ function ansichtDatenschutz() {
   return `<h1>${U("Datenschutz")}</h1>` +
     P("Freiwillig.", "Mitmachen ist freiwillig. Wer nicht mitmacht, hat keine Nachteile.") +
     P("Anonym.", `Wir fragen nicht nach ${d.n}. ${d.a} werden ohne ${d.c} gespeichert. So kann niemand sie einer Person zuordnen.`) +
-    P("Das wird gespeichert.", `${d.a}, die Gruppe (Kind, Eltern oder Lehrkraft), ${d.j} und das Datum.`) +
+    P("Das wird gespeichert.", `${d.a}, die Gruppe (Kind, Eltern oder Lehrkraft), ${d.j}, das Datum und die Ausfüllzeit.`) +
     P("Hier liegen die Daten.", "Auf einem Server in Frankfurt am Main (Anbieter: Supabase). Die Webseite selbst kommt von GitHub.") +
     P("Das sehen wir.", "Nur das Auswertungsteam sieht die Ergebnisse, und nur zusammengefasst. Gruppen mit weniger als fünf Antworten zeigen wir nicht einzeln.") +
     P("Löschen.", "Die Antworten und Daten werden nach Durchführung und Auswertung der Umfrage gelöscht.") +
@@ -698,7 +702,7 @@ async function pruefen(code) {
     if (r.status === "ok") {
       if (r.gruppe !== SEITE) { location.replace(`../${ORDNER[r.gruppe]}/?c=${encodeURIComponent(Z.code)}`); return; }
       Z.gruppe = r.gruppe; Z.jahrgang = r.jahrgang; Z.test = !!r.test; Z.ansicht = "begruessung";
-      try { const alt = JSON.parse(sessionStorage.getItem(speicherSchluessel()) || "null"); if (alt) { Z.antworten = alt.antworten || {}; Z.schritt = alt.schritt || 0; } } catch (e) {}
+      try { const alt = JSON.parse(sessionStorage.getItem(speicherSchluessel()) || "null"); if (alt) { Z.antworten = alt.antworten || {}; Z.schritt = alt.schritt || 0; Z.start = alt.start || 0; } } catch (e) {}
     } else if (r.status === "benutzt") { Z.ansicht = "code"; Z.meldung = "Mit diesem Code wurde schon geantwortet. Jeder Code gilt nur einmal."; }
     else { Z.ansicht = "code"; Z.meldung = (SEITE === "E" ? "Diesen Code kennen wir nicht. Bitte prüfen Sie ihn noch einmal." : "Diesen Code kennen wir nicht. Bitte prüfe ihn noch einmal."); }
   } catch (e) { Z.ansicht = "code"; Z.meldung = (SEITE === "E" ? "Keine Verbindung. Bitte prüfen Sie das Internet und versuchen Sie es noch einmal." : "Keine Verbindung. Bitte prüfe das Internet und versuche es noch einmal."); }
@@ -708,6 +712,8 @@ async function pruefen(code) {
 async function senden() {
   if (Z.sendet) return; Z.sendet = true; Z.meldung = ""; zeichnen();
   const antworten = Object.assign({ version: 1 }, Z.antworten);
+  // Ausfüllzeit in Sekunden (ohne Uhrzeit) – nur für die Plausibilitätsprüfung in der Auswertung
+  if (Z.start) antworten.dauer_s = Math.max(0, Math.round((Date.now() - Z.start) / 1000));
   try {
     const info = {};
     const r = await rpc("fragebogen_absenden", { p_code: Z.code, p_antworten: antworten, p_sprache: Z.sprache }, info);
@@ -754,7 +760,7 @@ document.addEventListener("click", (e) => {
     tasteAktualisieren(); return;
   }
   if (aktion === "pruefen") pruefen($("#code").value);
-  else if (aktion === "los") { Z.ansicht = "schritt"; zeichnen(); }
+  else if (aktion === "los") { if (!Z.start) { Z.start = Date.now(); sichern(); } Z.ansicht = "schritt"; zeichnen(); }
   else if (aktion === "weiter") weiter();
   else if (aktion === "zurueck") zurueck();
   else if (aktion === "vor") vorBlaettern();
