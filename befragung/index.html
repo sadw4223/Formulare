@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Befragung – Lerncampus Wascherde</title>
+<style>
+  @font-face { font-family: "Inter"; src: url(schrift/inter-regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url(schrift/inter-medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url(schrift/inter-semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url(schrift/inter-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url(schrift/inter-extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+  :root {
+    --logo-blau: #2f7bf6; --logo-orange: #f47b20;
+    --tinte: #243746; --text: #5a6672; --text-leise: #8a97a5;
+    --linie: #dbe3ec; --grund: #ffffff; --flaeche: #f4f7fa; --rot: #c62828;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--grund); }
+  body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--text); font-size: 17px; line-height: 1.45; -webkit-text-size-adjust: 100%; }
+  button, input, textarea { font: inherit; }
+  .seite { max-width: 34rem; min-height: 100dvh; margin: 0 auto; padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+  .kopf { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--linie); }
+  .kopf svg { width: 30px; height: 30px; flex: none; }
+  .kopftitel { font-size: 19px; line-height: 1.15; font-weight: 700; color: var(--tinte); }
+  .wortmarke { font-size: 9.5px; font-weight: 800; letter-spacing: 1.2px; margin-top: 4px; }
+  .wortmarke .o { color: var(--logo-orange); } .wortmarke .b { color: var(--logo-blau); }
+  main { flex: 1; display: flex; flex-direction: column; }
+  h1 { font-size: 28px; line-height: 1.18; font-weight: 700; color: var(--tinte); margin: 28px 0 0; text-wrap: balance; }
+  p { margin: 12px 0 0; text-wrap: pretty; }
+  .klein { font-size: 15px; }
+  strong { color: var(--tinte); }
+
+  /* Fortschrittsbalken wie in der Schnitzeljagd; Abstände größer als der Radar-Schimmer (Radius ≈ 32 px) */
+  .weg { display: flex; align-items: center; gap: 34px; font-size: 13px; font-weight: 700; color: var(--tinte); margin-top: 34px; }
+  .weg .spur { position: relative; flex: 1; height: 6px; border-radius: 3px; background: var(--linie); }
+  .weg .gefahren { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--logo-blau); transition: width .6s ease; }
+  .weg .ort { position: absolute; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; transition: left .6s ease; }
+  .weg .ort i { position: absolute; inset: 0; border-radius: 50%; background: var(--logo-blau); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+  .weg .ort::before, .weg .ort::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(47,123,246,.35); animation: radar 2.4s ease-out infinite; }
+  .weg .ort::after { animation-delay: 1.2s; }
+  @keyframes radar { from { transform: scale(1); opacity: 1; } to { transform: scale(3.6); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .weg .ort::before, .weg .ort::after { animation: none; opacity: 0; } }
+  .stand { margin-top: 30px; display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: 15px; font-weight: 500; }
+
+  .taste { display: flex; align-items: center; justify-content: center; width: 100%; height: 56px; border-radius: 12px; border: none; background: var(--logo-blau); color: #fff; font-size: 19px; font-weight: 700; cursor: pointer; text-decoration: none; }
+  .taste:disabled { background: var(--linie); color: var(--text); cursor: default; }
+  .taste.neben { background: #fff; color: var(--tinte); border: 1.5px solid var(--linie); font-size: 18px; font-weight: 600; }
+  .navi { margin-top: auto; padding-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .navi.eins { grid-template-columns: 1fr; }
+  .vorlesen { height: 44px; padding: 0 14px; border: 1.5px solid var(--linie); border-radius: 10px; background: #fff; color: var(--tinte); font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+  .vorlesen svg { width: 20px; height: 20px; }
+  .links { margin-top: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .links button { height: 44px; background: none; border: 0; color: var(--tinte); font-size: 14px; font-weight: 500; text-decoration: underline; text-decoration-color: var(--linie); text-underline-offset: 3px; cursor: pointer; }
+
+  label.feld { display: block; margin-top: 22px; font-size: 14px; font-weight: 700; color: var(--tinte); }
+  input.code { margin-top: 6px; width: 100%; height: 56px; padding: 0 16px; border: 1.5px solid var(--linie); border-radius: 12px; background: var(--flaeche); font-size: 22px; font-weight: 800; letter-spacing: 1.5px; color: var(--tinte); text-transform: uppercase; }
+  .meldung { margin-top: 14px; padding: 12px 16px; border-radius: 12px; background: var(--flaeche); color: var(--tinte); font-size: 15px; font-weight: 500; }
+  .meldung.fehler { background: #fdecec; }
+
+  .wahl { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .wahl.raster { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .wahl.chips { flex-direction: row; flex-wrap: wrap; gap: 10px; }
+  .wahl button { min-height: 48px; padding: 10px 16px; border-radius: 12px; background: #fff; border: 1.5px solid var(--linie); color: var(--tinte); font-size: 17px; font-weight: 500; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 14px; line-height: 1.35; }
+  .wahl.raster button, .wahl.chips button { justify-content: center; text-align: center; }
+  .wahl button[aria-pressed="true"] { border: 2px solid var(--logo-blau); font-weight: 700; padding: 9.5px 15.5px; }
+  .gruppe-titel { margin-top: 22px; font-size: 15px; font-weight: 700; color: var(--tinte); }
+  .punkt { flex: none; width: 22px; height: 22px; border-radius: 11px; border: 2px solid #b8c4d0; }
+  [aria-pressed="true"] .punkt { border: 7px solid var(--logo-blau); }
+
+  /* Regler im Liquid-Glass-Look */
+  .regler { margin-top: 36px; transition: opacity .2s; }
+  .regler.aus { opacity: .35; }
+  .enden { display: flex; justify-content: space-between; font-size: 34px; line-height: 1; }
+  .bahn { position: relative; height: 64px; margin-top: 8px; --v: 50; }
+  .bahn .spur { position: absolute; top: 26px; left: 0; right: 0; height: 12px; border-radius: 6px; background: var(--linie); }
+  .bahn .fuell { position: absolute; top: 26px; left: 0; height: 12px; border-radius: 6px; background: var(--logo-blau); width: 0; }
+  .bahn.gesetzt .fuell { width: calc((100% - 68px) * var(--v) / 100 + 34px); }
+  .bahn .knopf { position: absolute; top: 8px; left: calc((100% - 68px) * var(--v) / 100); width: 68px; height: 48px; border-radius: 24px; pointer-events: none;
+    background: rgba(255,255,255,.6); -webkit-backdrop-filter: blur(2.5px) saturate(190%); backdrop-filter: blur(2.5px) saturate(190%);
+    border: 1px solid rgba(255,255,255,.85);
+    box-shadow: inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -3px 6px rgba(36,55,70,.10), inset 0 0 0 .5px rgba(36,55,70,.14), 0 8px 20px rgba(36,55,70,.18), 0 1px 3px rgba(36,55,70,.14); }
+  .bahn.gesetzt .knopf { background: rgba(255,255,255,.22); }
+  .bahn .knopf::before { content: ""; position: absolute; top: 3px; left: 10px; right: 10px; height: 16px; border-radius: 10px; background: linear-gradient(rgba(255,255,255,.9), rgba(255,255,255,0)); }
+  .bahn input { position: absolute; inset: 0; width: 100%; height: 64px; margin: 0; opacity: 0; cursor: pointer; touch-action: pan-y; }
+  .skala { display: flex; justify-content: space-between; font-size: 15px; font-weight: 500; color: var(--tinte); }
+  .weissnicht { margin-top: 26px; height: 44px; border-radius: 10px; background: #fff; border: 1.5px dashed var(--linie); color: var(--tinte); font-size: 16px; font-weight: 500; cursor: pointer; }
+  .weissnicht[aria-pressed="true"] { border: 2px solid var(--logo-blau); font-weight: 700; }
+  .hinweis-mitte { margin-top: 10px; text-align: center; font-size: 15px; }
+
+  textarea { margin-top: 6px; width: 100%; height: 200px; padding: 14px 16px; border: 1.5px dashed var(--linie); border-radius: 12px; background: var(--flaeche); color: var(--tinte); font-size: 18px; line-height: 1.4; resize: none; }
+  ol.quellen { padding-left: 20px; font-size: 14px; line-height: 1.45; } ol.quellen li { margin-top: 8px; }
+  .absatz { margin-top: 10px; font-size: 15px; line-height: 1.45; }
+  .test { margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--logo-orange); }
+</style>
+</head>
+<body>
+<div class="seite">
+  <header class="kopf">
+    <svg viewBox="-7.5 -7.5 115 115" role="img" aria-label="Logo Lerncampus Wascherde"><g fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path stroke="#2f7bf6" d="M30 0H0V100H100V70"/><path stroke="#f47b20" d="M70 0H100V30"/><path stroke="#f47b20" d="M25 24V76H75V24"/><path stroke="#f47b20" d="M50 34V76"/></g></svg>
+    <div><div class="kopftitel" id="kopftitel">Befragung</div><div class="wortmarke"><span class="o">LERNCAMPUS</span> <span class="b">WASCHERDE</span></div></div>
+  </header>
+  <main id="inhalt" aria-live="polite"></main>
+</div>
+<script src="fragen.js"></script>
+<script>
+"use strict";
+const API = { url: "https://tkyhbbaibjslimjuyjtv.supabase.co", key: "sb_publishable_r3kqKeMQGZ-Iv7EupduFww_Uhi5YHuJ" };
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const LAUTSPRECHER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+
+// Ansprache: Kinder und Kollegium du, Eltern Sie
+const T = {
+  du: { hallo: "Schön, dass du mitmachst.", anonym: "Deine Antworten sind anonym. Niemand sieht, wer was angekreuzt hat.",
+        schieben: "Schiebe den Regler an die passende Stelle.", nichts: "Du musst nichts schreiben. Wenn dir nichts einfällt, tippe auf Weiter.",
+        wahl: "Wähle eine Antwort aus.", danke2: "Deine Antworten sind angekommen. Dein Code ist jetzt verbraucht.", schliessen: "Du kannst das Fenster jetzt schließen.",
+        antwort: "Deine Antwort" },
+  Sie: { hallo: "Schön, dass Sie mitmachen.", anonym: "Ihre Antworten sind anonym. Niemand sieht, wer was angekreuzt hat.",
+        schieben: "Schieben Sie den Regler an die passende Stelle.", nichts: "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, tippen Sie auf Weiter.",
+        wahl: "Wählen Sie eine Antwort aus.", danke2: "Ihre Antworten sind angekommen. Ihr Code ist jetzt verbraucht.", schliessen: "Sie können das Fenster jetzt schließen.",
+        antwort: "Ihre Antwort" }
+};
+const ERGEBNISSE = {
+  S: "Was dabei herauskommt, erfährst du nach den Weihnachtsferien.",
+  E: "Wir stellen die Ergebnisse am nächsten Elternabend vor.",
+  L: "Die Ergebnisse stellen wir in der nächsten Gesamtkonferenz vor."
+};
+const QUELLEN = [
+  "Burkard, C., Höhner, W. & Müller, S.: Schulische Arbeitsprozesse mit Evaluation erfolgreich gestalten. Institut für Qualitätsentwicklung (IQ) Hessen.",
+  "Burkard, C. & Müller, S. (2019): Schulinterne Evaluation. In: Lehrerprofessionalität und Schulqualität. Münster: Waxmann, S. 339–349.",
+  "Hascher, T., Baillod, J. & Wehr, S. (2004): Feedback von Schülerinnen und Schülern als Quelle des Lernprozesses im Praktikum von Lehramtsstudierenden. Zeitschrift für Pädagogik 50 (2), S. 223–243.",
+  "QUA-LiS NRW: Interne Evaluation in Schulen. Grundlagen und Planungshilfen.",
+  "Fellbaum, A., Hartmann, I. & Meister, G.: Handbuch Selbstevaluation für Schulen in Sachsen-Anhalt. Zentrum für Schul- und Bildungsforschung, Universität Halle-Wittenberg.",
+  "Landesmedienzentrum Baden-Württemberg: Leitfaden zur Durchführung einer Selbstevaluation (MEP BW)."
+];
+
+const Z = { ansicht: "code", code: "", gruppe: null, jahrgang: null, schritt: 0, antworten: {}, meldung: "", sendet: false, vorher: null };
+const anrede = () => (Z.gruppe === "E" ? T.Sie : T.du);
+const speicherSchluessel = () => "befragung-" + Z.code;
+function sichern() { try { sessionStorage.setItem(speicherSchluessel(), JSON.stringify({ schritt: Z.schritt, antworten: Z.antworten })); } catch (e) {} }
+
+async function rpc(name, body) {
+  const r = await fetch(`${API.url}/rest/v1/rpc/${name}`, { method: "POST", headers: { "apikey": API.key, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+}
+const norm = (c) => (c || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+const zeigeCode = (c) => { const n = norm(c); const p = n[0] === "L" ? 1 : 2; return n.slice(0, p) + "-" + n.slice(p); };
+
+// ---------- Ablauf je Gruppe ----------
+function schritte() {
+  const F = window.FRAGEN[Z.gruppe]; const s = [];
+  if (F.einleitung) s.push({ typ: "einleitung" });
+  if (Z.gruppe === "S") s.push({ typ: "angaben" });
+  if (F.einsatz) s.push({ typ: "einsatz" });
+  const einsatz = Z.antworten.einsatz || "A";
+  F.aussagen.filter((a) => !a.fuer || a.fuer.includes(einsatz)).forEach((a) => s.push({ typ: "regler", a }));
+  F.auswahl.forEach((a) => s.push({ typ: "auswahl", a }));
+  F.offen.forEach((a) => s.push({ typ: "offen", a }));
+  return s;
+}
+function zaehlung(liste, i) {
+  const fragen = liste.filter((x) => x.typ !== "einleitung"); const nr = fragen.indexOf(liste[i]) + 1;
+  return { nr, gesamt: fragen.length };
+}
+function beantwortet(st) {
+  const A = Z.antworten;
+  if (st.typ === "regler") return A[st.a.id] !== undefined;
+  if (st.typ === "angaben") return A.geschlecht !== undefined && A.alter !== undefined;
+  if (st.typ === "einsatz") return A.einsatz !== undefined;
+  if (st.typ === "auswahl") return A[st.a.id] !== undefined;
+  return true;
+}
+
+// ---------- Bausteine ----------
+const weg = (p) => `<div class="weg" aria-hidden="true"><span>Start</span><div class="spur"><div class="gefahren" style="width:${p}%"></div><div class="ort" style="left:${p}%"><i></i></div></div><span>Ziel</span></div>`;
+const vorlesenTaste = () => ("speechSynthesis" in window) ? `<button type="button" class="vorlesen" data-aktion="vorlesen">${LAUTSPRECHER}Vorlesen</button>` : "";
+const links = () => `<div class="links"><button type="button" data-aktion="datenschutz">Datenschutz</button><button type="button" data-aktion="grundlagen">Grundlagen</button></div>`;
+
+function ansichtCode() {
+  return `<h1>Willkommen zur Befragung</h1>
+  <p>Gib den Code von deinem Zettel ein. / Geben Sie den Code von Ihrem Brief ein.</p>
+  <label class="feld" for="code">Code</label>
+  <input class="code" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" value="${esc(Z.code)}" placeholder="z. B. S5-ABC123">
+  ${Z.meldung ? `<div class="meldung fehler" role="alert">${esc(Z.meldung)}</div>` : ""}
+  <div class="navi eins"><button class="taste" data-aktion="pruefen">Weiter</button></div>${links()}`;
+}
+function ansichtBegruessung() {
+  const t = anrede();
+  return `<h1>${t.hallo}</h1><p>${t.anonym}</p>
+  <label class="feld" for="code">${Z.gruppe === "E" ? "Ihr Code" : "Dein Code"}</label>
+  <input class="code" id="code" value="${esc(zeigeCode(Z.code))}" readonly>
+  ${Z.test ? `<div class="test">Testcode – die Antworten werden später gelöscht.</div>` : ""}
+  <div class="navi eins"><button class="taste" data-aktion="los">Starten</button></div>${links()}`;
+}
+function ansichtSchritt() {
+  const liste = schritte(); const st = liste[Z.schritt]; const t = anrede(); const A = Z.antworten;
+  const letzte = Z.schritt === liste.length - 1;
+  const { nr, gesamt } = zaehlung(liste, Z.schritt);
+  const p = st.typ === "einleitung" ? 0 : Math.round(((nr - 1) / gesamt) * 100);
+  const kopf = weg(p) + (st.typ === "einleitung" ? "" : `<div class="stand"><span>Frage ${nr} von ${gesamt}</span>${vorlesenTaste()}</div>`);
+  const navi = (frei) => `<div class="navi${Z.schritt === 0 && st.typ === "einleitung" ? " eins" : ""}">${Z.schritt > 0 || st.typ !== "einleitung" ? `<button class="taste neben" data-aktion="zurueck">Zurück</button>` : ""}<button class="taste" data-aktion="${letzte ? "senden" : "weiter"}" ${frei ? "" : "disabled"}>${letzte ? (Z.sendet ? "Wird gesendet …" : "Absenden") : "Weiter"}</button></div>${Z.meldung ? `<div class="meldung fehler" role="alert">${esc(Z.meldung)}</div>` : ""}`;
+  let h = "";
+  if (st.typ === "einleitung") {
+    const E = window.FRAGEN[Z.gruppe].einleitung;
+    h = `<h1>${esc(E.titel)}</h1><p>${esc(E.text)}</p><p>Es gibt keine richtigen oder falschen Antworten. Das Ausfüllen dauert etwa zehn Minuten.</p>
+    <div class="navi eins"><button class="taste" data-aktion="weiter">Los geht’s</button></div>`;
+    return weg(0) + h;
+  }
+  if (st.typ === "angaben") {
+    const F = window.FRAGEN.S.angaben;
+    h = `<h1>Zuerst zwei Angaben zu dir.</h1><p>Damit sehen wir, ob es Unterschiede gibt. Niemand erfährt, wer du bist.</p>`;
+    F.forEach((g) => {
+      h += `<div class="gruppe-titel">${esc(g.text)}</div><div class="wahl${g.id === "alter" ? " raster" : ""}">` +
+        g.optionen.map((o) => `<button type="button" aria-pressed="${A[g.id] === o}" data-wahl="${esc(g.id)}" data-wert="${esc(o)}">${esc(o)}</button>`).join("") + `</div>`;
+    });
+    // „Möchte ich nicht sagen“ beim Alter über die volle Breite
+    h = h.replace(/(<div class="wahl raster">)([\s\S]*?)(<button[^>]*>Möchte ich nicht sagen<\/button>)<\/div>/, '$1$2</div><div class="wahl">$3</div>');
+    return kopf + h + navi(beantwortet(st));
+  }
+  if (st.typ === "einsatz") {
+    const F = window.FRAGEN.L.einsatz;
+    h = `<h1>Wie bist du im Lerncampus eingesetzt?</h1><p>Wähle, was am meisten zutrifft. Danach bekommst du nur die Fragen, die zu deinem Einsatz passen.</p><div class="wahl" style="margin-top:22px">` +
+      F.map((o) => `<button type="button" aria-pressed="${A.einsatz === o.id}" data-wahl="einsatz" data-wert="${o.id}"><span class="punkt"></span><span>${esc(o.text)}</span></button>`).join("") + `</div>`;
+    return kopf + h + navi(beantwortet(st));
+  }
+  if (st.typ === "regler") {
+    const v = A[st.a.id]; const gesetzt = typeof v === "number"; const unsicher = v === "x";
+    h = `<h1 id="frage">${esc(st.a.text)}</h1>
+    <div class="regler${unsicher ? " aus" : ""}">
+      <div class="enden" aria-hidden="true"><span>🙁</span><span>😀</span></div>
+      <div class="bahn${gesetzt ? " gesetzt" : ""}" style="--v:${gesetzt ? v : 50}">
+        <div class="spur"></div><div class="fuell"></div><div class="knopf"></div>
+        <input type="range" min="0" max="100" step="1" value="${gesetzt ? v : 50}" aria-labelledby="frage" aria-valuetext="${gesetzt ? v + " Prozent" : "noch nicht gewählt"}">
+      </div>
+      <div class="skala"><span>stimmt gar nicht</span><span>stimmt genau</span></div>
+      ${!gesetzt && !unsicher ? `<div class="hinweis-mitte">${t.schieben}</div>` : ""}
+    </div>
+    <button type="button" class="weissnicht" aria-pressed="${unsicher}" data-aktion="weissnicht">Weiß ich nicht</button>`;
+    return kopf + h + navi(beantwortet(st));
+  }
+  if (st.typ === "auswahl") {
+    h = `<h1 id="frage">${esc(st.a.text)}</h1><p>${t.wahl}</p><div class="wahl chips" style="margin-top:22px">` +
+      st.a.optionen.map((o) => `<button type="button" aria-pressed="${A[st.a.id] === o}" data-wahl="${esc(st.a.id)}" data-wert="${esc(o)}">${esc(o)}</button>`).join("") + `</div>`;
+    return kopf + h + navi(beantwortet(st));
+  }
+  if (st.typ === "offen") {
+    h = `<h1 id="frage">${esc(st.a.text)}</h1><label class="feld" for="antwort">${t.antwort}</label>
+    <textarea id="antwort" maxlength="1500">${esc(A[st.a.id] || "")}</textarea><p class="klein">${t.nichts}</p>`;
+    return kopf + h + navi(true);
+  }
+}
+function ansichtDanke() {
+  const t = anrede();
+  return weg(100) + `<h1 style="margin-top:40px">Danke fürs Mitmachen.</h1><p>${t.danke2}</p><p>${ERGEBNISSE[Z.gruppe]}</p><p class="klein" style="margin-top:28px">${t.schliessen}</p>`;
+}
+function ansichtDatenschutz() {
+  const du = Z.gruppe !== "E" && Z.gruppe !== null;
+  const d = du ? { n: "deinem Namen", a: "Deine Antworten", c: "deinen Code", j: "dein Jahrgang" } : { n: "Ihrem Namen", a: "Ihre Antworten", c: "Ihren Code", j: "der Jahrgang" };
+  return `<h1>Datenschutz</h1>
+  <p class="absatz"><strong>Freiwillig.</strong> Mitmachen ist freiwillig. Wer nicht mitmacht, hat keine Nachteile.</p>
+  <p class="absatz"><strong>Anonym.</strong> Wir fragen nicht nach ${d.n}. ${d.a} werden ohne ${d.c} gespeichert. So kann niemand sie einer Person zuordnen.</p>
+  <p class="absatz"><strong>Das wird gespeichert.</strong> ${d.a}, die Gruppe (Kind, Eltern oder Lehrkraft), ${d.j} und das Datum.</p>
+  <p class="absatz"><strong>Hier liegen die Daten.</strong> Auf einem Server in Frankfurt am Main (Anbieter: Supabase). Die Webseite selbst kommt von GitHub.</p>
+  <p class="absatz"><strong>Das sehen wir.</strong> Nur das Auswertungsteam sieht die Ergebnisse, und nur zusammengefasst. Gruppen mit weniger als fünf Antworten zeigen wir nicht einzeln.</p>
+  <p class="absatz"><strong>Löschen.</strong> Die Antworten werden nach der Auswertung gelöscht, spätestens am <span style="color:var(--rot);font-weight:700">[Datum]</span>.</p>
+  <p class="absatz"><strong>Fragen?</strong> Verantwortlich ist die Schulleitung der Schule an der Wascherde. Datenschutzbeauftragte Person: <span style="color:var(--rot);font-weight:700">[Name, Kontakt]</span>.</p>
+  <div class="navi eins"><button class="taste neben" data-aktion="schliessen">Zurück</button></div>`;
+}
+function ansichtGrundlagen() {
+  return `<h1>Worauf dieser Fragebogen beruht</h1><p class="klein">Aufbau, Fragen und Ablauf folgen Empfehlungen zur schulinternen Evaluation aus diesen Quellen:</p>
+  <ol class="quellen">${QUELLEN.map((q) => `<li>${esc(q)}</li>`).join("")}</ol>
+  <div class="navi eins"><button class="taste neben" data-aktion="schliessen">Zurück</button></div>`;
+}
+
+function zeichnen() {
+  $("#kopftitel").textContent = Z.gruppe === "L" ? "Befragung Kollegium" : "Befragung";
+  const V = { code: ansichtCode, begruessung: ansichtBegruessung, schritt: ansichtSchritt, danke: ansichtDanke, datenschutz: ansichtDatenschutz, grundlagen: ansichtGrundlagen };
+  $("#inhalt").innerHTML = V[Z.ansicht]();
+  window.scrollTo(0, 0);
+  const r = $(".bahn input");
+  if (r) r.addEventListener("input", (e) => {
+    const st = schritte()[Z.schritt]; const v = Number(e.target.value);
+    Z.antworten[st.a.id] = v; sichern();
+    const b = $(".bahn"); b.style.setProperty("--v", v); b.classList.add("gesetzt");
+    e.target.setAttribute("aria-valuetext", v + " Prozent");
+    $(".regler").classList.remove("aus"); const wn = $(".weissnicht"); wn.setAttribute("aria-pressed", "false");
+    const h = $(".hinweis-mitte"); if (h) h.remove();
+    const w = $('[data-aktion="weiter"], [data-aktion="senden"]'); if (w) w.disabled = false;
+  });
+  const ta = $("#antwort");
+  if (ta) ta.addEventListener("input", () => { const st = schritte()[Z.schritt]; Z.antworten[st.a.id] = ta.value; sichern(); });
+}
+
+async function pruefen(code) {
+  Z.code = norm(code); Z.meldung = "";
+  if (Z.code.length < 6) { Z.meldung = "Bitte den ganzen Code eingeben."; zeichnen(); return; }
+  try {
+    const r = await rpc("code_pruefen", { p_code: Z.code });
+    if (r.status === "ok") {
+      Z.gruppe = r.gruppe; Z.jahrgang = r.jahrgang; Z.test = !!r.test; Z.ansicht = "begruessung";
+      try { const alt = JSON.parse(sessionStorage.getItem(speicherSchluessel()) || "null"); if (alt) { Z.antworten = alt.antworten || {}; Z.schritt = alt.schritt || 0; } } catch (e) {}
+    } else if (r.status === "benutzt") { Z.ansicht = "code"; Z.meldung = "Mit diesem Code wurde schon geantwortet. Jeder Code gilt nur einmal."; }
+    else { Z.ansicht = "code"; Z.meldung = "Diesen Code kennen wir nicht. Bitte prüfe ihn noch einmal."; }
+  } catch (e) { Z.ansicht = "code"; Z.meldung = "Keine Verbindung. Bitte prüfe das Internet und versuche es noch einmal."; }
+  zeichnen();
+}
+
+async function senden() {
+  if (Z.sendet) return; Z.sendet = true; Z.meldung = ""; zeichnen();
+  const antworten = Object.assign({ version: 1 }, Z.antworten);
+  try {
+    const r = await rpc("fragebogen_absenden", { p_code: Z.code, p_antworten: antworten, p_sprache: "de" });
+    Z.sendet = false;
+    if (r.status === "ok") { try { sessionStorage.removeItem(speicherSchluessel()); } catch (e) {} Z.ansicht = "danke"; }
+    else if (r.status === "benutzt") Z.meldung = "Mit diesem Code wurde schon geantwortet. Jeder Code gilt nur einmal.";
+    else Z.meldung = "Das hat nicht geklappt. Bitte versuche es noch einmal.";
+  } catch (e) { Z.sendet = false; Z.meldung = "Keine Verbindung. Deine Antworten sind noch da – bitte versuche es gleich noch einmal."; }
+  zeichnen();
+}
+
+function vorlesen() {
+  const st = schritte()[Z.schritt]; const synth = window.speechSynthesis; synth.cancel();
+  let text = ($("h1") || {}).textContent || "";
+  if (st.typ === "regler") text += ". " + anrede().schieben + " Links heißt: stimmt gar nicht. Rechts heißt: stimmt genau.";
+  if (st.typ === "auswahl" || st.typ === "einsatz" || st.typ === "angaben") text += ". " + [...document.querySelectorAll(".wahl button, .gruppe-titel")].map((b) => b.textContent.trim()).join(". ");
+  const u = new SpeechSynthesisUtterance(text); u.lang = "de-DE"; u.rate = 0.95;
+  const stimme = synth.getVoices().find((v) => v.lang && v.lang.startsWith("de")); if (stimme) u.voice = stimme;
+  synth.speak(u);
+}
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  const aktion = b.dataset.aktion;
+  if (b.dataset.wahl) {
+    Z.antworten[b.dataset.wahl] = b.dataset.wert; sichern();
+    if (b.dataset.wahl === "einsatz") { // nicht passende Antworten verwerfen, wenn sich der Einsatz ändert
+      const F = window.FRAGEN.L.aussagen; F.forEach((a) => { if (a.fuer && !a.fuer.includes(b.dataset.wert)) delete Z.antworten[a.id]; });
+    }
+    zeichnen(); return;
+  }
+  if (aktion === "pruefen") pruefen($("#code").value);
+  else if (aktion === "los") { Z.ansicht = "schritt"; zeichnen(); }
+  else if (aktion === "weiter") { if (window.speechSynthesis) speechSynthesis.cancel(); Z.schritt++; Z.meldung = ""; sichern(); zeichnen(); }
+  else if (aktion === "zurueck") { if (window.speechSynthesis) speechSynthesis.cancel(); Z.meldung = ""; if (Z.schritt === 0) Z.ansicht = "begruessung"; else Z.schritt--; sichern(); zeichnen(); }
+  else if (aktion === "weissnicht") { const st = schritte()[Z.schritt]; Z.antworten[st.a.id] = Z.antworten[st.a.id] === "x" ? undefined : "x"; if (Z.antworten[st.a.id] === undefined) delete Z.antworten[st.a.id]; sichern(); zeichnen(); }
+  else if (aktion === "senden") senden();
+  else if (aktion === "vorlesen") vorlesen();
+  else if (aktion === "datenschutz" || aktion === "grundlagen") { Z.vorher = Z.ansicht; Z.ansicht = aktion; zeichnen(); }
+  else if (aktion === "schliessen") { Z.ansicht = Z.vorher || "code"; zeichnen(); }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.id === "code" && Z.ansicht === "code") pruefen(e.target.value); });
+
+// Start: Code aus dem QR-Link (?c=…) übernehmen
+const ausLink = new URLSearchParams(location.search).get("c");
+if (ausLink) { Z.code = norm(ausLink); history.replaceState(null, "", location.pathname); pruefen(Z.code); } else zeichnen();
+</script>
+</body>
+</html>
