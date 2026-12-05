@@ -92,7 +92,11 @@ window.UEBERSETZUNG = {
 "Glück": "Happiness (Glück)",
 "Was würden Sie anderen Eltern über den Lerncampus erzählen?": "What would you tell other parents about the Lerncampus?",
 "Was sollten wir besser machen?": "What should we do better?",
-"Was ich sonst noch loswerden will.": "Anything else you would like to tell us."
+"Was ich sonst noch loswerden will.": "Anything else you would like to tell us.",
+"Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, wischen Sie einfach weiter.": "You do not have to write anything. If nothing comes to mind, just swipe on.",
+"Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, klicken Sie einfach auf den Pfeil.": "You do not have to write anything. If nothing comes to mind, just click the arrow.",
+"Sie müssen nichts schreiben.": "You do not have to write anything.",
+"Sie können Ihre Antwort auch diktieren: Tippen Sie auf der Tastatur auf das Mikrofon.": "You can also dictate your answer: tap the microphone on the keyboard."
 },
 "tr": {
 "Danke fürs Mitmachen!": "Katıldığınız için teşekkürler!",
@@ -185,7 +189,11 @@ window.UEBERSETZUNG = {
 "Glück": "Mutluluk (Glück)",
 "Was würden Sie anderen Eltern über den Lerncampus erzählen?": "Diğer velilere Lerncampus hakkında ne anlatırdınız?",
 "Was sollten wir besser machen?": "Neyi daha iyi yapmalıyız?",
-"Was ich sonst noch loswerden will.": "Söylemek istediğim başka bir şey."
+"Was ich sonst noch loswerden will.": "Söylemek istediğim başka bir şey.",
+"Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, wischen Sie einfach weiter.": "Bir şey yazmak zorunda değilsiniz. Aklınıza bir şey gelmezse kaydırarak devam edin.",
+"Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, klicken Sie einfach auf den Pfeil.": "Bir şey yazmak zorunda değilsiniz. Aklınıza bir şey gelmezse oka tıklayın.",
+"Sie müssen nichts schreiben.": "Bir şey yazmak zorunda değilsiniz.",
+"Sie können Ihre Antwort auch diktieren: Tippen Sie auf der Tastatur auf das Mikrofon.": "Cevabınızı sesli olarak da yazdırabilirsiniz: Klavyedeki mikrofona dokunun."
 },
 "ar": {
 "Danke fürs Mitmachen!": "شكرًا لمشاركتكم!",
@@ -278,7 +286,11 @@ window.UEBERSETZUNG = {
 "Glück": "السعادة (Glück)",
 "Was würden Sie anderen Eltern über den Lerncampus erzählen?": "ماذا تقول لأولياء الأمور الآخرين عن الـ Lerncampus؟",
 "Was sollten wir besser machen?": "ما الذي يجب أن نحسّنه؟",
-"Was ich sonst noch loswerden will.": "شيء آخر أود قوله."
+"Was ich sonst noch loswerden will.": "شيء آخر أود قوله.",
+"Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, wischen Sie einfach weiter.": "لست مضطرًا لكتابة أي شيء. إذا لم يخطر ببالك شيء، اسحب ببساطة للمتابعة.",
+"Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, klicken Sie einfach auf den Pfeil.": "لست مضطرًا لكتابة أي شيء. إذا لم يخطر ببالك شيء، انقر ببساطة على السهم.",
+"Sie müssen nichts schreiben.": "لست مضطرًا لكتابة أي شيء.",
+"Sie können Ihre Antwort auch diktieren: Tippen Sie auf der Tastatur auf das Mikrofon.": "يمكنك أيضًا إملاء إجابتك: اضغط على الميكروفون في لوحة المفاتيح."
 },
 "ku": {
 "Danke fürs Mitmachen!": "Spas ji bo beşdariya we!",
@@ -371,7 +383,11 @@ window.UEBERSETZUNG = {
 "Glück": "Bextewarî (Glück)",
 "Was würden Sie anderen Eltern über den Lerncampus erzählen?": "Hûn ê ji dêûbavên din re li ser Lerncampus çi bibêjin?",
 "Was sollten wir besser machen?": "Divê em çi baştir bikin?",
-"Was ich sonst noch loswerden will.": "Tiştekî din ku ez dixwazim bibêjim."
+"Was ich sonst noch loswerden will.": "Tiştekî din ku ez dixwazim bibêjim.",
+"Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, wischen Sie einfach weiter.": "Ne mecbûr e ku hûn tiştekî binivîsin. Heke tiştek nayê bîra we, tenê bikişînin û berdewam bikin.",
+"Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, klicken Sie einfach auf den Pfeil.": "Ne mecbûr e ku hûn tiştekî binivîsin. Heke tiştek nayê bîra we, tenê li tîrê bitikînin.",
+"Sie müssen nichts schreiben.": "Ne mecbûr e ku hûn tiştekî binivîsin.",
+"Sie können Ihre Antwort auch diktieren: Tippen Sie auf der Tastatur auf das Mikrofon.": "Hûn dikarin bersiva xwe bi deng jî bidin nivîsandin: Li ser klavyeyê li mîkrofonê bitikînin."
 },
 "ru": {
 "Danke fürs Mitmachen!": "Спасибо за участие!",
@@ -464,7 +480,11 @@ window.UEBERSETZUNG = {
 "Glück": "Счастье (Glück)",
 "Was würden Sie anderen Eltern über den Lerncampus erzählen?": "Что бы вы рассказали другим родителям о Lerncampus?",
 "Was sollten wir besser machen?": "Что нам следует улучшить?",
-"Was ich sonst noch loswerden will.": "Что ещё я хотел(а) бы сказать."
+"Was ich sonst noch loswerden will.": "Что ещё я хотел(а) бы сказать.",
+"Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, wischen Sie einfach weiter.": "Писать что-либо не обязательно. Если ничего не приходит в голову, просто проведите пальцем дальше.",
+"Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, klicken Sie einfach auf den Pfeil.": "Писать что-либо не обязательно. Если ничего не приходит в голову, просто нажмите на стрелку.",
+"Sie müssen nichts schreiben.": "Писать что-либо не обязательно.",
+"Sie können Ihre Antwort auch diktieren: Tippen Sie auf der Tastatur auf das Mikrofon.": "Вы также можете надиктовать ответ: нажмите на микрофон на клавиатуре."
 },
 "uk": {
 "Danke fürs Mitmachen!": "Дякуємо за участь!",
@@ -557,7 +577,11 @@ window.UEBERSETZUNG = {
 "Glück": "Щастя (Glück)",
 "Was würden Sie anderen Eltern über den Lerncampus erzählen?": "Що б ви розповіли іншим батькам про Lerncampus?",
 "Was sollten wir besser machen?": "Що нам варто покращити?",
-"Was ich sonst noch loswerden will.": "Що ще я хотів(ла) б сказати."
+"Was ich sonst noch loswerden will.": "Що ще я хотів(ла) б сказати.",
+"Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, wischen Sie einfach weiter.": "Писати щось не обов’язково. Якщо нічого не спадає на думку, просто проведіть пальцем далі.",
+"Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, klicken Sie einfach auf den Pfeil.": "Писати щось не обов’язково. Якщо нічого не спадає на думку, просто натисніть на стрілку.",
+"Sie müssen nichts schreiben.": "Писати щось не обов’язково.",
+"Sie können Ihre Antwort auch diktieren: Tippen Sie auf der Tastatur auf das Mikrofon.": "Ви також можете надиктувати відповідь: торкніться мікрофона на клавіатурі."
 },
 "pl": {
 "Danke fürs Mitmachen!": "Dziękujemy za udział!",
@@ -650,7 +674,11 @@ window.UEBERSETZUNG = {
 "Glück": "Szczęście (Glück)",
 "Was würden Sie anderen Eltern über den Lerncampus erzählen?": "Co powiedzieliby Państwo innym rodzicom o Lerncampus?",
 "Was sollten wir besser machen?": "Co powinniśmy poprawić?",
-"Was ich sonst noch loswerden will.": "Coś jeszcze, co chciał(a)bym powiedzieć."
+"Was ich sonst noch loswerden will.": "Coś jeszcze, co chciał(a)bym powiedzieć.",
+"Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, wischen Sie einfach weiter.": "Nie trzeba niczego pisać. Jeśli nic nie przychodzi do głowy, wystarczy przesunąć dalej.",
+"Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, klicken Sie einfach auf den Pfeil.": "Nie trzeba niczego pisać. Jeśli nic nie przychodzi do głowy, wystarczy kliknąć strzałkę.",
+"Sie müssen nichts schreiben.": "Nie trzeba niczego pisać.",
+"Sie können Ihre Antwort auch diktieren: Tippen Sie auf der Tastatur auf das Mikrofon.": "Odpowiedź można też podyktować: proszę dotknąć mikrofonu na klawiaturze."
 },
 "ro": {
 "Danke fürs Mitmachen!": "Vă mulțumim pentru participare!",
@@ -743,7 +771,11 @@ window.UEBERSETZUNG = {
 "Glück": "Fericire (Glück)",
 "Was würden Sie anderen Eltern über den Lerncampus erzählen?": "Ce le-ați spune altor părinți despre Lerncampus?",
 "Was sollten wir besser machen?": "Ce ar trebui să facem mai bine?",
-"Was ich sonst noch loswerden will.": "Altceva ce aș vrea să spun."
+"Was ich sonst noch loswerden will.": "Altceva ce aș vrea să spun.",
+"Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, wischen Sie einfach weiter.": "Nu trebuie să scrieți nimic. Dacă nu vă vine nimic în minte, glisați mai departe.",
+"Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, klicken Sie einfach auf den Pfeil.": "Nu trebuie să scrieți nimic. Dacă nu vă vine nimic în minte, dați clic pe săgeată.",
+"Sie müssen nichts schreiben.": "Nu trebuie să scrieți nimic.",
+"Sie können Ihre Antwort auch diktieren: Tippen Sie auf der Tastatur auf das Mikrofon.": "Puteți și dicta răspunsul: atingeți microfonul de pe tastatură."
 },
 "fa": {
 "Danke fürs Mitmachen!": "از مشارکت شما سپاسگزاریم!",
@@ -836,6 +868,10 @@ window.UEBERSETZUNG = {
 "Glück": "شادی (Glück)",
 "Was würden Sie anderen Eltern über den Lerncampus erzählen?": "دربارهٔ Lerncampus به والدین دیگر چه می‌گویید؟",
 "Was sollten wir besser machen?": "چه چیزی را باید بهتر کنیم؟",
-"Was ich sonst noch loswerden will.": "چیز دیگری که می‌خواهم بگویم."
+"Was ich sonst noch loswerden will.": "چیز دیگری که می‌خواهم بگویم.",
+"Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, wischen Sie einfach weiter.": "لازم نیست چیزی بنویسید. اگر چیزی به ذهنتان نمی‌رسد، فقط به سؤال بعدی بکشید.",
+"Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, klicken Sie einfach auf den Pfeil.": "لازم نیست چیزی بنویسید. اگر چیزی به ذهنتان نمی‌رسد، فقط روی فلش کلیک کنید.",
+"Sie müssen nichts schreiben.": "لازم نیست چیزی بنویسید.",
+"Sie können Ihre Antwort auch diktieren: Tippen Sie auf der Tastatur auf das Mikrofon.": "می‌توانید پاسخ خود را دیکته هم کنید: روی میکروفون صفحه‌کلید بزنید."
 }
 };

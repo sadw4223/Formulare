@@ -266,6 +266,11 @@
   [dir="rtl"] input.code { direction: ltr; text-align: right; }
   [dir="rtl"] .karte[data-pos^="-"]::after { background: linear-gradient(90deg, rgba(244,247,250,.0), rgba(244,247,250,.55)); }
   [dir="rtl"] .karte:not([data-pos^="-"]):not([data-pos="0"])::after { background: linear-gradient(270deg, rgba(244,247,250,.0), rgba(244,247,250,.55)); }
+  .karte .diktat { display: flex; align-items: flex-start; gap: 8px; margin-top: 6px; }
+  .karte .diktat .mikro { flex: none; width: 1.15em; height: 1.15em; margin-top: .15em; color: var(--tinte); }
+  .karte h1:focus { outline: none; }
+  .karte h1:focus-visible { outline: 3px solid var(--logo-blau); outline-offset: 4px; border-radius: 6px; }
+  button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--logo-blau); outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -311,6 +316,8 @@ const QUELLEN = [
 ];
 
 const SEITE = document.documentElement.dataset.gruppe;
+const TOUCH = matchMedia("(hover: none) and (pointer: coarse)").matches;
+let zeigerZeit = 0; addEventListener("pointerdown", () => { zeigerZeit = Date.now(); }, true);
 const ORDNER = { S: "kinder", E: "eltern", L: "kollegium" };
 const SEITENTITEL = { S: "Befragung für Kinder", E: "Befragung für Eltern", L: "Befragung für das Kollegium" };
 const BEISPIEL = { S: "S5-ABC123", E: "E5-ABC123", L: "L-ABC123" };
@@ -439,6 +446,8 @@ function navizone() {
   if (st.typ === "einleitung") return "";
   // Zurück geht per Wischen (bzw. am Computer per Pfeiltaste); nach dem Antworten geht es automatisch weiter
   if (["regler", "auswahl", "angabe", "einsatz"].includes(st.typ)) return meldung;
+  // Freitext: freiwillig – weiter per Wischen bzw. Pfeil; nur die letzte Karte braucht „Absenden“
+  if (st.typ === "offen" && !letzte) return meldung;
   const frei = st.typ === "offen" || beantwortet(st);
   return `<div class="navi eins"><button class="taste" data-aktion="${letzte ? "senden" : "weiter"}" ${frei && !Z.sendet ? "" : "disabled"}>${U(letzte ? (Z.sendet ? "Wird gesendet …" : "Absenden") : "Weiter")}</button></div>${meldung}`;
 }
@@ -484,7 +493,8 @@ function karteInhalt(st, live) {
   }
   if (st.typ === "offen") {
     return `<h1${id("frage")}>${esc(U(st.a.text))}</h1><label class="feld"${live ? ` for="antwort"` : ""}>${U(t.antwort)}</label>
-    <textarea${id("antwort")} maxlength="1500" dir="auto">${esc(A[st.a.id] || "")}</textarea><p class="klein">${U(t.nichts)}</p>`;
+    <textarea${id("antwort")} maxlength="1500" dir="auto"${live ? ` aria-describedby="hinweis-frei"` : ""}>${esc(A[st.a.id] || "")}</textarea>
+    <p class="klein"${id("hinweis-frei")}>${U(freiHinweis(st))}${TOUCH ? `<span class="diktat">${MIKROFON}<span>${U(Z.gruppe === "E" ? "Sie können Ihre Antwort auch diktieren: Tippen Sie auf der Tastatur auf das Mikrofon." : "Du kannst deine Antwort auch diktieren: Tippe auf der Tastatur auf das Mikrofon.")}</span></span>` : ""}</p>`;
   }
   return "";
 }
@@ -510,6 +520,9 @@ function karussell() {
       k.innerHTML = karteHtml(liste[i], false, i); delete k.dataset.live; k.inert = true; k.setAttribute("aria-hidden", "true");
     }
   }
+  // Wer mit Tastatur oder Screenreader blättert, landet auf der neuen Frage
+  // (nicht bei Finger oder Maus – dort würde ein Fokusrahmen nur stören)
+  if (karussell.richtung && Date.now() - zeigerZeit > 800) { const h = b.querySelector('.karte[data-live] h1'); if (h) { h.tabIndex = -1; setTimeout(() => h.focus({ preventScroll: true }), 60); } }
   b.offsetWidth; // Startlage übernehmen, dann gleiten
   const sp = rtl() ? -1 : 1;   // Rechts-nach-links: die nächste Karte steht links
   neu.forEach(([k, pos]) => { k.dataset.pos = pos * sp; });
@@ -593,6 +606,15 @@ function einpassen(wurzel) {
 addEventListener("resize", () => einpassen());
 if (document.fonts) document.fonts.ready.then(() => einpassen());
 
+// Mikrofon-Symbol (wie auf der Tastatur), in Textfarbe
+const MIKROFON = `<svg class="mikro" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+// Hinweis unter dem Freitextfeld: nichts schreiben ist in Ordnung – weiter per Wischen oder Pfeil
+function freiHinweis(st) {
+  const sie = Z.gruppe === "E"; const liste = schritte();
+  if (liste[liste.length - 1] === st) return sie ? "Sie müssen nichts schreiben." : "Du musst nichts schreiben.";
+  if (TOUCH) return sie ? "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, wischen Sie einfach weiter." : "Du musst nichts schreiben. Wenn dir nichts einfällt, wische einfach weiter.";
+  return sie ? "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, klicken Sie einfach auf den Pfeil." : "Du musst nichts schreiben. Wenn dir nichts einfällt, klicke einfach auf den Pfeil.";
+}
 // Bedienhinweis für die Einleitung (Eltern, Kollegium)
 function bedienHinweis() {
   const sie = Z.gruppe === "E";
@@ -600,7 +622,6 @@ function bedienHinweis() {
   return sie ? "Mit den Pfeilen können Sie zwischen den Fragen blättern." : "Mit den Pfeilen kannst du zwischen den Fragen blättern.";
 }
 // Wisch-Hinweis: auf Touch-Geräten einmal pro Sitzung auf der ersten Karte
-const TOUCH = matchMedia("(hover: none) and (pointer: coarse)").matches;
 function wischHinweis() {
   if (!TOUCH) return;
   try { if (sessionStorage.getItem("wischHinweis")) return; sessionStorage.setItem("wischHinweis", "1"); } catch (e) {}
