@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="de" data-gruppe="E">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Befragung für Eltern – Lerncampus Wascherde</title>
+<style>
+  @font-face { font-family: "Inter"; src: url(../schrift/inter-regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url(../schrift/inter-medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url(../schrift/inter-semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url(../schrift/inter-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url(../schrift/inter-extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+  :root {
+    --logo-blau: #2f7bf6; --logo-orange: #f47b20;
+    --tinte: #243746; --text: #5a6672; --text-leise: #8a97a5;
+    --linie: #dbe3ec; --grund: #ffffff; --flaeche: #f4f7fa; --rot: #c62828;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--grund); }
+  body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--text); font-size: 17px; line-height: 1.45; -webkit-text-size-adjust: 100%; }
+  button, input, textarea { font: inherit; }
+  .seite { max-width: 34rem; min-height: 100svh; margin: 0 auto; padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+  .kopf { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--linie); }
+  .kopf svg { width: 30px; height: 30px; flex: none; }
+  .kopftitel { font-size: 19px; line-height: 1.15; font-weight: 700; color: var(--tinte); }
+  .wortmarke { font-size: 9.5px; font-weight: 800; letter-spacing: 1.2px; margin-top: 4px; }
+  .wortmarke .o { color: var(--logo-orange); } .wortmarke .b { color: var(--logo-blau); }
+  main { flex: 1; display: flex; flex-direction: column; }
+  h1 { font-size: 28px; line-height: 1.18; font-weight: 700; color: var(--tinte); margin: 28px 0 0; text-wrap: balance; }
+  p { margin: 12px 0 0; text-wrap: pretty; }
+  .klein { font-size: 15px; }
+  strong { color: var(--tinte); }
+
+  /* Fortschrittsbalken wie in der Schnitzeljagd; Abstände größer als der Radar-Schimmer (Radius ≈ 32 px) */
+  .weg { display: flex; align-items: center; gap: 34px; font-size: 13px; font-weight: 700; color: var(--tinte); margin-top: 34px; }
+  .weg .spur { position: relative; flex: 1; height: 6px; border-radius: 3px; background: var(--linie); }
+  .weg .gefahren { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--logo-blau); transition: width .6s ease; }
+  .weg .ort { position: absolute; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; transition: left .6s ease; }
+  .weg .ort i { position: absolute; inset: 0; border-radius: 50%; background: var(--logo-blau); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+  .weg .ort::before, .weg .ort::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(47,123,246,.35); animation: radar 2.4s ease-out infinite; }
+  .weg .ort::after { animation-delay: 1.2s; }
+  @keyframes radar { from { transform: scale(1); opacity: 1; } to { transform: scale(3.6); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .weg .ort::before, .weg .ort::after { animation: none; opacity: 0; } }
+  .weg + h1, h1.nach-weg { margin-top: 34px !important; }
+  .stand { margin-top: 30px; display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: 15px; font-weight: 500; }
+
+  .taste { display: flex; align-items: center; justify-content: center; width: 100%; height: 56px; border-radius: 12px; border: none; background: var(--logo-blau); color: #fff; font-size: 19px; font-weight: 700; cursor: pointer; text-decoration: none; }
+  .taste:disabled { background: var(--linie); color: var(--text); cursor: default; }
+  .taste.neben { background: #fff; color: var(--tinte); border: 1.5px solid var(--linie); font-size: 18px; font-weight: 600; }
+  .navi { margin-top: auto; padding-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .navi.eins { grid-template-columns: 1fr; }
+  .vorlesen { height: 44px; padding: 0 14px; border: 1.5px solid var(--linie); border-radius: 10px; background: #fff; color: var(--tinte); font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+  .vorlesen svg { width: 20px; height: 20px; }
+  .links { margin-top: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .links button { height: 44px; background: none; border: 0; color: var(--tinte); font-size: 14px; font-weight: 500; text-decoration: underline; text-decoration-color: var(--linie); text-underline-offset: 3px; cursor: pointer; }
+
+  label.feld { display: block; margin-top: 22px; font-size: 14px; font-weight: 700; color: var(--tinte); }
+  input.code { margin-top: 6px; width: 100%; height: 56px; padding: 0 16px; border: 1.5px solid var(--linie); border-radius: 12px; background: var(--flaeche); font-size: 22px; font-weight: 800; letter-spacing: 1.5px; color: var(--tinte); text-transform: uppercase; }
+  .meldung { margin-top: 14px; padding: 12px 16px; border-radius: 12px; background: var(--flaeche); color: var(--tinte); font-size: 15px; font-weight: 500; }
+  .meldung.fehler { background: #fdecec; }
+
+  .wahl { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .wahl.raster { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .wahl.raster.zwei { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .wahl.chips { flex-direction: row; flex-wrap: wrap; gap: 10px; }
+  .wahl button { min-height: 48px; padding: 10px 16px; border-radius: 12px; background: #fff; border: 1.5px solid var(--linie); color: var(--tinte); font-size: 17px; font-weight: 500; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 14px; line-height: 1.35; }
+  .wahl.raster button, .wahl.chips button { justify-content: center; text-align: center; }
+  .wahl button[aria-pressed="true"] { border: 2px solid var(--logo-blau); font-weight: 700; padding: 9.5px 15.5px; }
+  .gruppe-titel { margin-top: 22px; font-size: 15px; font-weight: 700; color: var(--tinte); }
+  .punkt { flex: none; width: 22px; height: 22px; border-radius: 11px; border: 2px solid #b8c4d0; }
+  [aria-pressed="true"] .punkt { border: 7px solid var(--logo-blau); }
+
+  /* Regler: normales Bedienelement des Geräts */
+  .regler { margin-top: 36px; transition: opacity .2s; }
+  .enden { display: flex; justify-content: space-between; font-size: 34px; line-height: 1; }
+  .bahn { margin-top: 12px; }
+  .bahn input { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--logo-blau); cursor: pointer; }
+  .skala { display: flex; justify-content: space-between; font-size: 15px; font-weight: 500; color: var(--tinte); }
+  .hinweis-mitte { margin-top: 10px; text-align: center; font-size: 15px; }
+
+  textarea { margin-top: 6px; width: 100%; height: 200px; padding: 14px 16px; border: 1.5px dashed var(--linie); border-radius: 12px; background: var(--flaeche); color: var(--tinte); font-size: 18px; line-height: 1.4; resize: none; }
+  ol.quellen { padding-left: 20px; font-size: 14px; line-height: 1.45; } ol.quellen li { margin-top: 8px; }
+  .absatz { margin-top: 10px; font-size: 15px; line-height: 1.45; }
+  /* kleine Telefone (z. B. iPhone SE): weniger Luft, damit „Weiter“ ohne Scrollen sichtbar bleibt.
+     Radar-Schimmer reicht ca. 32 px um den Punkt: Abstände bleiben größer (9 px halber Punkt + Abstand). */
+  @media (max-height: 700px) {
+    .seite { padding-top: max(16px, env(safe-area-inset-top)); padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+    .weg { margin-top: 26px; } .stand { margin-top: 24px; }
+    h1 { font-size: 23px; margin-top: 18px; }
+    .regler { margin-top: 20px; } .enden { font-size: 28px; }
+    .wahl button { min-height: 44px; padding-top: 8px; padding-bottom: 8px; }
+    .wahl button[aria-pressed="true"] { padding-top: 7.5px; padding-bottom: 7.5px; }
+    .gruppe-titel, label.feld { margin-top: 14px; }
+    textarea { height: 130px; }
+    .wahl button { font-size: 16px; } .wahl { gap: 7px; }
+    .wahl button { min-height: 42px; } .gruppe-titel, label.feld { margin-top: 10px; } p.klein { margin-top: 8px; } .navi { padding-top: 12px; }
+    .navi { padding-top: 16px; }
+  }
+  /* iPad hochkant und größer: breiter, größere Schrift und Bedienelemente */
+  @media (min-width: 700px) {
+    body { font-size: 19px; }
+    .seite { max-width: 640px; padding-left: 40px; padding-right: 40px; padding-top: max(40px, env(safe-area-inset-top)); padding-bottom: max(40px, env(safe-area-inset-bottom)); }
+    .kopf svg { width: 38px; height: 38px; } .kopftitel { font-size: 23px; } .wortmarke { font-size: 11px; }
+    .weg { font-size: 15px; } .stand { font-size: 17px; }
+    h1 { font-size: 36px; margin-top: 40px; }
+    .klein, .absatz, .skala, .hinweis-mitte { font-size: 17px; }
+    .enden { font-size: 42px; } .regler { margin-top: 48px; }
+    .bahn input { height: 56px; }
+    .taste { height: 64px; font-size: 21px; } .taste.neben { font-size: 20px; }
+    .wahl button { min-height: 56px; font-size: 19px; }
+    .vorlesen { height: 52px; font-size: 18px; }
+    textarea { height: 260px; font-size: 20px; }
+    input.code { height: 64px; font-size: 26px; }
+    .navi { max-width: 520px; width: 100%; margin-left: auto; margin-right: auto; }
+  }
+  /* iPad quer und Computer: Inhalt mittig, nicht zu breit */
+  @media (min-width: 1000px) {
+    .seite { max-width: 720px; }
+    h1 { font-size: 40px; }
+  }
+  /* Kartenwechsel: neue Karte kommt von rechts, alte geht nach links (beim Zurückblättern umgekehrt) */
+  body { overflow-x: hidden; }
+  .kopfzone { flex: none; }
+  .kartenbuehne { display: grid; position: relative; }
+  .karte { grid-area: 1 / 1; min-width: 0; background: var(--grund); }
+  .karte.rein-rechts { animation: reinRechts .42s cubic-bezier(.2,.8,.2,1) .12s both; }
+  .karte.rein-links { animation: reinLinks .42s cubic-bezier(.2,.8,.2,1) .12s both; }
+  .karte.raus-links { animation: rausLinks .26s cubic-bezier(.4,0,1,1) both; pointer-events: none; }
+  .karte.raus-rechts { animation: rausRechts .26s cubic-bezier(.4,0,1,1) both; pointer-events: none; }
+  @keyframes reinRechts { from { transform: translateX(42%) scale(.96) rotate(1.2deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes reinLinks { from { transform: translateX(-42%) scale(.96) rotate(-1.2deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes rausLinks { to { transform: translateX(-38%) scale(.92) rotate(-1.5deg); opacity: 0; } }
+  @keyframes rausRechts { to { transform: translateX(38%) scale(.92) rotate(1.5deg); opacity: 0; } }
+  .navizone { margin-top: auto; }
+  .navizone .navi { margin-top: 0; }
+  .wahl button { transition: transform .12s ease, border-color .15s; }
+  .wahl button:active { transform: scale(.97); }
+  .taste { transition: transform .12s ease, background-color .2s; } .taste:active:not(:disabled) { transform: scale(.98); }
+  @media (prefers-reduced-motion: reduce) { .karte.rein-rechts, .karte.rein-links, .karte.raus-links, .karte.raus-rechts { animation-duration: .01s; } }
+  .dg { margin-top: auto; padding-top: 48px; display: flex; justify-content: center; color: #b8c4d0; }
+  .dg svg { width: 44px; height: 44px; }
+  .test { margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--logo-orange); }
+</style>
+</head>
+<body>
+<div class="seite">
+  <header class="kopf">
+    <svg viewBox="-7.5 -7.5 115 115" role="img" aria-label="Logo Lerncampus Wascherde"><g fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path stroke="#2f7bf6" d="M30 0H0V100H100V70"/><path stroke="#f47b20" d="M70 0H100V30"/><path stroke="#f47b20" d="M25 24V76H75V24"/><path stroke="#f47b20" d="M50 34V76"/></g></svg>
+    <div><div class="kopftitel" id="kopftitel">Befragung</div><div class="wortmarke"><span class="o">LERNCAMPUS</span> <span class="b">WASCHERDE</span></div></div>
+  </header>
+  <main id="inhalt" aria-live="polite"></main>
+</div>
+<script src="../fragen.js"></script>
+<script>
+"use strict";
+const API = { url: "https://tkyhbbaibjslimjuyjtv.supabase.co", key: "sb_publishable_r3kqKeMQGZ-Iv7EupduFww_Uhi5YHuJ" };
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const LAUTSPRECHER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+
+// Ansprache: Kinder und Kollegium du, Eltern Sie
+const T = {
+  du: { hallo: "Schön, dass du mitmachst.", anonym: "Deine Antworten sind anonym. Niemand sieht, wer was angekreuzt hat.",
+        schieben: "Schiebe den Regler an die passende Stelle.", nichts: "Du musst nichts schreiben. Wenn dir nichts einfällt, tippe auf Weiter.",
+        wahl: "Wähle eine Antwort aus.", wahlFrei: "Wähle eine Antwort aus. Du kannst diese Frage auch überspringen.", antippen: "Tippe auf den Regler, um weiterzumachen.", danke2: "Deine Antworten sind angekommen. Dein Code ist jetzt verbraucht.", schliessen: "Du kannst das Fenster jetzt schließen.",
+        antwort: "Deine Antwort" },
+  Sie: { hallo: "Schön, dass Sie mitmachen.", anonym: "Ihre Antworten sind anonym. Niemand sieht, wer was angekreuzt hat.",
+        schieben: "Schieben Sie den Regler an die passende Stelle.", nichts: "Sie müssen nichts schreiben. Wenn Ihnen nichts einfällt, tippen Sie auf Weiter.",
+        wahl: "Wählen Sie eine Antwort aus.", wahlFrei: "Wählen Sie eine Antwort aus. Sie können diese Frage auch überspringen.", antippen: "Tippen Sie auf den Regler, um weiterzumachen.", danke2: "Ihre Antworten sind angekommen. Ihr Code ist jetzt verbraucht.", schliessen: "Sie können das Fenster jetzt schließen.",
+        antwort: "Ihre Antwort" }
+};
+const ERGEBNISSE = {
+  S: "Was dabei herauskommt, erfährst du nach den Weihnachtsferien.",
+  E: "Wir stellen die Ergebnisse am nächsten Elternabend vor.",
+  L: "Die Ergebnisse stellen wir in der nächsten Gesamtkonferenz vor."
+};
+const QUELLEN = [
+  "Burkard, C., Höhner, W. & Müller, S.: Schulische Arbeitsprozesse mit Evaluation erfolgreich gestalten. Institut für Qualitätsentwicklung (IQ) Hessen.",
+  "Burkard, C. & Müller, S. (2019): Schulinterne Evaluation. In: Lehrerprofessionalität und Schulqualität. Münster: Waxmann, S. 339–349.",
+  "Hascher, T., Baillod, J. & Wehr, S. (2004): Feedback von Schülerinnen und Schülern als Quelle des Lernprozesses im Praktikum von Lehramtsstudierenden. Zeitschrift für Pädagogik 50 (2), S. 223–243.",
+  "QUA-LiS NRW: Interne Evaluation in Schulen. Grundlagen und Planungshilfen.",
+  "Fellbaum, A., Hartmann, I. & Meister, G.: Handbuch Selbstevaluation für Schulen in Sachsen-Anhalt. Zentrum für Schul- und Bildungsforschung, Universität Halle-Wittenberg.",
+  "Landesmedienzentrum Baden-Württemberg: Leitfaden zur Durchführung einer Selbstevaluation (MEP BW)."
+];
+
+const SEITE = document.documentElement.dataset.gruppe;
+const ORDNER = { S: "kinder", E: "eltern", L: "kollegium" };
+const SEITENTITEL = { S: "Befragung für Kinder", E: "Befragung für Eltern", L: "Befragung für das Kollegium" };
+const BEISPIEL = { S: "S5-ABC123", E: "E5-ABC123", L: "L-ABC123" };
+const Z = { ansicht: "code", code: "", gruppe: SEITE, jahrgang: null, schritt: 0, antworten: {}, meldung: "", sendet: false, vorher: null };
+const anrede = () => (Z.gruppe === "E" ? T.Sie : T.du);
+const speicherSchluessel = () => "befragung-" + Z.code;
+function sichern() { try { sessionStorage.setItem(speicherSchluessel(), JSON.stringify({ schritt: Z.schritt, antworten: Z.antworten })); } catch (e) {} }
+
+async function rpc(name, body) {
+  const r = await fetch(`${API.url}/rest/v1/rpc/${name}`, { method: "POST", headers: { "apikey": API.key, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+}
+const norm = (c) => (c || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+const zeigeCode = (c) => { const n = norm(c); const p = n[0] === "L" ? 1 : 2; return n.slice(0, p) + "-" + n.slice(p); };
+
+// ---------- Ablauf je Gruppe ----------
+function schritte() {
+  const F = window.FRAGEN[Z.gruppe]; const s = [];
+  if (F.einleitung) s.push({ typ: "einleitung" });
+  if (Z.gruppe === "S") s.push({ typ: "angaben" });
+  if (F.einsatz) s.push({ typ: "einsatz" });
+  const einsatz = Z.antworten.einsatz || "A";
+  F.aussagen.filter((a) => !a.fuer || a.fuer.includes(einsatz)).forEach((a) => s.push({ typ: "regler", a }));
+  F.auswahl.forEach((a) => s.push({ typ: "auswahl", a }));
+  F.offen.forEach((a) => s.push({ typ: "offen", a }));
+  return s;
+}
+function zaehlung(liste, i) {
+  const fragen = liste.filter((x) => x.typ !== "einleitung"); const nr = fragen.indexOf(liste[i]) + 1;
+  return { nr, gesamt: fragen.length };
+}
+function beantwortet(st) {
+  const A = Z.antworten;
+  if (st.typ === "regler") return typeof A[st.a.id] === "number";
+  if (st.typ === "angaben") return A.geschlecht !== undefined && A.alter !== undefined;
+  if (st.typ === "einsatz") return A.einsatz !== undefined;
+  return true;
+}
+
+// ---------- Bausteine ----------
+const weg = (p) => `<div class="weg" aria-hidden="true"><span>Start</span><div class="spur"><div class="gefahren" style="width:${p}%"></div><div class="ort" style="left:${p}%"><i></i></div></div><span>Ziel</span></div>`;
+// Vorlesen nur mit der Systemstimme des Geräts; gibt es für die Sprache keine Stimme, wird die Taste ausgeblendet
+let SPRACHE = "de";
+const stimme = () => ("speechSynthesis" in window) ? speechSynthesis.getVoices().find((v) => (v.lang || "").toLowerCase().replace("_", "-").startsWith(SPRACHE)) : null;
+let hatteStimme = !!stimme();
+if ("speechSynthesis" in window) speechSynthesis.addEventListener("voiceschanged", () => {
+  const jetzt = !!stimme(); if (jetzt !== hatteStimme) { hatteStimme = jetzt; if (Z.ansicht === "schritt" && !document.activeElement.matches("textarea")) zeichnen(); }
+});
+const vorlesenTaste = () => stimme() ? `<button type="button" class="vorlesen" data-aktion="vorlesen">${LAUTSPRECHER}Vorlesen</button>` : "";
+const links = () => `<div class="links"><button type="button" data-aktion="datenschutz">Datenschutz</button><button type="button" data-aktion="grundlagen">Grundlagen</button></div>`;
+
+function ansichtCode() {
+  return `<h1>${SEITENTITEL[SEITE]}</h1>
+  <p>Bitte persönlichen Code eingeben.</p>
+  <label class="feld" for="code">Code</label>
+  <input class="code" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" value="${esc(Z.code)}" placeholder="z. B. ${BEISPIEL[SEITE]}">
+  ${Z.meldung ? `<div class="meldung fehler" role="alert">${esc(Z.meldung)}</div>` : ""}
+  <div class="navi eins"><button class="taste" data-aktion="pruefen">Weiter</button></div>${links()}`;
+}
+function ansichtBegruessung() {
+  const t = anrede();
+  return `<h1>${t.hallo}</h1><p>${t.anonym}</p>
+  <label class="feld" for="code">${Z.gruppe === "E" ? "Ihr Code" : "Dein Code"}</label>
+  <input class="code" id="code" value="${esc(zeigeCode(Z.code))}" readonly>
+  ${Z.test ? `<div class="test">Testcode – die Antworten werden später gelöscht.</div>` : ""}
+  <div class="navi eins"><button class="taste" data-aktion="los">Starten</button></div>${links()}`;
+}
+function ansichtSchritt() {
+  const liste = schritte(); const st = liste[Z.schritt]; const t = anrede(); const A = Z.antworten;
+  const letzte = Z.schritt === liste.length - 1;
+  const { nr, gesamt } = zaehlung(liste, Z.schritt);
+  const p = st.typ === "einleitung" ? 0 : Math.round(((nr - 1) / gesamt) * 100);
+  const kopf = weg(p) + (st.typ === "einleitung" ? "" : `<div class="stand"><span>Frage ${nr} von ${gesamt}</span>${vorlesenTaste()}</div>`);
+  const zurueck = `<button class="taste neben" data-aktion="zurueck">Zurück</button>`;
+  const meldung = Z.meldung ? `<div class="meldung fehler" role="alert">${esc(Z.meldung)}</div>` : "";
+  // Regler: nur „Zurück“ – nach dem Loslassen geht es automatisch weiter
+  const navi = (mitWeiter, frei) => `<div class="navi${mitWeiter ? "" : " eins"}">${zurueck}${mitWeiter ? `<button class="taste" data-aktion="${letzte ? "senden" : "weiter"}" ${frei ? "" : "disabled"}>${letzte ? (Z.sendet ? "Wird gesendet …" : "Absenden") : "Weiter"}</button>` : ""}</div>${meldung}`;
+  const zonen = (k, h, n) => `<div class="kopfzone">${k}</div><div class="kartenbuehne"><div class="karte">${h}</div></div><div class="navizone">${n}</div>`;
+  let h = "";
+  if (st.typ === "einleitung") {
+    const E = window.FRAGEN[Z.gruppe].einleitung;
+    h = `<h1 class="nach-weg">${esc(E.titel)}</h1><p>${esc(E.text)}</p><p>Es gibt keine richtigen oder falschen Antworten. Das Ausfüllen dauert etwa zehn Minuten.</p>`;
+    return zonen(weg(0), h, `<div class="navi eins"><button class="taste" data-aktion="weiter">Los geht’s</button></div>`);
+  }
+  if (st.typ === "angaben") {
+    const F = window.FRAGEN.S.angaben;
+    h = `<h1>Zuerst zwei Angaben zu dir.</h1><p class="klein">Damit sehen wir, ob es Unterschiede gibt. Niemand erfährt, wer du bist.</p>`;
+    F.forEach((g) => {
+      h += `<div class="gruppe-titel">${esc(g.text)}</div><div class="wahl raster${g.id === "alter" ? "" : " zwei"}">` +
+        g.optionen.map((o) => `<button type="button" aria-pressed="${A[g.id] === o}" data-wahl="${esc(g.id)}" data-wert="${esc(o)}">${esc(o)}</button>`).join("") + `</div>`;
+    });
+    h = h.replace(/(<div class="wahl raster[^"]*">)([\s\S]*?)(<button[^>]*>Möchte ich nicht sagen<\/button>)<\/div>/g, '$1$2</div><div class="wahl" style="margin-top:8px">$3</div>');
+    return zonen(kopf, h, navi(true, beantwortet(st)));
+  }
+  if (st.typ === "einsatz") {
+    const F = window.FRAGEN.L.einsatz;
+    h = `<h1>Wie bist du im Lerncampus eingesetzt?</h1><p class="klein">Wähle, was am meisten zutrifft. Danach bekommst du nur die passenden Fragen.</p><div class="wahl" style="margin-top:18px">` +
+      F.map((o) => `<button type="button" aria-pressed="${A.einsatz === o.id}" data-wahl="einsatz" data-wert="${o.id}"><span class="punkt"></span><span>${esc(o.text)}</span></button>`).join("") + `</div>`;
+    return zonen(kopf, h, navi(true, beantwortet(st)));
+  }
+  if (st.typ === "regler") {
+    const v = A[st.a.id]; const gesetzt = typeof v === "number";
+    h = `<h1 id="frage">${esc(st.a.text)}</h1>
+    <div class="regler">
+      <div class="enden" aria-hidden="true"><span>🙁</span><span>😀</span></div>
+      <div class="bahn"><input type="range" min="0" max="100" step="1" value="${gesetzt ? v : 50}" aria-labelledby="frage" aria-valuetext="${gesetzt ? v + " Prozent" : "noch nicht gewählt"}"></div>
+      <div class="skala"><span>stimmt gar nicht</span><span>stimmt genau</span></div>
+      <div class="hinweis-mitte">${gesetzt ? t.antippen : t.schieben}</div>
+    </div>`;
+    return zonen(kopf, h, navi(false));
+  }
+  if (st.typ === "auswahl") {
+    const keine = Z.gruppe === "S" ? "Möchte ich nicht sagen" : "Keine Angabe";
+    const optionen = st.a.optionen.concat([keine]);
+    h = `<h1 id="frage">${esc(st.a.text)}</h1><p class="klein">${t.wahlFrei}</p><div class="wahl chips" style="margin-top:18px">` +
+      optionen.map((o) => `<button type="button" aria-pressed="${A[st.a.id] === o}" data-wahl="${esc(st.a.id)}" data-wert="${esc(o)}">${esc(o)}</button>`).join("") + `</div>`;
+    return zonen(kopf, h, navi(true, true));
+  }
+  if (st.typ === "offen") {
+    h = `<h1 id="frage">${esc(st.a.text)}</h1><label class="feld" for="antwort">${t.antwort}</label>
+    <textarea id="antwort" maxlength="1500">${esc(A[st.a.id] || "")}</textarea><p class="klein">${t.nichts}</p>`;
+    return zonen(kopf, h, navi(true, true));
+  }
+}
+function ansichtDanke() {
+  const t = anrede();
+  return weg(100) + `<h1 style="margin-top:40px">Danke fürs Mitmachen.</h1><p>${t.danke2}</p><p>${ERGEBNISSE[Z.gruppe]}</p><p class="klein" style="margin-top:28px">${t.schliessen}</p>
+  <div class="dg"><svg viewBox="30 4 296 300" role="img" aria-label="dg"><path d="M 144.5 128.0 C 124 104, 62 112, 56 156 C 50 198, 98 208, 124 190 C 138 180, 142.0 166.0, 142.9 150.0 C 145.2 110.3, 151.6 64.2, 163.0 30.0 C 149.0 72.0, 142.5 132.0, 142.0 176.0 C 141.6 198, 160 205, 174 192 C 184 182, 194.7 161.6, 207.4 138.9 C 213.7 127.6, 225.1 120.0, 238.0 120.0 C 257.9 120.0, 274.0 137.9, 274.0 160.0 C 274.0 182.1, 257.9 200.0, 238.0 200.0 C 218.1 200.0, 202.0 182.1, 202.0 160.0 C 202.0 137.9, 218.1 120.0, 238.0 120.0 C 257.9 120.0, 274.0 137.9, 274.0 160.0 C 274 200, 275 238, 262 263 C 248 290, 210 288, 210 268 C 210 248, 252 234, 304 224" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
+}
+function ansichtDatenschutz() {
+  const du = Z.gruppe !== "E" && Z.gruppe !== null;
+  const d = du ? { n: "deinem Namen", a: "Deine Antworten", c: "deinen Code", j: "dein Jahrgang" } : { n: "Ihrem Namen", a: "Ihre Antworten", c: "Ihren Code", j: "der Jahrgang" };
+  return `<h1>Datenschutz</h1>
+  <p class="absatz"><strong>Freiwillig.</strong> Mitmachen ist freiwillig. Wer nicht mitmacht, hat keine Nachteile.</p>
+  <p class="absatz"><strong>Anonym.</strong> Wir fragen nicht nach ${d.n}. ${d.a} werden ohne ${d.c} gespeichert. So kann niemand sie einer Person zuordnen.</p>
+  <p class="absatz"><strong>Das wird gespeichert.</strong> ${d.a}, die Gruppe (Kind, Eltern oder Lehrkraft), ${d.j} und das Datum.</p>
+  <p class="absatz"><strong>Hier liegen die Daten.</strong> Auf einem Server in Frankfurt am Main (Anbieter: Supabase). Die Webseite selbst kommt von GitHub.</p>
+  <p class="absatz"><strong>Das sehen wir.</strong> Nur das Auswertungsteam sieht die Ergebnisse, und nur zusammengefasst. Gruppen mit weniger als fünf Antworten zeigen wir nicht einzeln.</p>
+  <p class="absatz"><strong>Löschen.</strong> Die Antworten und Daten werden nach Durchführung und Auswertung der Umfrage gelöscht.</p>
+  <div class="navi eins"><button class="taste neben" data-aktion="schliessen">Zurück</button></div>`;
+}
+function ansichtGrundlagen() {
+  return `<h1>Worauf dieser Fragebogen beruht</h1><p class="klein">Aufbau, Fragen und Ablauf folgen Empfehlungen zur schulinternen Evaluation aus diesen Quellen:</p>
+  <ol class="quellen">${QUELLEN.map((q) => `<li>${esc(q)}</li>`).join("")}</ol>
+  <div class="navi eins"><button class="taste neben" data-aktion="schliessen">Zurück</button></div>`;
+}
+
+function zeichnen(richtung) {
+  $("#kopftitel").textContent = { S: "Befragung Kinder", E: "Befragung Eltern", L: "Befragung Kollegium" }[SEITE];
+  const V = { code: ansichtCode, begruessung: ansichtBegruessung, schritt: ansichtSchritt, danke: ansichtDanke, datenschutz: ansichtDatenschutz, grundlagen: ansichtGrundlagen };
+  const html = V[Z.ansicht]();
+  const buehne = $("#inhalt .kartenbuehne");
+  if (richtung && Z.ansicht === "schritt" && buehne && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const neu = document.createElement("div"); neu.innerHTML = html;
+    // Fortschrittsbalken gleitet weiter statt neu aufgebaut zu werden
+    const altWeg = $("#inhalt .weg"), neuWeg = neu.querySelector(".weg");
+    altWeg.querySelector(".gefahren").style.width = neuWeg.querySelector(".gefahren").style.width;
+    altWeg.querySelector(".ort").style.left = neuWeg.querySelector(".ort").style.left;
+    const kz = $("#inhalt .kopfzone"); [...kz.children].forEach((c) => { if (!c.classList.contains("weg")) c.remove(); });
+    [...neu.querySelector(".kopfzone").children].forEach((c) => { if (!c.classList.contains("weg")) kz.appendChild(c); });
+    buehne.querySelectorAll(".karte.raus-links, .karte.raus-rechts").forEach((k) => k.remove());
+    const alt = buehne.querySelector(".karte"); const karte = neu.querySelector(".karte");
+    alt.classList.add(richtung > 0 ? "raus-links" : "raus-rechts");
+    karte.classList.add(richtung > 0 ? "rein-rechts" : "rein-links");
+    buehne.appendChild(karte);
+    alt.addEventListener("animationend", () => alt.remove(), { once: true });
+    $("#inhalt .navizone").innerHTML = neu.querySelector(".navizone").innerHTML;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    zeichnen.zuletzt = Z.ansicht + ":" + Z.schritt;
+    binden(karte);
+    return;
+  }
+  $("#inhalt").innerHTML = html;
+  const schluessel = Z.ansicht + ":" + Z.schritt;
+  if (schluessel !== zeichnen.zuletzt) { window.scrollTo(0, 0); zeichnen.zuletzt = schluessel; }
+  binden($("#inhalt"));
+}
+
+let weiterGeplant = false;
+function weiter() {
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  Z.schritt++; Z.meldung = ""; weiterGeplant = false; sichern(); zeichnen(+1);
+}
+function zurueck() {
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  Z.meldung = ""; weiterGeplant = false;
+  if (Z.schritt === 0) { Z.ansicht = "begruessung"; sichern(); zeichnen(); return; }
+  Z.schritt--; sichern(); zeichnen(-1);
+}
+
+function binden(wurzel) {
+  const r = wurzel.querySelector(".bahn input");
+  if (r) {
+    const st = schritte()[Z.schritt];
+    r.addEventListener("input", (e) => {
+      const v = Number(e.target.value); Z.antworten[st.a.id] = v; sichern();
+      e.target.setAttribute("aria-valuetext", v + " Prozent");
+    });
+    // Loslassen (oder Antippen) des Reglers löst „Weiter“ aus
+    const los = () => {
+      if (weiterGeplant || typeof Z.antworten[st.a.id] !== "number" || schritte()[Z.schritt] !== st && schritte()[Z.schritt].a !== st.a) return;
+      weiterGeplant = true; setTimeout(weiter, 280);
+    };
+    r.addEventListener("pointerup", los); r.addEventListener("touchend", los);
+    r.addEventListener("keydown", (e) => { if (e.key === "Enter") los(); });
+  }
+  const ta = wurzel.querySelector("#antwort");
+  if (ta) ta.addEventListener("input", () => { const st = schritte()[Z.schritt]; Z.antworten[st.a.id] = ta.value; sichern(); });
+}
+
+async function pruefen(code) {
+  Z.code = norm(code); Z.meldung = "";
+  if (Z.code.length < 6) { Z.meldung = "Bitte den ganzen Code eingeben."; zeichnen(); return; }
+  try {
+    const r = await rpc("code_pruefen", { p_code: Z.code });
+    if (r.status === "ok") {
+      if (r.gruppe !== SEITE) { location.replace(`../${ORDNER[r.gruppe]}/?c=${encodeURIComponent(Z.code)}`); return; }
+      Z.gruppe = r.gruppe; Z.jahrgang = r.jahrgang; Z.test = !!r.test; Z.ansicht = "begruessung";
+      try { const alt = JSON.parse(sessionStorage.getItem(speicherSchluessel()) || "null"); if (alt) { Z.antworten = alt.antworten || {}; Z.schritt = alt.schritt || 0; } } catch (e) {}
+    } else if (r.status === "benutzt") { Z.ansicht = "code"; Z.meldung = "Mit diesem Code wurde schon geantwortet. Jeder Code gilt nur einmal."; }
+    else { Z.ansicht = "code"; Z.meldung = (SEITE === "E" ? "Diesen Code kennen wir nicht. Bitte prüfen Sie ihn noch einmal." : "Diesen Code kennen wir nicht. Bitte prüfe ihn noch einmal."); }
+  } catch (e) { Z.ansicht = "code"; Z.meldung = (SEITE === "E" ? "Keine Verbindung. Bitte prüfen Sie das Internet und versuchen Sie es noch einmal." : "Keine Verbindung. Bitte prüfe das Internet und versuche es noch einmal."); }
+  zeichnen();
+}
+
+async function senden() {
+  if (Z.sendet) return; Z.sendet = true; Z.meldung = ""; zeichnen();
+  const antworten = Object.assign({ version: 1 }, Z.antworten);
+  try {
+    const r = await rpc("fragebogen_absenden", { p_code: Z.code, p_antworten: antworten, p_sprache: "de" });
+    Z.sendet = false;
+    if (r.status === "ok") { try { sessionStorage.removeItem(speicherSchluessel()); } catch (e) {} Z.ansicht = "danke"; }
+    else if (r.status === "benutzt") Z.meldung = "Mit diesem Code wurde schon geantwortet. Jeder Code gilt nur einmal.";
+    else Z.meldung = "Das hat nicht geklappt. Bitte versuche es noch einmal.";
+  } catch (e) { Z.sendet = false; Z.meldung = "Keine Verbindung. Deine Antworten sind noch da – bitte versuche es gleich noch einmal."; }
+  zeichnen();
+}
+
+function tasteAktualisieren() {
+  const w = $('[data-aktion="weiter"], [data-aktion="senden"]'); if (!w) return;
+  const st = schritte()[Z.schritt]; if (st.typ === "auswahl" || st.typ === "offen") { w.disabled = false; return; } w.disabled = !beantwortet(st);
+}
+
+function vorlesen() {
+  const st = schritte()[Z.schritt]; const synth = window.speechSynthesis; synth.cancel();
+  const karte = [...document.querySelectorAll("#inhalt .karte")].pop() || document;
+  let text = (karte.querySelector("h1") || {}).textContent || "";
+  if (st.typ === "regler") text += ". " + anrede().schieben + " Links heißt: stimmt gar nicht. Rechts heißt: stimmt genau. Wenn du loslässt, geht es weiter.".replace("Wenn du loslässt", Z.gruppe === "E" ? "Wenn Sie loslassen" : "Wenn du loslässt");
+  if (st.typ === "auswahl" || st.typ === "einsatz" || st.typ === "angaben") text += ". " + [...karte.querySelectorAll(".wahl button, .gruppe-titel")].map((b) => b.textContent.trim()).join(". ");
+  const s = stimme(); if (!s) return;
+  const u = new SpeechSynthesisUtterance(text); u.voice = s; u.lang = s.lang; u.rate = 0.95;
+  synth.speak(u);
+}
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  const aktion = b.dataset.aktion;
+  if (b.dataset.wahl) {
+    const id = b.dataset.wahl;
+    if (id === "fach" && Z.antworten.fach === b.dataset.wert) { delete Z.antworten.fach; sichern(); b.setAttribute("aria-pressed", "false"); return; }
+    Z.antworten[id] = b.dataset.wert; sichern();
+    document.querySelectorAll("[data-wahl]").forEach((x) => { if (x.dataset.wahl === id) x.setAttribute("aria-pressed", String(x === b)); });
+    if (id === "einsatz") { // nicht passende Antworten verwerfen, wenn sich der Einsatz ändert
+      const F = window.FRAGEN.L.aussagen; F.forEach((a) => { if (a.fuer && !a.fuer.includes(b.dataset.wert)) delete Z.antworten[a.id]; });
+      const liste = schritte(); const { nr, gesamt } = zaehlung(liste, Z.schritt);
+      const st = $(".stand span"); if (st) st.textContent = `Frage ${nr} von ${gesamt}`;
+    }
+    tasteAktualisieren(); return;
+  }
+  if (aktion === "pruefen") pruefen($("#code").value);
+  else if (aktion === "los") { Z.ansicht = "schritt"; zeichnen(); }
+  else if (aktion === "weiter") weiter();
+  else if (aktion === "zurueck") zurueck();
+  else if (aktion === "senden") senden();
+  else if (aktion === "vorlesen") vorlesen();
+  else if (aktion === "datenschutz" || aktion === "grundlagen") { Z.vorher = Z.ansicht; Z.ansicht = aktion; zeichnen(); }
+  else if (aktion === "schliessen") { Z.ansicht = Z.vorher || "code"; zeichnen(); }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.id === "code" && Z.ansicht === "code") pruefen(e.target.value); });
+
+// Start: Code aus dem QR-Link (?c=…) übernehmen
+const ausLink = new URLSearchParams(location.search).get("c");
+if (ausLink) { Z.code = norm(ausLink); history.replaceState(null, "", location.pathname); pruefen(Z.code); } else zeichnen();
+</script>
+</body>
+</html>
