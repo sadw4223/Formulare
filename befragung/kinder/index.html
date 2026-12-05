@@ -273,6 +273,11 @@
   button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--logo-blau); outline-offset: 2px; }
   .nurfuer { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: var(--flaeche); color: var(--tinte); font-size: 15px; font-weight: 500; line-height: 1.4; }
   @media (max-height: 700px) { .nurfuer { margin-top: 10px; padding: 8px 12px; font-size: 14px; line-height: 1.35; } }
+  /* Reglerkarten: Aussage mittig im freien Raum, Regler immer an derselben Stelle unten – mit Luft zum Rand */
+  .karte.regler-karte h1 { flex: 1 0 auto; display: flex; align-items: center; justify-content: center; text-align: center; margin: 0; padding: 12px 0; text-wrap: balance; }
+  .karte.regler-karte .regler { margin: 0 0 26px; padding: 0; }
+  @media (hover: hover) and (pointer: fine) { .karte.regler-karte .regler { margin-bottom: 8px; } .karte.regler-karte .pfeile { margin-top: 0; } }
+  @media (max-height: 700px) { .karte.regler-karte .regler { margin-bottom: 18px; } }
 </style>
 </head>
 <body>
@@ -516,6 +521,7 @@ function karussell() {
       b.appendChild(k); neu.push([k, pos]);
     } else if (+k.dataset.pos !== pos * (rtl() ? -1 : 1)) neu.push([k, pos]);
     k.classList.toggle("offen", liste[i].typ === "offen");
+    k.classList.toggle("regler-karte", liste[i].typ === "regler");
     if (pos === 0) {
       if (!k.dataset.live) { k.innerHTML = karteHtml(liste[i], true, i); k.dataset.live = "1"; binden(k); }
       k.inert = false; k.removeAttribute("aria-hidden");
