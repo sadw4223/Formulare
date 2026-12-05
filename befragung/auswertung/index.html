@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Auswertung – Befragung Lerncampus Wascherde</title>
+<style>
+  @font-face { font-family: "Inter"; src: url(../schrift/inter-regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url(../schrift/inter-medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url(../schrift/inter-semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url(../schrift/inter-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url(../schrift/inter-extrabold.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+  :root {
+    --logo-blau: #2f7bf6; --logo-orange: #f47b20; --tinte: #243746; --text: #5a6672; --leise: #8a97a5;
+    --linie: #dbe3ec; --grund: #ffffff; --flaeche: #f4f7fa;
+    /* Gruppenfarben (geprüft: farbenblind unterscheidbar; immer mit Beschriftung) */
+    --S: #2f7bf6; --E: #f47b20; --L: #13a07a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Inter", system-ui, sans-serif; color: var(--text); background: var(--grund); font-size: 15px; line-height: 1.45; }
+  .seite { max-width: 1100px; margin: 0 auto; padding: 28px 28px 60px; }
+  .kopf { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--linie); }
+  .kopf svg { width: 34px; height: 34px; }
+  .kopftitel { font-size: 21px; font-weight: 700; color: var(--tinte); line-height: 1.15; }
+  .wortmarke { font-size: 10px; font-weight: 800; letter-spacing: 1.2px; margin-top: 4px; } .wortmarke .o { color: var(--logo-orange); } .wortmarke .b { color: var(--logo-blau); }
+  .kopf .rechts { margin-left: auto; display: flex; gap: 8px; }
+  h1 { font-size: 30px; line-height: 1.15; color: var(--tinte); margin: 28px 0 6px; }
+  h2 { font-size: 20px; color: var(--tinte); margin: 40px 0 4px; }
+  h3 { font-size: 16px; color: var(--tinte); margin: 22px 0 6px; }
+  .klein { font-size: 13px; color: var(--text); }
+  button, select, input { font: inherit; }
+  .knopf { height: 40px; padding: 0 16px; border-radius: 10px; border: 1.5px solid var(--linie); background: #fff; color: var(--tinte); font-weight: 600; cursor: pointer; }
+  .knopf.blau { background: var(--logo-blau); color: #fff; border-color: var(--logo-blau); }
+  .filter { position: sticky; top: 0; z-index: 3; background: rgba(255,255,255,.96); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 12px 0; border-bottom: 1px solid var(--linie); margin-top: 18px; }
+  .filter label { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--tinte); font-size: 14px; }
+  .filter select { height: 36px; border: 1.5px solid var(--linie); border-radius: 8px; padding: 0 8px; background: #fff; color: var(--tinte); }
+  .kacheln { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
+  .kachel { border: 1.5px solid var(--linie); border-radius: 12px; padding: 16px 18px; }
+  .kachel .name { font-weight: 700; color: var(--tinte); display: flex; align-items: center; gap: 8px; }
+  .kachel .zahl { font-size: 34px; font-weight: 800; color: var(--tinte); line-height: 1.1; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .kachel .quote { height: 6px; border-radius: 3px; background: var(--linie); margin-top: 10px; overflow: hidden; } .kachel .quote i { display: block; height: 100%; border-radius: 3px; }
+  .punkt { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+  .legende { display: flex; gap: 18px; flex-wrap: wrap; margin: 8px 0 4px; font-size: 13px; font-weight: 600; color: var(--tinte); }
+  .legende span { display: inline-flex; align-items: center; gap: 6px; }
+  .vergleich { margin-top: 10px; }
+  .thema { display: grid; grid-template-columns: 200px 1fr; gap: 6px 18px; padding: 12px 0; border-bottom: 1px solid var(--linie); }
+  .thema .tname { font-weight: 700; color: var(--tinte); padding-top: 2px; }
+  .thema .tname small { display: block; font-weight: 500; color: var(--text); font-size: 12px; }
+  .balken { display: grid; grid-template-columns: 92px 1fr 104px; align-items: center; gap: 10px; min-height: 22px; }
+  .balken .wer { font-size: 13px; color: var(--text); }
+  .balken .spur { position: relative; height: 10px; background: var(--flaeche); border-radius: 4px; }
+  .balken .spur i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+  .balken .spur .mitte { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--linie); }
+  .balken .wert { font-size: 13px; font-weight: 700; color: var(--tinte); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .balken .wert small { font-weight: 500; color: var(--text); }
+  .zuwenig { font-size: 12px; color: var(--leise); font-style: italic; }
+  .gruppe-block { margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+  th { text-align: left; font-size: 12px; font-weight: 600; color: var(--text); border-bottom: 1.5px solid var(--linie); padding: 6px 8px 6px 0; }
+  td { border-bottom: 1px solid var(--linie); padding: 8px 8px 8px 0; vertical-align: middle; color: var(--tinte); }
+  td.nr { width: 46px; color: var(--text); font-size: 12px; font-weight: 600; }
+  td.z { text-align: right; font-variant-numeric: tabular-nums; width: 70px; }
+  .verteilung { display: flex; gap: 2px; align-items: flex-end; height: 28px; width: 120px; }
+  .verteilung i { flex: 1; border-radius: 2px 2px 0 0; min-height: 1px; }
+  .hinweis { font-size: 12px; color: var(--text); }
+  .umgekehrt { font-size: 11px; font-weight: 700; color: var(--logo-orange); }
+  .zaehlliste { display: grid; grid-template-columns: 170px 1fr 50px; gap: 6px 12px; align-items: center; margin-top: 8px; max-width: 640px; }
+  .zaehlliste .spur { height: 10px; background: var(--flaeche); border-radius: 4px; position: relative; } .zaehlliste .spur i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+  .zaehlliste .z { text-align: right; font-weight: 700; color: var(--tinte); font-variant-numeric: tabular-nums; }
+  .freitexte { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 8px; }
+  .freitexte li { background: var(--flaeche); border-radius: 10px; padding: 10px 14px; color: var(--tinte); white-space: pre-wrap; }
+  .freitexte li .sp { font-size: 11px; font-weight: 700; color: var(--text); margin-right: 6px; text-transform: uppercase; }
+  .anmelden { max-width: 420px; margin: 80px auto; }
+  .anmelden input { width: 100%; height: 48px; border: 1.5px solid var(--linie); border-radius: 10px; padding: 0 14px; margin-top: 8px; background: var(--flaeche); color: var(--tinte); font-size: 16px; }
+  .fehler { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: #fdecec; color: var(--tinte); font-weight: 500; }
+  .test-hinweis { margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: #fdeee2; color: var(--tinte); font-size: 14px; }
+  @media (max-width: 700px) { .thema { grid-template-columns: 1fr; } .balken { grid-template-columns: 80px 1fr 96px; } .seite { padding: 18px 16px 40px; } }
+  @media print { .filter, .kopf .rechts { display: none; } .seite { max-width: none; } }
+</style>
+</head>
+<body>
+<div class="seite">
+  <header class="kopf">
+    <svg viewBox="-7.5 -7.5 115 115" role="img" aria-label="Logo Lerncampus Wascherde"><g fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path stroke="#2f7bf6" d="M30 0H0V100H100V70"/><path stroke="#f47b20" d="M70 0H100V30"/><path stroke="#f47b20" d="M25 24V76H75V24"/><path stroke="#f47b20" d="M50 34V76"/></g></svg>
+    <div><div class="kopftitel">Auswertung der Befragung</div><div class="wortmarke"><span class="o">LERNCAMPUS</span> <span class="b">WASCHERDE</span></div></div>
+    <div class="rechts" id="aktionen" hidden>
+      <button class="knopf" id="export">Excel-Datei (CSV)</button>
+      <button class="knopf" id="drucken">Drucken / PDF</button>
+      <button class="knopf" id="abmelden">Abmelden</button>
+    </div>
+  </header>
+  <main id="inhalt"></main>
+</div>
+<script src="../fragen.js"></script>
+<script>
+"use strict";
+const API = { url: "https://tkyhbbaibjslimjuyjtv.supabase.co", key: "sb_publishable_r3kqKeMQGZ-Iv7EupduFww_Uhi5YHuJ" };
+const F = window.FRAGEN;
+const GR = { S: "Kinder", E: "Eltern", L: "Lehrkräfte" };
+const MIN = 5;  // kleinere Gruppen werden nicht einzeln gezeigt
+const EINSATZ = { A: "Lernbegleitung", B: "Unterricht im Lerncampus", C: "nur Aufsicht", D: "nicht im Lerncampus" };
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let DATEN = null;
+const W = { test: false, jahrgang: "alle", einsatz: "alle" };
+
+async function laden(schluessel) {
+  const r = await fetch(`${API.url}/rest/v1/rpc/auswertung_daten`, { method: "POST", headers: { apikey: API.key, "Content-Type": "application/json" }, body: JSON.stringify({ p_schluessel: schluessel }) });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+}
+
+function anmeldeseite(meldung) {
+  $("#aktionen").hidden = true;
+  $("#inhalt").innerHTML = `<div class="anmelden"><h1>Anmelden</h1><p class="klein">Die Auswertung ist nur mit dem Auswertungsschlüssel zugänglich.</p>
+    <form id="form"><label for="s" style="font-weight:600;color:var(--tinte)">Auswertungsschlüssel</label>
+    <input id="s" type="password" autocomplete="current-password" required>
+    <button class="knopf blau" style="margin-top:14px;width:100%;height:46px">Öffnen</button></form>
+    ${meldung ? `<div class="fehler" role="alert">${esc(meldung)}</div>` : ""}</div>`;
+  $("#form").addEventListener("submit", async (e) => {
+    e.preventDefault(); const s = $("#s").value;
+    try {
+      const d = await laden(s);
+      if (d.status === "ok") { try { sessionStorage.setItem("auswertung", s); } catch (x) {} DATEN = d; W.test = !d.antworten.some((a) => !a.test); zeichnen(); }
+      else anmeldeseite(d.status === "kein_schluessel" ? "Es ist noch kein Auswertungsschlüssel gesetzt." : "Der Schlüssel stimmt nicht.");
+    } catch (x) { anmeldeseite("Keine Verbindung. Bitte später noch einmal versuchen."); }
+  });
+}
+
+// ---------- Rechnen ----------
+function antworten(g) {
+  return DATEN.antworten.filter((a) => a.gruppe === g && (W.test || !a.test) && (g === "L" || W.jahrgang === "alle" || String(a.jahrgang) === W.jahrgang)
+    && (g !== "L" || W.einsatz === "alle" || a.a.einsatz === W.einsatz));
+}
+function werte(liste, id) { return liste.map((a) => a.a[id]).filter((v) => typeof v === "number"); }
+const mittel = (xs) => xs.length ? Math.round(xs.reduce((s, x) => s + x, 0) / xs.length) : null;
+function verteilung(xs) { const b = [0, 0, 0, 0, 0]; xs.forEach((x) => b[Math.min(4, Math.floor(x / 20))]++); return b; }
+
+// ---------- Bausteine ----------
+const punkt = (g) => `<span class="punkt" style="background:var(--${g})"></span>`;
+function balken(g, xs, titel) {
+  if (xs.length < MIN) return `<div class="balken"><span class="wer">${GR[g]}</span><span class="zuwenig">${xs.length ? "weniger als fünf Antworten – nicht gezeigt" : "keine Antworten"}</span><span></span></div>`;
+  const m = mittel(xs);
+  return `<div class="balken" title="${esc(titel)}: Mittelwert ${m} % aus ${xs.length} Antworten"><span class="wer">${GR[g]}</span>
+    <span class="spur"><span class="mitte"></span><i style="width:${m}%;background:var(--${g})"></i></span>
+    <span class="wert">${m} % <small>n=${xs.length}</small></span></div>`;
+}
+function verteilungsbild(g, xs) {
+  if (xs.length < MIN) return `<span class="zuwenig">n&lt;5</span>`;
+  const b = verteilung(xs), max = Math.max(...b, 1);
+  const tip = ["0–19 %", "20–39 %", "40–59 %", "60–79 %", "80–100 %"].map((l, i) => `${l}: ${b[i]}`).join(" · ");
+  return `<span class="verteilung" title="${tip}">${b.map((n) => `<i style="height:${Math.max(4, Math.round((n / max) * 100))}%;background:var(--${g});opacity:${n ? 1 : .18}"></i>`).join("")}</span>`;
+}
+
+function zeichnen() {
+  $("#aktionen").hidden = false;
+  const A = { S: antworten("S"), E: antworten("E"), L: antworten("L") };
+  const alleEcht = DATEN.antworten.filter((a) => !a.test).length;
+  let h = `<h1>Befragung zum Lerncampus</h1><p class="klein">Stand: ${new Date().toLocaleString("de-DE", { dateStyle: "long", timeStyle: "short" })} · Werte = Mittelwert der Reglerposition (0 % „stimmt gar nicht“ bis 100 % „stimmt genau“). Gruppen mit weniger als fünf Antworten werden nicht gezeigt.</p>`;
+  if (!alleEcht) h += `<div class="test-hinweis">Noch keine echten Antworten. Angezeigt werden die Testantworten.</div>`;
+
+  h += `<div class="filter">
+    <label>Jahrgang <select id="fJ"><option value="alle">alle</option><option value="5">5</option><option value="6">6</option></select></label>
+    <label>Lehrkräfte <select id="fE"><option value="alle">alle</option>${Object.entries(EINSATZ).map(([k, v]) => `<option value="${k}">${k} – ${v}</option>`).join("")}</select></label>
+    <label><input type="checkbox" id="fT" ${W.test ? "checked" : ""}> Testantworten einbeziehen</label></div>`;
+
+  // Rücklauf
+  h += `<h2>Rücklauf</h2><div class="kacheln">` + ["S", "E", "L"].map((g) => {
+    const codes = DATEN.codes.filter((c) => c.gruppe === g && (g === "L" || W.jahrgang === "alle" || String(c.jahrgang) === W.jahrgang));
+    const ges = codes.reduce((s, c) => s + c.gesamt, 0); const n = A[g].length;
+    const q = ges ? Math.round((n / ges) * 100) : 0;
+    return `<div class="kachel"><div class="name">${punkt(g)}${GR[g]}</div><div class="zahl">${n}</div><div class="klein">Antworten · ${ges} Codes erzeugt</div>
+      <div class="quote"><i style="width:${Math.min(100, q)}%;background:var(--${g})"></i></div></div>`;
+  }).join("") + `</div><p class="hinweis">Wie viele Codes tatsächlich verteilt wurden, weiß nur die Schule – erzeugt wurden mit Reserve.</p>`;
+
+  // Vergleich nach Thema
+  const themen = []; ["S", "E", "L"].forEach((g) => F[g].aussagen.forEach((a) => { if (!themen.includes(a.thema)) themen.push(a.thema); }));
+  h += `<h2>Drei Sichten im Vergleich</h2><p class="hinweis">Gleiches Thema, aus Sicht der Kinder, der Eltern und der Lehrkräfte. Gibt es zu einem Thema mehrere Aussagen, ist der Wert ihr Durchschnitt. Fahre über einen Balken für Details.</p>
+    <div class="legende">${["S", "E", "L"].map((g) => `<span>${punkt(g)}${GR[g]}</span>`).join("")}<span style="font-weight:500;color:var(--text)">Strich in der Mitte = 50 %</span></div><div class="vergleich">`;
+  themen.forEach((t) => {
+    let zeilen = ""; let hinweis = "";
+    ["S", "E", "L"].forEach((g) => {
+      const items = F[g].aussagen.filter((a) => a.thema === t); if (!items.length) return;
+      if (items.some((a) => a.umgekehrt)) hinweis = "umgekehrt: hoher Wert = viel Nacharbeit";
+      const xs = A[g].map((r) => { const w = items.map((a) => r.a[a.id]).filter((x) => typeof x === "number"); return w.length ? w.reduce((s, x) => s + x, 0) / w.length : null; }).filter((x) => x !== null);
+      zeilen += balken(g, xs, items.map((a) => a.text).join(" / "));
+    });
+    h += `<div class="thema"><div class="tname">${esc(t)}${hinweis ? `<small class="umgekehrt">${hinweis}</small>` : ""}</div><div>${zeilen}</div></div>`;
+  });
+  h += `</div>`;
+
+  // Einzelne Aussagen je Gruppe
+  ["S", "E", "L"].forEach((g) => {
+    h += `<h2>${punkt(g)} ${GR[g]}: alle Aussagen</h2>`;
+    if (g === "L" && W.einsatz !== "alle") h += `<p class="hinweis">Nur Lehrkräfte mit Einsatz ${W.einsatz} – ${EINSATZ[W.einsatz]}.</p>`;
+    h += `<table><tr><th>Nr.</th><th>Aussage</th><th style="text-align:right">Mittelwert</th><th style="text-align:right">n</th><th>Verteilung (0 → 100 %)</th></tr>` +
+      F[g].aussagen.map((a) => { const xs = werte(A[g], a.id); const m = xs.length >= MIN ? mittel(xs) + " %" : "–";
+        return `<tr><td class="nr">${a.id}</td><td>${esc(a.text)}${a.umgekehrt ? ` <span class="umgekehrt">umgekehrt</span>` : ""}${a.fuer ? ` <span class="hinweis">(${a.fuer.join(", ")})</span>` : ""}</td><td class="z"><b>${m}</b></td><td class="z">${xs.length}</td><td>${verteilungsbild(g, xs)}</td></tr>`; }).join("") + `</table>`;
+    if (g === "L") {
+      const z = {}; A.L.forEach((r) => { z[r.a.einsatz] = (z[r.a.einsatz] || 0) + 1; });
+      h += `<h3>Einsatz im Lerncampus</h3>` + zaehlliste(Object.keys(EINSATZ).map((k) => [k + " – " + EINSATZ[k], z[k] || 0]), g, A.L.length);
+    }
+    if (F[g].auswahl.length) {
+      const k = g === "S" ? "Möchte ich nicht sagen" : "Keine Angabe";
+      const z = {}; A[g].forEach((r) => { const v = r.a.fach || "(übersprungen)"; z[v] = (z[v] || 0) + 1; });
+      h += `<h3>${esc(F[g].auswahl[0].text)}</h3>` + zaehlliste(F[g].auswahl[0].optionen.concat([k, "(übersprungen)"]).map((o) => [o, z[o] || 0]), g, A[g].length);
+    }
+    if (g === "S") F.S.angaben.forEach((an) => {
+      const z = {}; A.S.forEach((r) => { z[r.a[an.id]] = (z[r.a[an.id]] || 0) + 1; });
+      h += `<h3>${esc(an.text)}</h3>` + zaehlliste(an.optionen.map((o) => [o, z[o] || 0]), g, A.S.length);
+    });
+    h += `<h3>Offene Antworten</h3>`;
+    F[g].offen.forEach((o) => {
+      const texte = A[g].map((r) => ({ t: (r.a[o.id] || "").trim(), s: r.sprache })).filter((x) => x.t);
+      h += `<p style="margin:14px 0 0;font-weight:600;color:var(--tinte)">${esc(o.text)} <span class="hinweis">(${texte.length})</span></p>` +
+        (texte.length ? `<ul class="freitexte">${texte.map((x) => `<li>${x.s !== "de" ? `<span class="sp">${esc(x.s)}</span>` : ""}${esc(x.t)}</li>`).join("")}</ul>` : `<p class="hinweis">Keine Antworten.</p>`);
+    });
+  });
+  $("#inhalt").innerHTML = h;
+  $("#fJ").value = W.jahrgang; $("#fE").value = W.einsatz;
+  $("#fJ").addEventListener("change", (e) => { W.jahrgang = e.target.value; zeichnen(); });
+  $("#fE").addEventListener("change", (e) => { W.einsatz = e.target.value; zeichnen(); });
+  $("#fT").addEventListener("change", (e) => { W.test = e.target.checked; zeichnen(); });
+}
+function zaehlliste(paare, g, gesamt) {
+  if (gesamt < MIN) return `<p class="zuwenig">weniger als fünf Antworten – nicht gezeigt</p>`;
+  const max = Math.max(1, ...paare.map((p) => p[1]));
+  return `<div class="zaehlliste">${paare.map(([name, n]) => `<span>${esc(name)}</span><span class="spur" title="${esc(name)}: ${n}"><i style="width:${(n / max) * 100}%;background:var(--${g})"></i></span><span class="z">${n}</span>`).join("")}</div>`;
+}
+
+// ---------- Export (Excel öffnet CSV mit Semikolon) ----------
+function exportieren() {
+  const zeilen = DATEN.antworten.filter((a) => W.test || !a.test);
+  const schluessel = new Set(); zeilen.forEach((r) => Object.keys(r.a).forEach((k) => k !== "version" && schluessel.add(k)));
+  const ordnung = []; ["S", "E", "L"].forEach((g) => { ["geschlecht", "alter", "einsatz"].forEach((k) => schluessel.has(k) && !ordnung.includes(k) && ordnung.push(k));
+    F[g].aussagen.forEach((a) => ordnung.push(a.id)); ordnung.push("fach"); F[g].offen.forEach((o) => ordnung.push(o.id)); });
+  const spalten = ["gruppe", "jahrgang", "sprache", "eingang", "test"].concat([...new Set(ordnung)].filter((k) => schluessel.has(k)));
+  const zelle = (v) => { if (v === undefined || v === null) return ""; const s = String(v); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const text = [spalten.join(";")].concat(zeilen.map((r) => spalten.map((k) => zelle(k in r ? (k === "gruppe" ? GR[r.gruppe] : k === "test" ? (r.test ? "ja" : "nein") : r[k]) : r.a[k])).join(";"))).join("\r\n");
+  const url = URL.createObjectURL(new Blob(["﻿" + text], { type: "text/csv;charset=utf-8" }));
+  const a = document.createElement("a"); a.href = url; a.download = "Auswertung Befragung Lerncampus.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+$("#export").addEventListener("click", exportieren);
+$("#drucken").addEventListener("click", () => window.print());
+$("#abmelden").addEventListener("click", () => { try { sessionStorage.removeItem("auswertung"); } catch (x) {} DATEN = null; anmeldeseite(); });
+
+(async () => {
+  let s = null; try { s = sessionStorage.getItem("auswertung"); } catch (x) {}
+  if (s) { try { const d = await laden(s); if (d.status === "ok") { DATEN = d; W.test = !d.antworten.some((a) => !a.test); zeichnen(); return; } } catch (x) {} }
+  anmeldeseite();
+})();
+</script>
+</body>
+</html>
